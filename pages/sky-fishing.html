@@ -1577,7 +1577,7 @@ if(panelKind==='start'&&mode==='campaign'&&resumeSave){clearSave();newRun();gRun
       activeScreen:active?toScreen(active.x,active.y):null,
       crew:crew.map(function(c){return {team:c.team,goma:GOMAS[c.goma][0],i:c.i,x:c.x,y:c.y,hp:c.hp,max:c.max,alive:c.alive,ground:c.ground};}),
       proj:proj.map(function(p){return {k:p.w.k,x:p.x,y:p.y,vx:p.vx,vy:p.vy};})};};
-  if(/[?&]test=1/.test(location.search))d.test={
+  if(/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1/.test(location.search))d.test={
     start:function(L){mode='campaign';newRun();level=L||1;startLevel();hud();},
     ffa:function(){setMode('ffa');newRun();startLevel();hud();},
     mode:function(m){setMode(m);},

@@ -823,14 +823,25 @@
   // changes (QA 2026-11-14: 'ResizeObserver loop completed with undelivered notifications' on the game pages)
   function later(fn) { var on = 0; return function () { if (on) return; on = requestAnimationFrame(function () { on = 0; fn(); }); }; }
   var touched = false, wasWide = window.innerWidth >= 700;
+  /* Both size watchers end here (audit 2026-11-29). Crossing between the phone and wide layouts rebuilds the page, but
+     never once the game has been played: a phone turned mid-run keeps its run, is laid out again in place, and the row
+     goes back to the game. (The scrollbar watcher used to cancel this one, so a turned phone was only resized and could
+     land on the leaderboard with the game off screen.) */
+  function relayout() {
+    var nowWide = window.innerWidth >= 700, turned = nowWide !== wasWide && !fsOn;
+    if (turned && !touched) { if (Date.now() - fsGone < 3000) { rt = setTimeout(relayout, 400); return; } location.reload(); return; }
+    if (!fsOn) wasWide = nowWide;
+    size();
+    if (turned) { var back = function () { var gi = panels.indexOf(game); if (gi >= 0) { wTo(0, stopY(at[gi] || 0)); paint(); draw(); } }; back(); setTimeout(back, 400); setTimeout(back, 1200); }
+  }
   ['pointerdown', 'keydown'].forEach(function (ev) { game.addEventListener(ev, function () { touched = true; }, true); });
   // a scrollbar that comes or goes changes the window's inner width without a resize event: lay out again for it
-  if (window.ResizeObserver) { var cw0 = document.documentElement.clientWidth; new ResizeObserver(later(function () { var c = document.documentElement.clientWidth; if (c !== cw0) { cw0 = c; clearTimeout(rt); rt = setTimeout(size, 250); } })).observe(document.documentElement); }
+  if (window.ResizeObserver) { var cw0 = document.documentElement.clientWidth; new ResizeObserver(later(function () { var c = document.documentElement.clientWidth; if (c !== cw0) { cw0 = c; clearTimeout(rt); rt = setTimeout(relayout, 250); } })).observe(document.documentElement); }
   addEventListener('resize', function () {
     clearTimeout(rt);
     if (kbEl && window.innerWidth === kbW) { kbStale = true; kbLift(); return; }   // the on-screen keyboard came or went: the row holds still (section 20)
     if (tyHold() && window.innerWidth === tyW) { tyStale = Math.max(tyStale, 2); return; }   // (any box in the row, and a keyboard on its way closed: section 23)
-    rt = setTimeout(function again() { var nowWide = window.innerWidth >= 700; if (nowWide !== wasWide && !fsOn) { if (Date.now() - fsGone < 3000) { rt = setTimeout(again, 400); return; } location.reload(); return; } if (!fsOn) wasWide = nowWide; size(); }, 250);
+    rt = setTimeout(relayout, 250);
   });
 
   // the game's own controls come first: the arrow keys move the row only when the game panel isn't the one on screen and

@@ -643,7 +643,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     try{navigator.clipboard.writeText(shareText()).then(done,function(){window.prompt('Copy your score:',shareText());});}catch(e){window.prompt('Copy your score:',shareText());}
   });
 
-  if(/[?&]test=1(&|$)/.test(location.search))window.__levian={
+  if(/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1(&|$)/.test(location.search))window.__levian={
     state:function(){return{len:body.length,head:body[0].slice(),dir:dir,food:food&&food.slice(),state:state,body:body.map(function(s){return s.slice();})};},
     // lays the Levian out in rows from the bottom (tail first), head on the top row swimming along it
     setLength:function(n){var b=[];for(var i=0;i<n;i++){var row=Math.floor(i/G),col=i%G;b.push([row%2?G-1-col:col,G-1-row]);}

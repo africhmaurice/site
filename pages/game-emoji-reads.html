@@ -481,7 +481,7 @@ var HG = (function () {
     // o: { key, label, points, startDate, puzzles:[...], storeKey, noun, board }
     var resultEl = document.getElementById('hg-result'), stampEl = document.getElementById('hg-stamp'), nextEl = document.getElementById('hg-next');
     var day = today(), index = dayNum(day) - dayNum(o.startDate);
-    var preview = /[?&]hg-day=(\d+)/.exec(location.search);   // preview only: ?hg-day=5 shows puzzle #5
+    var preview = /^(|localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]hg-day=(\d+)/.exec(location.search);   // local testing only (audit 2026-11-29)   // preview only: ?hg-day=5 shows puzzle #5
     if (preview) { index = +preview[1]; day = new Date((dayNum(o.startDate) + index) * 86400000).toISOString().slice(0, 10); }
     if (o.unlockAt && !preview) lock(o);
     var puzzle = index >= 0 && index < o.puzzles.length ? o.puzzles[index] : null;

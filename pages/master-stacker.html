@@ -946,7 +946,7 @@ window.TrenchXP = window.TrenchXP || (function () {
 
   /* test hook, only with ?stacker-test=1 */
   var T=null;
-  if(/[?&]stacker-test=1/.test(location.search)){T={events:[]};window.__ms={
+  if(/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]stacker-test=1/.test(location.search)){T={events:[]};window.__ms={
     T:T,state:function(){return {mode:mode,score:score,shipped:shipped,level:level,fallMs:fallMs(),playMs:playMs,cur:cur&&{t:cur.t,x:cur.x,y:cur.y,r:cur.r,c:JSON.stringify(cur.c)},next:manifest&&manifest[0],
       grid:grid&&grid.map(function(r){return r.map(function(c){return c?CARGO[c.t].L:'.';}).join('');})};},
     /* rows: strings from the bottom up, letter = CARGO[..].L, '.' empty. A run of one multi-unit letter is one piece lying

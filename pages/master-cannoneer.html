@@ -1211,7 +1211,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&G.ru
 var last=performance.now(),uiT=0;
 function loop(now){var dt=Math.min(.05,(now-last)/1000);last=now;step(dt);uiT+=dt;if(uiT>.15){uiT=0;ui();}draw();requestAnimationFrame(loop);}
 ui();requestAnimationFrame(loop);
-if(/[?&]test=1/.test(location.search))window.__ss={G:function(){return G;},deploy:deploy,start:startWave,aim:aim,hurt:hurt,
+if(/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1/.test(location.search))window.__ss={G:function(){return G;},deploy:deploy,start:startWave,aim:aim,hurt:hurt,
   sim:function(sec){for(var i=0;i<sec*60;i++)step(1/60);ui();draw();},end:function(){endGame();},board:function(){return window.HWBoard;}};
 })();
 </script>
