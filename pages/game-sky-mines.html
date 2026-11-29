@@ -679,7 +679,7 @@ var HG = (function () {
         '.hg-gate p{margin:0;font-weight:700;font-size:15px;letter-spacing:.06em;line-height:1.5;color:#fffffe;max-width:300px}';
       document.head.appendChild(css);
     }
-    if (started) { go(); return; }
+    if (started || (gateBoard && gateBoard.started())) { go(); return; }   // START was pressed on the puzzle cover (HGServe)
     if (gateBoard) { gateBoard.cover(el, go); return; }   // a board game: its name and START, and the server's clock
     var box = document.createElement('div'); box.className = 'hg-gatebox';
     el.parentNode.insertBefore(box, el); box.appendChild(el); el.classList.add('hg-gated');
@@ -1119,8 +1119,123 @@ var HGBoard = (function () {
 (function bleed(){var p=document.getElementById('hg-page'),cw=p&&p.closest('.content-wrapper'),sec=p&&p.closest('.page-section');if(cw){cw.style.paddingTop='0';cw.style.paddingBottom='0';}if(sec)sec.style.minHeight='0';var fe=p&&p.closest('.fluid-engine');if(fe)fe.style.display='block';})();
 </script>
 <script>
-var HG_GAME = {"key":"sky_mines","label":"Sky Mines","points":25,"startDate":"2026-10-02","unlockAt":0,"ready":true,"noun":"Field","storeKey":"thSM","puzzles":["eyJ3IjoxMCwiaCI6MTIsIm0iOls1LDksMjksMzgsNDAsNDQsNDksNTMsNjMsNjQsNzQsODEsOTAsOTIsOTgsMTAwLDEwNCwxMDUsMTA2LDEwOV0sInMiOjcsInIiOjMwOTU4NjgxMzZ9","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDExLDE1LDQ0LDQ1LDQ4LDU4LDY0LDY2LDY5LDcyLDc0LDc3LDc5LDg2LDg3LDkzLDk2LDExMCwxMTddLCJzIjoxMTIsInIiOjQwMTU2MzgxMTN9","eyJ3IjoxMCwiaCI6MTIsIm0iOlszLDEyLDE2LDIwLDI1LDMwLDM2LDM5LDQyLDQ0LDQ3LDUzLDcwLDcyLDc5LDgwLDg4LDEwMCwxMTAsMTExXSwicyI6MTAzLCJyIjozMzQ4MzA2NDJ9","eyJ3IjoxMCwiaCI6MTIsIm0iOlszLDEwLDIxLDI0LDI1LDI2LDI5LDMwLDQ5LDU1LDYxLDY3LDY4LDY5LDcyLDc0LDgyLDg2LDkyLDk0XSwicyI6MTAwLCJyIjozNTIyMjk1ODAzfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDksMjIsMzQsMzksNDEsNDMsNDYsNDgsNzEsNzIsNzUsNzYsODAsOTEsOTIsOTgsMTA2LDExMCwxMTddLCJzIjo3LCJyIjoyOTM2MTExODM2fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDI0LDMwLDM0LDQyLDQ2LDYwLDYyLDc0LDgxLDgyLDg2LDg3LDg4LDkyLDk3LDEwMCwxMDcsMTEzLDExN10sInMiOjgsInIiOjI0MjIwMTM5N30=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDIsNiwxMywyOSwzMCwzNyw0Myw0NCw0NSw0Niw1Nyw1OSw2NCw2OSw5Nyw5OSwxMDIsMTE2LDExN10sInMiOjcyLCJyIjoxNjYxNjg2OTM0fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDMsNCw5LDEzLDE1LDE3LDIxLDQyLDQ1LDQ5LDU0LDgwLDgxLDgzLDg1LDg2LDg4LDkzLDExMV0sInMiOjYwLCJyIjoyOTE3MTYzMzExfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls0LDEwLDE1LDE4LDE5LDMxLDMyLDMzLDM0LDQxLDUwLDY2LDc1LDc2LDc3LDgzLDg0LDkyLDEwNCwxMTVdLCJzIjo1MywiciI6MTU5NzI2Njg1fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDEyLDEzLDIwLDI4LDMxLDMyLDM1LDQ1LDQ4LDU5LDc5LDk1LDk3LDEwMywxMDQsMTA1LDExMywxMTcsMTE5XSwicyI6OCwiciI6MjYwMzUzMzAyOH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOls0LDE4LDIwLDIyLDI0LDU2LDY3LDY4LDY5LDc1LDc2LDc4LDg0LDkxLDk2LDEwNiwxMDcsMTE1LDExNiwxMThdLCJzIjoxMTMsInIiOjg0NDgwMDE2M30=","eyJ3IjoxMCwiaCI6MTIsIm0iOls1LDgsMjcsMjgsMzMsMzcsNDEsNDIsNDgsNDksNzAsNzMsNzUsODIsODgsMTAzLDEwNSwxMDYsMTA4LDExNV0sInMiOjQ1LCJyIjoxODY0NzMzODUwfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMSwyMSwyOCwzMywzNiwzOCw0NCw1MCw1Myw1Nyw1OSw2MSw2NCw2Nyw2OSw5NSwxMDAsMTA5LDExMSwxMTVdLCJzIjoxMDcsInIiOjE1Mzc0Nzk2NTd9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDYsMTQsMTUsMjUsMjYsMzAsMzUsNDEsNTksNjEsNjUsOTksMTAzLDEwNCwxMDcsMTExLDExMiwxMTMsMTE5XSwicyI6OTEsInIiOjI1MjIwNjI4MDB9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDYsOCwxMCwxMiwxNywxOSwyMywzOCw0Miw1MCw3MCw3MSw3NCw4NCw4NSw4Nyw5MCwxMDcsMTE0XSwicyI6NTgsInIiOjMyNDcxNTc4Mzl9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDUsOCwxNiwyNCwyNSwyOSwzMCwzMiw1NSw1OSw2Niw2Nyw4MSw4Nyw5OSwxMDAsMTA1LDEwOSwxMTFdLCJzIjo4MywiciI6NTg4NDMyNDM4fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMywxNSwzMywzNSw1MCw1NCw1OSw2Myw2NSw2OSw3Miw3Niw4NCw4Nyw5NCw5Nyw5OCw5OSwxMDUsMTEwXSwicyI6MTgsInIiOjM0NjQwMTczNjV9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDEsMjAsMjMsMjQsMjYsMzQsNTEsNTQsNTcsNjYsNjcsNzQsNzUsODUsODYsODgsOTAsMTAwLDEwNV0sInMiOjksInIiOjQwMDg0MzY5ODh9","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDEzLDE0LDE3LDE5LDMwLDM1LDM3LDQwLDQyLDUwLDU5LDYxLDY1LDY2LDY4LDcxLDc0LDExMiwxMTNdLCJzIjoxMTYsInIiOjEyMDA2MDExNDh9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDUsNiw3LDE0LDIxLDM3LDQwLDQ3LDUxLDUyLDU3LDY2LDcwLDgxLDk2LDk4LDEwOCwxMTMsMTE2XSwicyI6NTQsInIiOjE0Mzk5ODU2ODV9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDQsOCwxMywxNCwxNywzOSw0Myw0NSw0Niw1OCw2NCw2Niw3NSw4MSw5NCw5NSw5OSwxMTAsMTEzXSwicyI6MTE3LCJyIjoxNTMyNjE0OTMwfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMiwyNSwyNiwyOSwzMyw0Miw0NSw0Nyw2MCw2NSw3MSw3Nyw3OCw4Myw4NSw4OSwxMDAsMTA1LDExMCwxMTRdLCJzIjo0LCJyIjoxODI4MjU4NjUxfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDExLDEzLDIwLDI1LDI3LDM1LDQzLDQ5LDU5LDYzLDY3LDcxLDg5LDEwMywxMDQsMTA1LDEwNiwxMTEsMTE3XSwicyI6MjksInIiOjQyNTE5NzI1NTJ9","eyJ3IjoxMCwiaCI6MTIsIm0iOlszLDksMTMsMTgsMjUsMjksMzQsNDcsNTQsNTgsNjEsNzQsNzUsOTIsOTMsMTAwLDEwMSwxMTMsMTE0LDExN10sInMiOjc4LCJyIjoxNzYxMjQ0ODF9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDMsMTQsMTgsMjQsMjksMzAsMzEsNDIsNDMsNDUsNTYsNjIsODIsODMsODYsOTEsOTMsMTE0LDExNl0sInMiOjY5LCJyIjo2MjUxMDM0MDZ9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDEsMiwyMiwyNCwyNywzMiwzNiw1NSw1Niw2MCw3NCw3NSw4MCw4MSw4Miw4Myw5Nyw5OSwxMTddLCJzIjoxMDAsInIiOjI4MzI1OTAxODN9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMywxNCwxNywzMSwzNiw0NCw0NSw0Nyw1NCw1Nyw2Nyw3NSw3Niw3OCw4Nyw4OCw5MCw5NSwxMDcsMTE3XSwicyI6MTEzLCJyIjo5NjI0ODUyODR9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMCwxMywyMywzMCw0Miw0Myw0OCw1MSw1Niw1Nyw2NCw2NSw2Niw2OCw3Miw5MSwxMDEsMTEwLDExNSwxMTddLCJzIjoxMDksInIiOjIxMTI3ODkxNDl9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDUsMjEsMjIsMjMsMzIsMzMsMzYsNDEsNDgsNTMsNjksNzgsNzksODMsODQsODgsMTA3LDExMSwxMTddLCJzIjo4MSwiciI6Mzk0NTIxNjEzOX0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMCwyNCwyOCwzMCwzMywzOSw0MSw0Miw0NCw0NSw1OSw2MSw2Miw2OSw4Miw5MywxMDIsMTA2LDExMywxMTddLCJzIjo5OSwiciI6MzIzMzk5NzY5OH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDIzLDI1LDI2LDI5LDM1LDM3LDQzLDU1LDYwLDc1LDc2LDc3LDgzLDg0LDg1LDEwMiwxMDUsMTA4LDExMl0sInMiOjQsInIiOjEyMzAwMjA5NjB9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMCwyMiwyMywzNywzOCw0Myw0NCw0Nyw1MCw2Myw2NCw2NSw3Myw3OSw4MSw4OCw5OSwxMDUsMTA3LDExMF0sInMiOjEwMiwiciI6MjM5MDAxOTIzMX0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDMsMTAsMTQsMjEsMjksMzAsNDAsNDUsNDgsNTAsNTQsNTUsNTcsNjAsNjgsNzgsMTA4LDExMSwxMTZdLCJzIjo3NiwiciI6NDA0NzgxOTM5OH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDEwLDI5LDM2LDQxLDQyLDQ4LDU3LDY0LDY1LDY3LDgwLDkwLDkzLDk0LDEwNywxMTAsMTEyLDExNCwxMTldLCJzIjozNCwiciI6NDg4MDY3MDF9","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDgsOSwxMCwxNiwxOSwzMCw0Niw0Nyw1Miw1Myw1Nyw2Miw2Niw3Nyw4MSw5NiwxMDIsMTAzLDEwNl0sInMiOjk5LCJyIjoxODIxMzUyMDUyfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls0LDE5LDI4LDM1LDQ1LDUxLDUyLDcxLDczLDc3LDc5LDgzLDg1LDkyLDEwNiwxMDgsMTEwLDExMiwxMTQsMTE3XSwicyI6MjMsInIiOjEzMzg5OTEyODN9","eyJ3IjoxMCwiaCI6MTIsIm0iOls1LDksMTIsMTUsMTksMjAsMzYsMzksNDAsNDQsNTcsNjEsNzQsNzcsODQsODYsOTMsMTExLDExNCwxMThdLCJzIjo1OSwiciI6OTg3NTc2ODEwfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDQsOSwxNCwxOCwyNiwyOSwzNiwzOCw0OCw1Niw2NSw2Niw2OCw3Miw3Niw3OSw5NCwxMTAsMTEyXSwicyI6NDIsInIiOjM0ODg0OTQwMzN9","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDgsMTEsMjAsMjYsMzcsNTMsNTUsNjMsNjcsNjgsNzEsNzIsNzUsOTAsOTUsMTAxLDEwMywxMDcsMTE4XSwicyI6NDAsInIiOjExNDU0NTY2MDB9","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDEwLDE1LDE2LDIyLDM2LDUxLDU1LDU5LDYwLDYxLDczLDgwLDgxLDgyLDgzLDkwLDk1LDEwNiwxMDddLCJzIjo4NywiciI6MzExMzI4MjI5OH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDMsNSw5LDE0LDE4LDI0LDM4LDUwLDY3LDczLDc3LDgzLDg2LDkyLDkzLDk3LDEwMCwxMDEsMTE2XSwicyI6MzYsInIiOjI4MzU2NzkyMzV9","eyJ3IjoxMCwiaCI6MTIsIm0iOlszLDUsNywxMSwxNSwyNiwzMSwzOCw0Miw0Niw0OCw1OSw4MSw4NSw4Nyw5OCwxMDMsMTA1LDEwOSwxMTNdLCJzIjozNCwiciI6MzE5MTE2MzA3Nn0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDE2LDI1LDI3LDMwLDM1LDM3LDUxLDYxLDYzLDcwLDczLDc3LDg0LDg5LDkwLDk2LDk3LDk4LDExMF0sInMiOjExOSwiciI6NDY2MDI4MTN9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDIsOCwxNiwxNywzNiw0Miw0Nyw0OCw2Miw2Myw2NSw2OSw3NCw3NSw3OCw4MCw4Miw5NCw5Nl0sInMiOjEwMCwiciI6MjYyMDg4ODIxNH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMywyMCwzMSwzOSw1OSw2Niw3Miw3NSw3Nyw3OSw4OSw5MCw5Myw5NSw5OCwxMDEsMTAyLDEwNSwxMTIsMTEzXSwicyI6MjUsInIiOjM4NzYzNjQ1OTF9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDcsMTUsMTYsMjAsMjEsMjYsMjgsMjksMzEsNDcsNTEsNTUsNjAsNzQsODUsOTAsOTQsMTExLDExNl0sInMiOjk3LCJyIjozMTUxMTY2Mzg0fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls0LDcsMjAsMjQsMzAsMzcsNDAsNjEsNjQsNjYsODAsOTAsOTMsOTYsMTA0LDEwNSwxMDcsMTEyLDExMywxMTldLCJzIjo5OSwiciI6MjU5MTE0Mzg4MX0=","eyJ3IjoxMCwiaCI6MTIsIm0iOls4LDE2LDE4LDM1LDM4LDM5LDQ3LDUyLDUzLDU2LDYwLDY1LDc5LDgwLDgxLDk3LDEwMywxMDYsMTE1LDExNl0sInMiOjMxLCJyIjoxMjk0MDMxOTIyfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDIsNywxMCwxOCwyNCw0MSw0Miw0NSw0Nyw1MCw1Niw3MCw3Miw4MCw4Myw5Myw5OCwxMDEsMTE5XSwicyI6NzUsInIiOjE4NjUyOTc4N30=","eyJ3IjoxMCwiaCI6MTIsIm0iOls0LDE0LDE5LDM0LDM2LDM4LDM5LDQ0LDQ2LDQ5LDU3LDU4LDYxLDY3LDgwLDg1LDg2LDkwLDkxLDEwMV0sInMiOjIxLCJyIjoxNTQyODU1Mzk5fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDIsNyw5LDEwLDEzLDE4LDM0LDQyLDQ1LDUxLDU4LDU5LDYzLDcyLDczLDg1LDk3LDk5LDEwMl0sInMiOjkwLCJyIjozNjMwMzM1OTE4fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDUsNiwxNywyMCwyMiwyNSwzMiwzNCw0MCw1Niw2Niw3MCw3MSw3OCw4OSw5Miw5NywxMDQsMTEwXSwicyI6ODQsInIiOjMxODEzNTY5OTN9","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDE3LDIxLDM2LDM5LDQ0LDQ3LDQ4LDUyLDc4LDgxLDgzLDkyLDk0LDEwMSwxMDMsMTA0LDExMSwxMTUsMTE5XSwicyI6NjQsInIiOjI5NjIyMzc3Njh9","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDExLDE3LDIxLDMwLDMyLDQ0LDUyLDUzLDU1LDU2LDY3LDcxLDcyLDgwLDk0LDk5LDEwMSwxMTEsMTE4XSwicyI6MzksInIiOjUzODUyMzg2N30=","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDcsMTAsMTIsMTMsMTYsMjEsMzMsNDksNTEsNTMsNjAsNjEsNzAsNzEsNzQsODEsOTEsOTcsMTEyXSwicyI6NTcsInIiOjI0Mjg4MDE0Nn0=","eyJ3IjoxMCwiaCI6MTIsIm0iOls1LDksMTIsMjcsMjksMzksNDIsNTksNjMsNjcsNjksNzAsNzEsOTMsOTksMTA3LDEwOCwxMTMsMTE1LDExNl0sInMiOjc1LCJyIjoxNTAyNTA5MDF9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMSwxNywzNCwzNSw0MSw0Miw0OSw1MCw1MSw1NCw1NSw2Miw2NCw3NSw3Nyw3OSw4MCw4MiwxMDAsMTE3XSwicyI6MTE5LCJyIjo0MjA1ODMzNjYwfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls1LDksMTIsMTMsMTUsMTksMjIsMjQsNDMsNDUsNDksNTMsNjAsNzEsODAsODEsODMsOTIsOTYsMTAzXSwicyI6NzcsInIiOjM5MTA0ODU1MTl9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxNCwxNSwxNywxOCwzMiwzMywzNiw0OCw1OCw2Miw2Myw3MCw3MSw3Miw3NCw3OSw4OSw5NiwxMTYsMTE5XSwicyI6MTA0LCJyIjoxNTY5NzM2NDM4fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDgsMjcsMzQsMzYsNDMsNDQsNDYsNTQsNTUsNjAsNjEsNjMsNjUsODYsODksOTEsOTMsMTE0LDExNl0sInMiOjU4LCJyIjozODQwODQ5Njg4fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDE0LDE2LDE4LDIzLDI0LDMwLDM4LDQzLDU2LDU4LDYzLDcyLDk4LDEwMywxMDYsMTE1LDExNiwxMTgsMTE5XSwicyI6NzUsInIiOjI3MzM2NTk1MTN9","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDcsMjEsMjIsMjksMzIsMzQsMzUsMzcsNDMsNDQsNTEsNTIsNjYsNjgsNzYsNzksOTAsOTgsMTE0XSwicyI6NzMsInIiOjEzOTEyODU3NjZ9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDMsOCwxMCwxMywxNSwyMiwyNSwzMSwzNCwzNiwzOSw0Nyw1MCw2NSw3NSw4Myw5MCwxMDQsMTA3XSwicyI6NTMsInIiOjQwMjg0NTI4OTV9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxOCwyMSw0MCw0MSw0OSw1MCw1OCw2MCw3Myw4Nyw5MCw5NSw5Nyw5OSwxMDIsMTEwLDExMSwxMTYsMTE4LDExOV0sInMiOjc1LCJyIjozNDU5Nzg1NzE2fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDYsOSwxOCwyMiwzNyw0MCw0Miw0NSw0Nyw1MCw1NSw2Miw2NSw3OSwxMDEsMTAzLDEwNiwxMTMsMTE4XSwicyI6MCwiciI6MTY4NzI0MDM2NX0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDIsOCw5LDE3LDIyLDI3LDM0LDQwLDQxLDcwLDgzLDkzLDk0LDk1LDk3LDEwMiwxMDcsMTEzLDExN10sInMiOjY3LCJyIjoyNjI2MDEwNDc0fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls0LDksMTgsMjAsMjMsMzYsNTAsNTgsNzQsNzUsNzgsNzksODksOTQsOTUsMTAzLDEwOSwxMTIsMTEzLDExOV0sInMiOjAsInIiOjI5Nzc0MjQ5NDd9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyMCwyMywzMSwzMyw0MCw0NCw0Niw0OCw1Myw1OSw2Miw2Myw3MCw3Nyw3OCw5MSw5MiwxMDQsMTExLDExNV0sInMiOjI2LCJyIjoyNzgzODkwMjY0fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls4LDIxLDI2LDI5LDQ1LDQ4LDUyLDU1LDYyLDYzLDcyLDc1LDc2LDc3LDk0LDk4LDEwMSwxMDgsMTEwLDExNF0sInMiOjYsInIiOjgzMTk2MDQwMX0=","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDEzLDE0LDI0LDI2LDI4LDI5LDMyLDM1LDM2LDM4LDU1LDU5LDY4LDcwLDg4LDk0LDk3LDEwNywxMTBdLCJzIjo3NiwiciI6MzU5NTg1NjcxOX0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlszLDUsMTMsMTcsMzAsNDIsNDQsNDgsNTMsNzAsNzQsODAsODEsOTEsOTUsOTgsMTAxLDEwMywxMTYsMTE4XSwicyI6MzYsInIiOjkzNzEzMTMxOH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxMCwxOCwyMSwyNSwzNCw0Myw1MSw2MCw2Myw2OSw3Myw4NSw5MCw5Myw5Niw5OSwxMDAsMTA4LDExMSwxMTRdLCJzIjozOSwiciI6MTg4NjE3ODUzN30=","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDIzLDI0LDI1LDQyLDUxLDU2LDU5LDYwLDY1LDc0LDc2LDc3LDc4LDEwMCwxMDMsMTA2LDExMiwxMTMsMTE3XSwicyI6MzksInIiOjI4NzA3NjE2ODB9","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDksMTAsMTMsMTgsMjgsMzQsMzcsNDIsNDcsNTEsNTksNjksNzAsNzMsNzcsNzgsODQsOTAsOTVdLCJzIjo2NSwiciI6MTE5MzQ5OTA0M30=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxNCwxOCwyMCwyOCwyOSwzNCwzNSw0Niw1Miw2NSw2Nyw3MSw4NCw5NSw5Nyw5OSwxMDAsMTAyLDExNywxMTldLCJzIjo0MCwiciI6MjIxMzQzMjczMH0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDgsOSwxMSwxNCwyNiwzMSwzMiwzNiw0NSw1NCw2Miw3MCw3OSw5NSw5OCwxMDIsMTA1LDEwOCwxMThdLCJzIjo1OSwiciI6NTA4NDI1NTY1fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls3LDEwLDEyLDIwLDUwLDUxLDYxLDY0LDcxLDc0LDc2LDgyLDg3LDk0LDEwMCwxMDQsMTA1LDEwNiwxMTIsMTE3XSwicyI6NDQsInIiOjI5NTIyMzE5MDh9","eyJ3IjoxMCwiaCI6MTIsIm0iOlszLDUsMTAsMTIsMTUsMjUsMzIsMzYsNDUsNTIsNjUsNjYsNzIsNzMsNzQsOTcsOTgsMTAyLDEwNywxMTNdLCJzIjo2MCwiciI6OTUxODI2OTgzfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDExLDE1LDI0LDI1LDI3LDMyLDM3LDQyLDQ1LDcxLDc0LDc3LDgyLDg0LDg2LDk3LDEwMSwxMDksMTE5XSwicyI6MTksInIiOjMzNTcxODA2NTR9","eyJ3IjoxMCwiaCI6MTIsIm0iOls1LDEwLDE5LDIwLDMwLDM2LDM4LDUwLDUxLDU5LDY1LDY4LDcwLDcxLDgwLDg2LDg4LDg5LDEwNywxMDhdLCJzIjoxMiwiciI6OTI4ODgwMTk0fQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDMsNCwxMCwxNSwxOCwzNSwzOCwzOSw2MSw2Myw2NCw2Nyw3Myw4NCw4Nyw5MSw5NSwxMDIsMTA1XSwicyI6NTksInIiOjI4MDY4ODY3MzF9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDUsOSwxMiwxNSwyNCw1MSw1Miw1NCw1Nyw2MSw2NCw3OCw4Niw4NywxMDEsMTAyLDEwNiwxMTcsMTE4XSwicyI6MjcsInIiOjMxNTcxNDc2OTJ9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDgsMTMsMTYsMzIsMzMsNDAsNDYsNDgsNDksNTIsNTQsNjQsNzgsOTEsOTIsOTUsOTgsMTA0LDEwN10sInMiOjI4LCJyIjoxNjc2MTc5OTczfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDMsMTQsMTcsMjMsMzQsNDEsNTAsNTYsNjMsNjgsNzIsODQsOTQsOTgsMTAxLDEwMiwxMDQsMTA4LDExMl0sInMiOjM3LCJyIjoyNTkyMDk1NzEwfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDgsMTAsMTcsMjgsMzYsNDYsNDgsNTMsNTYsNjAsNjYsNjgsNzEsNzIsODUsMTAxLDEwNCwxMDYsMTA3XSwicyI6MjQsInIiOjMwNjg3ODQ0NzF9","eyJ3IjoxMCwiaCI6MTIsIm0iOlswLDEsNiw4LDE2LDIzLDI4LDMxLDMzLDM4LDQwLDQxLDYyLDY2LDc3LDkxLDk4LDEwNiwxMDksMTEzXSwicyI6OTMsInIiOjkyNTE4NzU3Nn0=","eyJ3IjoxMCwiaCI6MTIsIm0iOlsxLDksMTYsMTcsMjMsMjcsMzIsMzUsNDQsNDUsNDksNTgsNjEsNjUsNjksNzEsODIsOTEsOTQsOTldLCJzIjoxMTgsInIiOjM1MDQ3ODkxMDV9","eyJ3IjoxMCwiaCI6MTIsIm0iOls2LDksMTIsMTMsMTksMjMsMjksMzUsNDgsNTEsNTMsNTYsNTcsNjEsNjYsODAsODUsOTIsOTMsMTA0XSwicyI6MTE4LCJyIjoyNDk3NzE2Mn0=","eyJ3IjoxMCwiaCI6MTIsIm0iOls4LDEyLDEzLDIwLDI1LDI3LDQyLDUwLDU0LDU5LDYxLDY0LDY3LDcxLDgyLDg1LDk1LDEwNiwxMTAsMTE3XSwicyI6MTE5LCJyIjoxMzk2NzU5ODkxfQ==","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDgsMjAsMzEsMzUsNDksNTMsNzEsNzQsNzcsODIsOTAsOTUsMTAxLDEwMiwxMDgsMTEwLDExMSwxMTUsMTE4XSwicyI6MjgsInIiOjIxMzQ5NzgwODF9","eyJ3IjoxMCwiaCI6MTIsIm0iOlsyLDYsOCwxMCwxOSwyMCwzMywzOCw0Nyw1Niw2Niw3MSw3OCw4MSw5Myw5NSw5NiwxMDYsMTA5LDExNV0sInMiOjUxLCJyIjoxNDkxNDAxMzg0fQ=="],"board":true};
-(function () {
+// ---- today's puzzle comes from the web app at START (inlined into every daily game page) ----
+// Maurice, 2026-11-29 (game audit): the pages no longer carry the puzzles. Before, every day's puzzle through Dec 31 sat in
+// the page, so tomorrow's answer could be read early and a puzzle could be solved before START. Now START asks the web app
+// (action=dailystart) for a ticket and today's puzzle together, so the clock is already running when the puzzle first
+// reaches the player. The puzzle is kept on the device for the rest of the day, so a reload never asks again.
+// HGServe.when(o, run): o = { key, label, startDate, serve: { count, skip: [days] } }; run() goes once o.puzzles holds
+// today's puzzle (or at once on a day with no puzzle). o.wrap: the element to cover until then (default .hg-card).
+var HGServe = (function () {
+  var TZ = 'America/New_York', ME = 'thLoot:me', REC = 'thDaily:', PUZ = 'thDailyP:';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
+  var OK_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  }
+  function dayNum(ds) { var p = ds.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function send(payload, done, attempt) {
+    attempt = attempt || 1;
+    var settled = false, finish = function (res) {
+      if (settled) return; settled = true;
+      if ((!res || (!res.ok && /^(network|server|empty)$/.test(res.error || ''))) && attempt < 3) return setTimeout(function () { send(payload, done, attempt + 1); }, 1500);
+      done(res);
+    };
+    try { fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); }).then(finish).catch(function () { jsonp(payload, finish); }); }
+    catch (e) { jsonp(payload, finish); }
+  }
+  function jsonp(payload, done) {
+    var name = 'hgscb' + Math.random().toString(36).slice(2), q = ['callback=' + name], s = document.createElement('script');
+    for (var k in payload) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]));
+    var t = setTimeout(function () { clean(); done({ ok: false, error: 'network' }); }, 20000);
+    function clean() { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function (res) { clean(); done(res); };
+    s.onerror = function () { clean(); done({ ok: false, error: 'network' }); };
+    s.src = ENDPOINT + '?' + q.join('&'); document.body.appendChild(s);
+  }
+  var CSS = '.hgs-wait>:not(.hgs-cover){display:none!important}' +
+    '.hgs-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:320px;padding:48px 24px 32px;background:#0b170f;border:3px solid #111;text-align:center;box-sizing:border-box}' +
+    '.hgs-cover h2{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.03em;color:#a2f590}' +
+    '.hgs-cover button{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:16px 48px;cursor:pointer}' +
+    '.hgs-cover button[disabled]{opacity:.6;cursor:wait}' +
+    '.hgs-cover p{margin:0;max-width:340px;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;line-height:1.5;letter-spacing:.04em;color:#fffffe}' +
+    '.hgs-cover .hgs-msg{min-height:1.5em;color:#ffb48f}' +
+    '.hgs-who{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;text-align:left}' +
+    '.hgs-who label{display:flex;flex-direction:column;gap:6px;font-family:"Almarai",sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#a2f590}' +
+    '.hgs-who input{font:16px "Almarai",sans-serif;padding:10px 12px;border:2px solid #fffffe;border-radius:0;background:#fffffe;color:#0b170f}';
+
+  function when(o, run) {
+    var sv = o.serve;
+    if (!sv) { run(); return; }
+    var day = today(), index = dayNum(day) - dayNum(o.startDate), game = o.key;
+    var list = []; for (var i = 0; i < sv.count; i++) list.push('');
+    o.puzzles = list;
+    // a day with no puzzle (before the first, after the last, or skipped): the game shows its own message
+    if (index < 0 || index >= sv.count || (sv.skip || []).indexOf(day) >= 0) { run(); return; }
+    var PK = PUZ + game + ':' + day;
+    try { for (var j = localStorage.length - 1; j >= 0; j--) { var k = localStorage.key(j); if (k && k.indexOf(PUZ + game + ':') === 0 && k !== PK) localStorage.removeItem(k); } } catch (e) {}
+    var cached = get(PK);
+    if (typeof cached === 'string' && cached) { list[index] = cached; run(); return; }
+
+    if (!document.getElementById('hgs-css')) { var st = document.createElement('style'); st.id = 'hgs-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var wrap = o.wrap ? document.querySelector(o.wrap) : document.querySelector('.hg-card');
+    if (!wrap) { run(); return; }
+    var me = get(ME) || {}, rec = get(REC + game + ':' + day);
+    var ask = !rec && (!OK_EMAIL.test(String(me.email || '').trim()) || !String(me.first_name || '').trim());
+    var cover = document.createElement('div'); cover.className = 'hgs-cover';
+    cover.innerHTML = '<h2>' + esc(o.label) + '</h2>' + (ask ? '<div class="hgs-who"><p>Who’s playing? Pressing START puts you on this week’s board, and solving saves your streak.</p>' +
+      '<label>First name<input class="hgs-first" autocomplete="given-name" value="' + esc(me.first_name || '') + '"></label>' +
+      '<label>Your email<input class="hgs-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="' + esc(me.email || '') + '"></label></div>' : '') +
+      '<button type="button">START</button><p class="hgs-msg" aria-live="polite"></p><p>The clock starts the moment you press START and keeps running until you solve it.</p>';
+    wrap.classList.add('hgs-wait'); wrap.insertBefore(cover, wrap.firstChild);
+    var btn = cover.querySelector('button'), msg = cover.querySelector('.hgs-msg'), busy = false;
+
+    function fetchPuzzle() {
+      if (busy) return; busy = true; btn.disabled = true; msg.textContent = 'Getting today’s puzzle…';
+      var who = get(ME) || {};
+      send({ action: 'dailystart', game: game, day: day, email: String(who.email || '').trim(), first_name: who.first_name || '', handle: who.handle || '', want: 'puzzle' }, function (res) {
+        busy = false; btn.disabled = false;
+        if (res && res.ok && res.ticket) {
+          var r = get(REC + game + ':' + day) || { local: Date.now() };
+          if (!r.ticket) { r.ticket = res.ticket; if (res.again && res.t0 && res.now && !r.end) r.local = Date.now() - Math.max(0, res.now - res.t0); }
+          put(REC + game + ':' + day, r);
+        }
+        if (res && res.ok && typeof res.puzzle === 'string' && res.puzzle) {
+          put(PK, res.puzzle); list[index] = res.puzzle;
+          cover.remove(); wrap.classList.remove('hgs-wait');
+          run();
+          return;
+        }
+        msg.textContent = res && res.error === 'email' ? 'That email does not look right.'
+          : res && res.error === 'stale' ? 'A new day just started. Reload the page for today’s puzzle.'
+          : 'Today’s puzzle didn’t load. Press START to try again.';
+      });
+    }
+    btn.onclick = function () {
+      if (ask) {
+        var fn = cover.querySelector('.hgs-first').value.trim(), em = cover.querySelector('.hgs-email').value.trim();
+        if (!fn) { msg.textContent = 'A first name, please.'; return; }
+        if (!OK_EMAIL.test(em)) { msg.textContent = 'That email does not look right.'; return; }
+        var m = get(ME) || {}; if (m.email && m.email.toLowerCase() !== em.toLowerCase()) m = {};
+        m.email = em; m.first_name = fn; put(ME, m);
+      }
+      // the clock starts now, as the board's own START would start it
+      if (!get(REC + game + ':' + day)) put(REC + game + ':' + day, { local: Date.now() });
+      fetchPuzzle();
+    };
+    // already started today on this device (the puzzle was cleared, or the answer was lost): fetch it straight away
+    if (rec) fetchPuzzle();
+  }
+  return { when: when, today: today };
+})();
+</script>
+<script>
+var HG_GAME = {"key":"sky_mines","label":"Sky Mines","points":25,"startDate":"2026-10-02","unlockAt":0,"ready":true,"noun":"Field","storeKey":"thSM","puzzles":[],"board":true,"serve":{"count":91,"skip":[]}};
+HGServe.when(HG_GAME, function () {
   var g = HG.start(HG_GAME);
   if (!g) return;
   // Today's field: P.m = the mines, P.s = the starting cloud (always clear, opened for everyone at START), P.r = the wind's seed.
@@ -1303,7 +1418,7 @@ var HG_GAME = {"key":"sky_mines","label":"Sky Mines","points":25,"startDate":"20
   });
   if (st.done === 'win') finish();
   if (/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1(&|$)/.test(location.search)) window.__skyMines = { state: function () { return { W: W, H: H, mine: st.mine.slice(), open: st.open.slice(), spot: st.spot.slice(), flag: st.flag.slice(), moves: st.moves, done: st.done || '', started: !!st.started }; }, act: act, flag: toggleFlag };
-})();
+});
 
 </script>
 <!-- END OF FILE - if you cannot find this comment after pasting, the paste was truncated -->

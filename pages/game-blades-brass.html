@@ -657,7 +657,7 @@ var HG = (function () {
         '.hg-gate p{margin:0;font-weight:700;font-size:15px;letter-spacing:.06em;line-height:1.5;color:#fffffe;max-width:300px}';
       document.head.appendChild(css);
     }
-    if (started) { go(); return; }
+    if (started || (gateBoard && gateBoard.started())) { go(); return; }   // START was pressed on the puzzle cover (HGServe)
     if (gateBoard) { gateBoard.cover(el, go); return; }   // a board game: its name and START, and the server's clock
     var box = document.createElement('div'); box.className = 'hg-gatebox';
     el.parentNode.insertBefore(box, el); box.appendChild(el); el.classList.add('hg-gated');
@@ -1097,8 +1097,123 @@ var HGBoard = (function () {
 (function bleed(){var p=document.getElementById('hg-page'),cw=p&&p.closest('.content-wrapper'),sec=p&&p.closest('.page-section');if(cw){cw.style.paddingTop='0';cw.style.paddingBottom='0';}if(sec)sec.style.minHeight='0';var fe=p&&p.closest('.fluid-engine');if(fe)fe.style.display='block';})();
 </script>
 <script>
-var HG_GAME = {"key":"blades_brass","label":"Blades & Brass","points":25,"startDate":"2026-10-02","unlockAt":50000,"ready":true,"noun":"Board","storeKey":"thBB","puzzles":["eyJnaXZlbnMiOiIuQlMuLi4uQkIuLi5TLi4uUy4uLlNTLi5TLi4uQi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLi5TLkIuLlNTLi4uLi4uLi4uUy4uU1NCUy4uLlMuLi4uLi4ifQ==","eyJnaXZlbnMiOiJCQi4uLi4uLi4uLlMuLi4uUy5CLkIuUy4uLi5TLlMuLi4uUy4ifQ==","eyJnaXZlbnMiOiIuLi4uUy5CLi4uLkIuLi5TLi4uQi5TLi5CQlMuLi4uLi4uLkIifQ==","eyJnaXZlbnMiOiJCLi5CUy4uLi4uLi4uQi4uU1MuLi4uLi5TLi4uLlMuLi5CQi4ifQ==","eyJnaXZlbnMiOiIuQi4uQi4uLi5CLi4uQi5CLlNCLlMuLi4uLi5CLi5TLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLlMuLi5CLlMuLi4uLi5CLi5CUy5CLi4uLlMuLi4uQi4uUy4ifQ==","eyJnaXZlbnMiOiJCLi4uLi4uQi4uLi4uLi4uU1NCLi4uUy4uUy4uLi4uLkJCUy4ifQ==","eyJnaXZlbnMiOiJTLi5TLi4uQkIuLi5CLi4uLi4uLi5CLkIuLlMuLkIuLkIuLi4ifQ==","eyJnaXZlbnMiOiJTLi5TLi4uLi4uLi4uQi4uLkIuLi5TLi4uLi4uU1MuQkIuLkIifQ==","eyJnaXZlbnMiOiIuLi4uQkIuLi4uLi5CLlMuLi4uQi4uQi4uLi4uQlMuLlMuLlMifQ==","eyJnaXZlbnMiOiIuU1MuLi5TLi4uLi4uLlMuU1MuLi5TLlMuLi4uLi4uUy5TLi4ifQ==","eyJnaXZlbnMiOiIuUy5TQi4uLi4uLkIuLkIuUy4uUy4uUy4uLkIuLi5TLi4uLi4ifQ==","eyJnaXZlbnMiOiJCQi4uLi4uLi5CQi4uLi5CLi4uUy4uLi5TQi4uQlMuLi4uLi4ifQ==","eyJnaXZlbnMiOiJCQi4uLi4uLlNCUy4uLi4uLkJTLi4uLi4uQi4uQi4uLi4uQi4ifQ==","eyJnaXZlbnMiOiIuQi4uLi4uLi5CUy4uU1MuLi4uLi4uLkIuUy4uUy4uUy5TLi4ifQ==","eyJnaXZlbnMiOiIuUy4uLi4uLlMuU0IuLi5CLkIuUy4uLi4uLi4uLlNCLlMuLi4ifQ==","eyJnaXZlbnMiOiIuQi4uQi5TLi5TLlMuLi5TLi4uUy4uLkIuLi5TQi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiJTLi4uLi4uLi4uLi4uQi5CQi4uQi5TLi4uLi5TLlMuQlMuLi4ifQ==","eyJnaXZlbnMiOiJCLi5TLi4uUy5TLi4uLkIuLkIuQi4uLkIuLkJTLi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuQi4uLi4uQi5CQi4uLi4uU1NTLkIuLi4uLi4uQi4uLkIuLi4ifQ==","eyJnaXZlbnMiOiIuUy5CQi4uUy4uLi5TLi5CLi4uLi4uLlNCQi5TLi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLi4uLi4uLi4uQkIuLi4uLkIuLlMuQi4uLlMuUy5TLi5TUy4ifQ==","eyJnaXZlbnMiOiIuLi5TLi5TLi5TUy4uLi4uLi4uU1MuLkIuUy4uQi4uLi4uQi4ifQ==","eyJnaXZlbnMiOiIuLi5CLkJTU0IuUy4uLi4uLi4uLi4uLi5TLi5CQi4uUy4uLi4ifQ==","eyJnaXZlbnMiOiIuLkIuQi5CLkIuLi4uLi4uLi4uUy4uLkJTLi5CLi5TLi4uQi4ifQ==","eyJnaXZlbnMiOiIuLi4uLlMuLi5CQi5TUy4uLi4uLi4uLi4uUy5TLlNTLi5TLi4ifQ==","eyJnaXZlbnMiOiIuQi5TLi5CLi4uLi4uQi5TLkIuLlMuLi5TLi4uLi5TLi4uLlMifQ==","eyJnaXZlbnMiOiJCLi5TLlNCLi4uLi4uUy5CLi5CLi4uLi4uUy4uLi4uUy5TLi4ifQ==","eyJnaXZlbnMiOiIuQkIuLlMuLi5CLlMuQi4uLi5TLi4uQi4uLlNTLi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuQkIuLi5TLi4uU0IuLi4uLi5TLi4uLlMuQi4uLlMuLlMuLi4ifQ==","eyJnaXZlbnMiOiIuQi4uLkIuQi4uQkIuLi4uQi5CLi4uLi4uLkIuLlMuLkIuLi4ifQ==","eyJnaXZlbnMiOiIuUy5CLi5CUy4uU0JCLi4uLi4uLi4uUy4uU0IuLi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuQi5TLkIuLi5TLkIuLi4uUy4uLi5CLi4uLi4uUy4uLlMuUy4ifQ==","eyJnaXZlbnMiOiIuLi5CLi5TLlNCLi4uQi4uQi4uLlMuLi4uLi4uLlMuUy4uLlMifQ==","eyJnaXZlbnMiOiIuU0JTLi5TUy4uLi4uLi5CLi4uLkJCLi5CLi4uLi5CLi4uLi4ifQ==","eyJnaXZlbnMiOiJTLi4uLi5CLi4uLi4uQi4uQkIuQi4uLi5TLi4uUy4uLi5CQi4ifQ==","eyJnaXZlbnMiOiJCLi4uLi5CLi5CUy4uLi5CLi4uUy4uUy4uUy4uLkIuLi5CLi4ifQ==","eyJnaXZlbnMiOiIuLkJCLi4uQi5CQi4uUy4uLi4uLi4uUy4uUy5CLi5TLi4uLi4ifQ==","eyJnaXZlbnMiOiIuU0IuLi5CLkIuUy4uLi5CLi4uUy4uLi4uLi5CLkIuLi4uU0IifQ==","eyJnaXZlbnMiOiIuLlMuLi5CLlMuLi5CLi5CLi4uLlMuLi4uLi5CLi4uLkJCLkIifQ==","eyJnaXZlbnMiOiIuLi4uLi4uLi4uQi5TLlNTLi4uU1MuLi5TLkIuLi5TLlMuLi4ifQ==","eyJnaXZlbnMiOiIuLi4uUy5CLi5TLkIuLi4uLi5TUy4uLi5CLi5CLi4uQi5CLi4ifQ==","eyJnaXZlbnMiOiJCLkIuQi4uU0IuLi4uLi4uU0IuLi4uUy5TLi5CLi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuQi5CLi5TQi4uQi4uLi5CLi4uLlMuLi5CLi4uQi4uLlMuLi4ifQ==","eyJnaXZlbnMiOiJTLi5CLi4uQi5CLlNCLi4uQi4uQi4uLi4uLkIuLi4uLi4uUy4ifQ==","eyJnaXZlbnMiOiIuLi5CLkIuQi4uLkJTLi5CLi4uLi5TLlMuLlMuLi5CLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLi5TLlMuQi4uLi4uQi4uQkJTLi4uLi5CLi4uLi4uQkIuLi4ifQ==","eyJnaXZlbnMiOiIuLi4uQi5CLi4uQi4uLlMuLi5CLi4uLlNCQi4uQi4uLlMuLi4ifQ==","eyJnaXZlbnMiOiIuLlMuLi5CQi5TLi4uLi4uQi4uLlMuUy5CLi4uQi5CLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLi5TLi4uLi5TLlMuQi4uLlMuQi4uLi5CLkIuLi4uQi4uLlMifQ==","eyJnaXZlbnMiOiJTLlNTLi4uU1MuLi4uLi4uLi4uLkJTQi4uLi4uLi4uLi5TLkIifQ==","eyJnaXZlbnMiOiIuLlNCLi4uQkIuLi4uLlNTLi4uLlMuQi4uLi4uLi4uLi5TLlMifQ==","eyJnaXZlbnMiOiIuLkIuLi4uLi4uQi4uQi5CQi4uLi5CLlMuQkIuLi4uLi4uQi4ifQ==","eyJnaXZlbnMiOiJCLi5CLi4uLi4uLkJTQkIuLi4uLi4uQi4uLlNTLi4uLi5TLi4ifQ==","eyJnaXZlbnMiOiJTLi4uUy4uLi4uLi4uLkIuLkJTUy4uU0IuLi4uLi4uLkJCLi4ifQ==","eyJnaXZlbnMiOiJTLi4uQlNTLlMuUy4uLi5CLi4uLi4uLi4uUy4uQkIuLi4uLi4ifQ==","eyJnaXZlbnMiOiJCLi4uLi4uQi5CUy4uLi4uLkJTUy5CLi4uLi5CLi4uLi4uLlMifQ==","eyJnaXZlbnMiOiJCLi4uQi4uQi4uLi5CLkJCLi4uLkIuLi4uUy4uQi4uUy4uLi4ifQ==","eyJnaXZlbnMiOiIuU1MuLlMuLlMuLi5TLi5CLi5TLi4uLi5CLi5CLkIuLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLi4uQi4uLi5TLi4uLi4uUy4uLi4uLkIuU1NCLi4uUy5TLlMifQ==","eyJnaXZlbnMiOiJCQi4uLi4uLi5CLi4uLi4uLkJTLi5TLi4uLi5TLlNCLlMuLi4ifQ==","eyJnaXZlbnMiOiIuLi4uLlMuLi5CLi5TLi5TUy4uQi4uLlMuLi5TLlMuQlMuLi4ifQ==","eyJnaXZlbnMiOiJTLi4uLi4uLlMuLi4uQi5TQi4uLkIuQi4uLi4uLi4uQkIuUy4ifQ==","eyJnaXZlbnMiOiIuQi5CLi5TLi5CQi4uLi4uUy4uLi5CLi4uLlMuLkIuLi4uUy4ifQ==","eyJnaXZlbnMiOiIuLlNCLi4uQlMuLi4uQi4uLi4uLi5CLi4uUy5CQi4uLi4uQi4ifQ==","eyJnaXZlbnMiOiIuLi5CLi4uLlMuLi5TLlMuLi4uUy5TUy4uQi4uQi4uQi4uLi4ifQ==","eyJnaXZlbnMiOiIuLlMuUy4uLlMuLkJCLi4uQi5CLi4uLkIuLkIuLi5CLi5TLi4ifQ==","eyJnaXZlbnMiOiIuLkIuUy4uUy5CQi4uLi4uUy4uLi4uLi4uLi5TLi5TLi5TLlMifQ==","eyJnaXZlbnMiOiIuLlMuLlMuQi4uLkIuLkJCLi4uQi5CLi4uLi4uUy4uLi5CUy4ifQ==","eyJnaXZlbnMiOiIuLi5TQi4uLi5TUy4uUy4uLi4uLkIuLi4uUy4uQi4uQi4uLlMifQ==","eyJnaXZlbnMiOiIuLi4uU1MuLkIuLi4uLi4uQkJTLlNTLi4uUy4uLi4uUy4uLi4ifQ==","eyJnaXZlbnMiOiIuLi4uU1MuLi4uQlMuLi5CLi4uLkIuLi4uUy4uLi5CLlMuLkIifQ==","eyJnaXZlbnMiOiIuQi4uU0IuQi4uLi5CLkIuLi4uLi4uLi4uQkIuLi4uLi4uU1MifQ==","eyJnaXZlbnMiOiIuUy4uQi4uLi5CQi4uUy4uLi4uLkIuLi4uLi4uQkJTLkIuLi4ifQ==","eyJnaXZlbnMiOiJCLkIuQi4uLi5TLi4uUy5CLi5CLi4uLlMuLi5TLi4uLi4uQi4ifQ==","eyJnaXZlbnMiOiIuLkIuLlMuLi4uQi5TLkIuLi4uUy4uQi4uQi4uLi4uLkJTLlMifQ==","eyJnaXZlbnMiOiIuQi4uLi5TLi4uLi4uLkIuLkIuQi5TLi4uLi4uQi5CLkIuQi4ifQ==","eyJnaXZlbnMiOiJCLi4uLi4uLi4uLi4uUy5CLkJCLkJCLi5CLi4uLi4uUy4uUy4ifQ==","eyJnaXZlbnMiOiIuQkIuQlMuLi4uLi4uLkJCLlMuLlMuLlNCLi4uLi4uLi4uLi4ifQ==","eyJnaXZlbnMiOiIuLi4uLi4uLi5CQi5TLi4uLlMuLi4uLkJTLlMuLi4uQi5CUy4ifQ==","eyJnaXZlbnMiOiIuQi4uUy4uQi5CUy5CLi4uLi4uLi5TLlMuQi4uLi5TLi4uLi4ifQ==","eyJnaXZlbnMiOiIuUy4uLkIuLkIuLi4uLkJTLi4uLi4uLi4uLi5TLkJTQkIuLi4ifQ==","eyJnaXZlbnMiOiIuQi4uLi5TQlNTLi4uLi5TLi4uUy4uQi4uLi4uLkIuUy4uLi4ifQ==","eyJnaXZlbnMiOiIuLi5CLi5CLi5CLkIuLlMuLi4uLi4uLlMuLkIuUy4uLi5TLlMifQ==","eyJnaXZlbnMiOiIuLkIuLi4uLi4uU1MuLlMuLlMuLi4uLi4uLi4uQi5CUy5TQi4ifQ==","eyJnaXZlbnMiOiIuLkIuQi4uUy4uQkIuLi4uLi4uLkJTLi4uUy4uLkJTLi4uLi4ifQ==","eyJnaXZlbnMiOiIuQkIuLi4uQi4uLi4uLi4uQkIuLlMuLlMuUy4uLlMuLkIuLi4ifQ==","eyJnaXZlbnMiOiJCLi5TLkJTLi5TLi4uLi4uLi4uLi4uUy4uLi4uLkJCLkIuUy4ifQ==","eyJnaXZlbnMiOiJCLi4uLi5CUy4uLi4uLkJCLi4uLi4uLi5CU0IuLkIuLi5TLi4ifQ==","eyJnaXZlbnMiOiIuLi4uQi4uUy5CLi5CLi5CUy4uLkIuLi4uLi4uU1MuLi4uUy4ifQ=="],"board":true};
-(function () {
+// ---- today's puzzle comes from the web app at START (inlined into every daily game page) ----
+// Maurice, 2026-11-29 (game audit): the pages no longer carry the puzzles. Before, every day's puzzle through Dec 31 sat in
+// the page, so tomorrow's answer could be read early and a puzzle could be solved before START. Now START asks the web app
+// (action=dailystart) for a ticket and today's puzzle together, so the clock is already running when the puzzle first
+// reaches the player. The puzzle is kept on the device for the rest of the day, so a reload never asks again.
+// HGServe.when(o, run): o = { key, label, startDate, serve: { count, skip: [days] } }; run() goes once o.puzzles holds
+// today's puzzle (or at once on a day with no puzzle). o.wrap: the element to cover until then (default .hg-card).
+var HGServe = (function () {
+  var TZ = 'America/New_York', ME = 'thLoot:me', REC = 'thDaily:', PUZ = 'thDailyP:';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
+  var OK_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  }
+  function dayNum(ds) { var p = ds.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function send(payload, done, attempt) {
+    attempt = attempt || 1;
+    var settled = false, finish = function (res) {
+      if (settled) return; settled = true;
+      if ((!res || (!res.ok && /^(network|server|empty)$/.test(res.error || ''))) && attempt < 3) return setTimeout(function () { send(payload, done, attempt + 1); }, 1500);
+      done(res);
+    };
+    try { fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); }).then(finish).catch(function () { jsonp(payload, finish); }); }
+    catch (e) { jsonp(payload, finish); }
+  }
+  function jsonp(payload, done) {
+    var name = 'hgscb' + Math.random().toString(36).slice(2), q = ['callback=' + name], s = document.createElement('script');
+    for (var k in payload) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]));
+    var t = setTimeout(function () { clean(); done({ ok: false, error: 'network' }); }, 20000);
+    function clean() { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function (res) { clean(); done(res); };
+    s.onerror = function () { clean(); done({ ok: false, error: 'network' }); };
+    s.src = ENDPOINT + '?' + q.join('&'); document.body.appendChild(s);
+  }
+  var CSS = '.hgs-wait>:not(.hgs-cover){display:none!important}' +
+    '.hgs-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:320px;padding:48px 24px 32px;background:#0b170f;border:3px solid #111;text-align:center;box-sizing:border-box}' +
+    '.hgs-cover h2{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.03em;color:#a2f590}' +
+    '.hgs-cover button{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:16px 48px;cursor:pointer}' +
+    '.hgs-cover button[disabled]{opacity:.6;cursor:wait}' +
+    '.hgs-cover p{margin:0;max-width:340px;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;line-height:1.5;letter-spacing:.04em;color:#fffffe}' +
+    '.hgs-cover .hgs-msg{min-height:1.5em;color:#ffb48f}' +
+    '.hgs-who{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;text-align:left}' +
+    '.hgs-who label{display:flex;flex-direction:column;gap:6px;font-family:"Almarai",sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#a2f590}' +
+    '.hgs-who input{font:16px "Almarai",sans-serif;padding:10px 12px;border:2px solid #fffffe;border-radius:0;background:#fffffe;color:#0b170f}';
+
+  function when(o, run) {
+    var sv = o.serve;
+    if (!sv) { run(); return; }
+    var day = today(), index = dayNum(day) - dayNum(o.startDate), game = o.key;
+    var list = []; for (var i = 0; i < sv.count; i++) list.push('');
+    o.puzzles = list;
+    // a day with no puzzle (before the first, after the last, or skipped): the game shows its own message
+    if (index < 0 || index >= sv.count || (sv.skip || []).indexOf(day) >= 0) { run(); return; }
+    var PK = PUZ + game + ':' + day;
+    try { for (var j = localStorage.length - 1; j >= 0; j--) { var k = localStorage.key(j); if (k && k.indexOf(PUZ + game + ':') === 0 && k !== PK) localStorage.removeItem(k); } } catch (e) {}
+    var cached = get(PK);
+    if (typeof cached === 'string' && cached) { list[index] = cached; run(); return; }
+
+    if (!document.getElementById('hgs-css')) { var st = document.createElement('style'); st.id = 'hgs-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var wrap = o.wrap ? document.querySelector(o.wrap) : document.querySelector('.hg-card');
+    if (!wrap) { run(); return; }
+    var me = get(ME) || {}, rec = get(REC + game + ':' + day);
+    var ask = !rec && (!OK_EMAIL.test(String(me.email || '').trim()) || !String(me.first_name || '').trim());
+    var cover = document.createElement('div'); cover.className = 'hgs-cover';
+    cover.innerHTML = '<h2>' + esc(o.label) + '</h2>' + (ask ? '<div class="hgs-who"><p>Who’s playing? Pressing START puts you on this week’s board, and solving saves your streak.</p>' +
+      '<label>First name<input class="hgs-first" autocomplete="given-name" value="' + esc(me.first_name || '') + '"></label>' +
+      '<label>Your email<input class="hgs-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="' + esc(me.email || '') + '"></label></div>' : '') +
+      '<button type="button">START</button><p class="hgs-msg" aria-live="polite"></p><p>The clock starts the moment you press START and keeps running until you solve it.</p>';
+    wrap.classList.add('hgs-wait'); wrap.insertBefore(cover, wrap.firstChild);
+    var btn = cover.querySelector('button'), msg = cover.querySelector('.hgs-msg'), busy = false;
+
+    function fetchPuzzle() {
+      if (busy) return; busy = true; btn.disabled = true; msg.textContent = 'Getting today’s puzzle…';
+      var who = get(ME) || {};
+      send({ action: 'dailystart', game: game, day: day, email: String(who.email || '').trim(), first_name: who.first_name || '', handle: who.handle || '', want: 'puzzle' }, function (res) {
+        busy = false; btn.disabled = false;
+        if (res && res.ok && res.ticket) {
+          var r = get(REC + game + ':' + day) || { local: Date.now() };
+          if (!r.ticket) { r.ticket = res.ticket; if (res.again && res.t0 && res.now && !r.end) r.local = Date.now() - Math.max(0, res.now - res.t0); }
+          put(REC + game + ':' + day, r);
+        }
+        if (res && res.ok && typeof res.puzzle === 'string' && res.puzzle) {
+          put(PK, res.puzzle); list[index] = res.puzzle;
+          cover.remove(); wrap.classList.remove('hgs-wait');
+          run();
+          return;
+        }
+        msg.textContent = res && res.error === 'email' ? 'That email does not look right.'
+          : res && res.error === 'stale' ? 'A new day just started. Reload the page for today’s puzzle.'
+          : 'Today’s puzzle didn’t load. Press START to try again.';
+      });
+    }
+    btn.onclick = function () {
+      if (ask) {
+        var fn = cover.querySelector('.hgs-first').value.trim(), em = cover.querySelector('.hgs-email').value.trim();
+        if (!fn) { msg.textContent = 'A first name, please.'; return; }
+        if (!OK_EMAIL.test(em)) { msg.textContent = 'That email does not look right.'; return; }
+        var m = get(ME) || {}; if (m.email && m.email.toLowerCase() !== em.toLowerCase()) m = {};
+        m.email = em; m.first_name = fn; put(ME, m);
+      }
+      // the clock starts now, as the board's own START would start it
+      if (!get(REC + game + ':' + day)) put(REC + game + ':' + day, { local: Date.now() });
+      fetchPuzzle();
+    };
+    // already started today on this device (the puzzle was cleared, or the answer was lost): fetch it straight away
+    if (rec) fetchPuzzle();
+  }
+  return { when: when, today: today };
+})();
+</script>
+<script>
+var HG_GAME = {"key":"blades_brass","label":"Blades & Brass","points":25,"startDate":"2026-10-02","unlockAt":50000,"ready":true,"noun":"Board","storeKey":"thBB","puzzles":[],"board":true,"serve":{"count":91,"skip":[]}};
+HGServe.when(HG_GAME, function () {
   var g = HG.start(HG_GAME);
   if (!g) return;
   var P = JSON.parse(HG.b64(g.puzzle)), st = g.state, N = 6, IMG = { S: 'https://africhmaurice.github.io/site/assets/games/swords.png', B: 'https://africhmaurice.github.io/site/assets/games/brass-point.png' };
@@ -1191,7 +1306,7 @@ var HG_GAME = {"key":"blades_brass","label":"Blades & Brass","points":25,"startD
   paint();
   HG.gate(board, st.done || st.started || st.secs > 0, function () { if (!st.started) { st.started = true; g.save(); } });
   if (st.done === 'win') finish();
-})();
+});
 
 </script>
 <!-- END OF FILE - if you cannot find this comment after pasting, the paste was truncated -->

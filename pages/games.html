@@ -856,6 +856,121 @@ var HGBoard = (function () {
 </script>
 <!-- DAILYBOARD:END -->
 <script>
+// ---- today's puzzle comes from the web app at START (inlined into every daily game page) ----
+// Maurice, 2026-11-29 (game audit): the pages no longer carry the puzzles. Before, every day's puzzle through Dec 31 sat in
+// the page, so tomorrow's answer could be read early and a puzzle could be solved before START. Now START asks the web app
+// (action=dailystart) for a ticket and today's puzzle together, so the clock is already running when the puzzle first
+// reaches the player. The puzzle is kept on the device for the rest of the day, so a reload never asks again.
+// HGServe.when(o, run): o = { key, label, startDate, serve: { count, skip: [days] } }; run() goes once o.puzzles holds
+// today's puzzle (or at once on a day with no puzzle). o.wrap: the element to cover until then (default .hg-card).
+var HGServe = (function () {
+  var TZ = 'America/New_York', ME = 'thLoot:me', REC = 'thDaily:', PUZ = 'thDailyP:';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
+  var OK_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  }
+  function dayNum(ds) { var p = ds.split('-'); return Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000); }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function send(payload, done, attempt) {
+    attempt = attempt || 1;
+    var settled = false, finish = function (res) {
+      if (settled) return; settled = true;
+      if ((!res || (!res.ok && /^(network|server|empty)$/.test(res.error || ''))) && attempt < 3) return setTimeout(function () { send(payload, done, attempt + 1); }, 1500);
+      done(res);
+    };
+    try { fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload) }).then(function (r) { return r.json(); }).then(finish).catch(function () { jsonp(payload, finish); }); }
+    catch (e) { jsonp(payload, finish); }
+  }
+  function jsonp(payload, done) {
+    var name = 'hgscb' + Math.random().toString(36).slice(2), q = ['callback=' + name], s = document.createElement('script');
+    for (var k in payload) q.push(encodeURIComponent(k) + '=' + encodeURIComponent(payload[k]));
+    var t = setTimeout(function () { clean(); done({ ok: false, error: 'network' }); }, 20000);
+    function clean() { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
+    window[name] = function (res) { clean(); done(res); };
+    s.onerror = function () { clean(); done({ ok: false, error: 'network' }); };
+    s.src = ENDPOINT + '?' + q.join('&'); document.body.appendChild(s);
+  }
+  var CSS = '.hgs-wait>:not(.hgs-cover){display:none!important}' +
+    '.hgs-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:320px;padding:48px 24px 32px;background:#0b170f;border:3px solid #111;text-align:center;box-sizing:border-box}' +
+    '.hgs-cover h2{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.03em;color:#a2f590}' +
+    '.hgs-cover button{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:16px 48px;cursor:pointer}' +
+    '.hgs-cover button[disabled]{opacity:.6;cursor:wait}' +
+    '.hgs-cover p{margin:0;max-width:340px;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;line-height:1.5;letter-spacing:.04em;color:#fffffe}' +
+    '.hgs-cover .hgs-msg{min-height:1.5em;color:#ffb48f}' +
+    '.hgs-who{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;text-align:left}' +
+    '.hgs-who label{display:flex;flex-direction:column;gap:6px;font-family:"Almarai",sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;color:#a2f590}' +
+    '.hgs-who input{font:16px "Almarai",sans-serif;padding:10px 12px;border:2px solid #fffffe;border-radius:0;background:#fffffe;color:#0b170f}';
+
+  function when(o, run) {
+    var sv = o.serve;
+    if (!sv) { run(); return; }
+    var day = today(), index = dayNum(day) - dayNum(o.startDate), game = o.key;
+    var list = []; for (var i = 0; i < sv.count; i++) list.push('');
+    o.puzzles = list;
+    // a day with no puzzle (before the first, after the last, or skipped): the game shows its own message
+    if (index < 0 || index >= sv.count || (sv.skip || []).indexOf(day) >= 0) { run(); return; }
+    var PK = PUZ + game + ':' + day;
+    try { for (var j = localStorage.length - 1; j >= 0; j--) { var k = localStorage.key(j); if (k && k.indexOf(PUZ + game + ':') === 0 && k !== PK) localStorage.removeItem(k); } } catch (e) {}
+    var cached = get(PK);
+    if (typeof cached === 'string' && cached) { list[index] = cached; run(); return; }
+
+    if (!document.getElementById('hgs-css')) { var st = document.createElement('style'); st.id = 'hgs-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var wrap = o.wrap ? document.querySelector(o.wrap) : document.querySelector('.hg-card');
+    if (!wrap) { run(); return; }
+    var me = get(ME) || {}, rec = get(REC + game + ':' + day);
+    var ask = !rec && (!OK_EMAIL.test(String(me.email || '').trim()) || !String(me.first_name || '').trim());
+    var cover = document.createElement('div'); cover.className = 'hgs-cover';
+    cover.innerHTML = '<h2>' + esc(o.label) + '</h2>' + (ask ? '<div class="hgs-who"><p>Who’s playing? Pressing START puts you on this week’s board, and solving saves your streak.</p>' +
+      '<label>First name<input class="hgs-first" autocomplete="given-name" value="' + esc(me.first_name || '') + '"></label>' +
+      '<label>Your email<input class="hgs-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" value="' + esc(me.email || '') + '"></label></div>' : '') +
+      '<button type="button">START</button><p class="hgs-msg" aria-live="polite"></p><p>The clock starts the moment you press START and keeps running until you solve it.</p>';
+    wrap.classList.add('hgs-wait'); wrap.insertBefore(cover, wrap.firstChild);
+    var btn = cover.querySelector('button'), msg = cover.querySelector('.hgs-msg'), busy = false;
+
+    function fetchPuzzle() {
+      if (busy) return; busy = true; btn.disabled = true; msg.textContent = 'Getting today’s puzzle…';
+      var who = get(ME) || {};
+      send({ action: 'dailystart', game: game, day: day, email: String(who.email || '').trim(), first_name: who.first_name || '', handle: who.handle || '', want: 'puzzle' }, function (res) {
+        busy = false; btn.disabled = false;
+        if (res && res.ok && res.ticket) {
+          var r = get(REC + game + ':' + day) || { local: Date.now() };
+          if (!r.ticket) { r.ticket = res.ticket; if (res.again && res.t0 && res.now && !r.end) r.local = Date.now() - Math.max(0, res.now - res.t0); }
+          put(REC + game + ':' + day, r);
+        }
+        if (res && res.ok && typeof res.puzzle === 'string' && res.puzzle) {
+          put(PK, res.puzzle); list[index] = res.puzzle;
+          cover.remove(); wrap.classList.remove('hgs-wait');
+          run();
+          return;
+        }
+        msg.textContent = res && res.error === 'email' ? 'That email does not look right.'
+          : res && res.error === 'stale' ? 'A new day just started. Reload the page for today’s puzzle.'
+          : 'Today’s puzzle didn’t load. Press START to try again.';
+      });
+    }
+    btn.onclick = function () {
+      if (ask) {
+        var fn = cover.querySelector('.hgs-first').value.trim(), em = cover.querySelector('.hgs-email').value.trim();
+        if (!fn) { msg.textContent = 'A first name, please.'; return; }
+        if (!OK_EMAIL.test(em)) { msg.textContent = 'That email does not look right.'; return; }
+        var m = get(ME) || {}; if (m.email && m.email.toLowerCase() !== em.toLowerCase()) m = {};
+        m.email = em; m.first_name = fn; put(ME, m);
+      }
+      // the clock starts now, as the board's own START would start it
+      if (!get(REC + game + ':' + day)) put(REC + game + ':' + day, { local: Date.now() });
+      fetchPuzzle();
+    };
+    // already started today on this device (the puzzle was cleared, or the answer was lost): fetch it straight away
+    if (rec) fetchPuzzle();
+  }
+  return { when: when, today: today };
+})();
+</script>
+<script>
 // ---- full width, wherever Squarespace puts this block ------------------
 (function () {
   var page = document.getElementById('word-page'),
@@ -885,118 +1000,16 @@ var HGBoard = (function () {
 })();
 
 // ---- the game -----------------------------------------------------------
-(function () {
+var HG_WORD = { key: 'daily_word', label: 'Skyword', startDate: '2026-09-20', puzzles: [], serve: { count: 103, skip: [] }, wrap: '#daily-word main' };
+HGServe.when(HG_WORD, function () {
   /* ============================================================
      EDIT HERE - the word list and the day it starts.
      WORDS[0] plays on START_DATE as Word #0, WORDS[1] as Word #1, etc.
      43 words: #0 on Sept 20 2026 through #42 on Nov 1 2026.
      ============================================================ */
   var START_DATE = '2026-09-20';   // the date WORDS[0] is played, in New York
-  var WORDS = [
-    { w: 'RlJFTlM=', hint: '' }, // #0  Sep 20, 5 letters
-    { w: 'QUlSU0hJUA==', hint: '' }, // #1  Sep 21, 7 letters
-    { w: 'R0hBTg==', hint: '' }, // #2  Sep 22, 4 letters
-    { w: 'R09NQQ==', hint: '' }, // #3  Sep 23, 4 letters
-    { w: 'VFJFTkNI', hint: '' }, // #4  Sep 24, 6 letters
-    { w: 'UElSQVRF', hint: '' }, // #5  Sep 25, 6 letters
-    { w: 'RFJBR09O', hint: '' }, // #6  Sep 26, 6 letters
-    { w: 'SE9CQklU', hint: '' }, // #7  Sep 27, 6 letters
-    { w: 'V0FSUA==', hint: '' }, // #8  Sep 28, 4 letters
-    { w: 'U1BJQ0U=', hint: '' }, // #9  Sep 29, 5 letters
-    { w: 'V0laQVJE', hint: '' }, // #10 Sep 30, 6 letters
-    { w: 'Uk9CT1Q=', hint: '' }, // #11 Oct 01, 5 letters
-    { w: 'R1JJTURBUks=', hint: '' }, // #12 Oct 02, 8 letters
-    { w: 'R0FMQVhZ', hint: '' }, // #13 Oct 03, 6 letters
-    { w: 'RElSRVdPTEY=', hint: '' }, // #14 Oct 04, 8 letters
-    { w: 'UE9SVEFM', hint: '' }, // #15 Oct 05, 6 letters
-    { w: 'R09MRU0=', hint: '' }, // #16 Oct 06, 5 letters
-    { w: 'QU5EUk9JRA==', hint: '' }, // #17 Oct 07, 7 letters
-    { w: 'S1JBS0VO', hint: '' }, // #18 Oct 08, 6 letters
-    { w: 'TUFHRQ==', hint: '' }, // #19 Oct 09, 4 letters
-    { w: 'U1RBUlNISVA=', hint: '' }, // #20 Oct 10, 8 letters
-    { w: 'V1lWRVJO', hint: '' }, // #21 Oct 11, 6 letters
-    { w: 'TVVUQU5U', hint: '' }, // #22 Oct 12, 6 letters
-    { w: 'UVVFU1Q=', hint: '' }, // #23 Oct 13, 5 letters
-    { w: 'Q1lCT1JH', hint: '' }, // #24 Oct 14, 6 letters
-    { w: 'UEhPRU5JWA==', hint: '' }, // #25 Oct 15, 7 letters
-    { w: 'V1lSTQ==', hint: '' }, // #26 Oct 16, 4 letters
-    { w: 'R1JJRkZJTg==', hint: '' }, // #27 Oct 17, 7 letters
-    { w: 'TkVCVUxB', hint: '' }, // #28 Oct 18, 6 letters
-    { w: 'RUxWRU4=', hint: '' }, // #29 Oct 19, 5 letters
-    { w: 'TUFHSUM=', hint: '' }, // #30 Oct 20, 5 letters
-    { w: 'T1JD', hint: '' }, // #31 Oct 21, 3 letters
-    { w: 'QkxBREU=', hint: '' }, // #32 Oct 22, 5 letters
-    { w: 'TElUUlBH', hint: '' }, // #33 Oct 23, 6 letters
-    { w: 'R09CTElO', hint: '' }, // #34 Oct 24, 6 letters
-    { w: 'V0FSRw==', hint: '' }, // #35 Oct 25, 4 letters
-    { w: 'UlVORVM=', hint: '' }, // #36 Oct 26, 5 letters
-    { w: 'V0VSRVdPTEY=', hint: '' }, // #37 Oct 27, 8 letters
-    { w: 'VkFNUElSRQ==', hint: '' }, // #38 Oct 28, 7 letters
-    { w: 'QkFOU0hFRQ==', hint: '' }, // #39 Oct 29, 7 letters
-    { w: 'V1JBSVRI', hint: '' }, // #40 Oct 30, 6 letters
-    { w: 'V0lUQ0g=', hint: '' }, // #41 Oct 31, 5 letters
-    { w: 'VFJFQVNVUkU=', hint: '' }, // #42 Nov 01, 8 letters
-    { w: 'R0FURQ==', hint: '' }, // #43 Nov 02, 4 letters
-    { w: 'RVNDQVBF', hint: '' }, // #44 Nov 03, 6 letters
-    { w: 'U09SQ0VSWQ==', hint: '' }, // #45 Nov 04, 7 letters
-    { w: 'UEFMQUNF', hint: '' }, // #46 Nov 05, 6 letters
-    { w: 'UkFJTEdVTg==', hint: '' }, // #47 Nov 06, 7 letters
-    { w: 'VEVNUExF', hint: '' }, // #48 Nov 07, 6 letters
-    { w: 'RFJBQ09OSUM=', hint: '' }, // #49 Nov 08, 8 letters
-    { w: 'T1JBQ0xF', hint: '' }, // #50 Nov 09, 6 letters
-    { w: 'U1RPTkU=', hint: '' },  // #51 Nov 10, 5 letters
-    { w: 'U1BFTEw=', hint: '' }, // #52 Nov 11, 5 letters
-    { w: 'Q1VUTEFTUw==', hint: '' }, // #53 Nov 12, 7 letters
-    { w: 'S05JR0hU', hint: '' }, // #54 Nov 13, 6 letters
-    { w: 'Uk9DS0VU', hint: '' }, // #55 Nov 14, 6 letters
-    { w: 'QU1VTEVU', hint: '' }, // #56 Nov 15, 6 letters
-    { w: 'VFJPTEw=', hint: '' }, // #57 Nov 16, 5 letters
-    { w: 'R09MRA==', hint: '' }, // #58 Nov 17, 4 letters
-    { w: 'Q09NRVQ=', hint: '' }, // #59 Nov 18, 5 letters
-    { w: 'RFVOR0VPTg==', hint: '' }, // #60 Nov 19, 7 letters
-    { w: 'SFlEUkE=', hint: '' }, // #61 Nov 20, 5 letters
-    { w: 'QkFSRA==', hint: '' }, // #62 Nov 21, 4 letters
-    { w: 'UExBU01B', hint: '' }, // #63 Nov 22, 6 letters
-    { w: 'U0NST0xM', hint: '' }, // #64 Nov 23, 6 letters
-    { w: 'Q0FTVExF', hint: '' }, // #65 Nov 24, 6 letters
-    { w: 'QU5DSE9S', hint: '' }, // #66 Nov 25, 6 letters
-    { w: 'RkVBU1Q=', hint: '' }, // #67 Nov 26, 5 letters
-    { w: 'QUxJRU4=', hint: '' }, // #68 Nov 27, 5 letters
-    { w: 'Uk9HVUU=', hint: '' }, // #69 Nov 28, 5 letters
-    { w: 'UE9USU9O', hint: '' }, // #70 Nov 29, 6 letters
-    { w: 'VEhST05F', hint: '' }, // #71 Nov 30, 6 letters
-    { w: 'T1JCSVQ=', hint: '' }, // #72 Dec 01, 5 letters
-    { w: 'RlJPU1Q=', hint: '' }, // #73 Dec 02, 5 letters
-    { w: 'RFJVSUQ=', hint: '' }, // #74 Dec 03, 5 letters
-    { w: 'Q09NUEFTUw==', hint: '' }, // #75 Dec 04, 7 letters
-    { w: 'R1JJTU9JUkU=', hint: '' }, // #76 Dec 05, 8 letters
-    { w: 'R0VNUw==', hint: '' }, // #77 Dec 06, 4 letters
-    { w: 'VU5JQ09STg==', hint: '' }, // #78 Dec 07, 7 letters
-    { w: 'T0dSRQ==', hint: '' }, // #79 Dec 08, 4 letters
-    { w: 'UEFSUk9U', hint: '' }, // #80 Dec 09, 6 letters
-    { w: 'TEFTRVI=', hint: '' }, // #81 Dec 10, 5 letters
-    { w: 'UEFMQURJTg==', hint: '' }, // #82 Dec 11, 7 letters
-    { w: 'UkVMSUM=', hint: '' }, // #83 Dec 12, 5 letters
-    { w: 'U1BSSVRF', hint: '' }, // #84 Dec 13, 6 letters
-    { w: 'TUVURU9S', hint: '' }, // #85 Dec 14, 6 letters
-    { w: 'Q1VSU0U=', hint: '' }, // #86 Dec 15, 5 letters
-    { w: 'UVVJVkVS', hint: '' }, // #87 Dec 16, 6 letters
-    { w: 'Q0FOT04=', hint: '' }, // #88 Dec 17, 5 letters
-    { w: 'U0hJRUxE', hint: '' }, // #89 Dec 18, 6 letters
-    { w: 'QUxDSEVNWQ==', hint: '' }, // #90 Dec 19, 7 letters
-    { w: 'VE9SQ0g=', hint: '' }, // #91 Dec 20, 5 letters
-    { w: 'TFVOQQ==', hint: '' }, // #92 Dec 21, 4 letters
-    { w: 'U0xFSUdI', hint: '' }, // #93 Dec 22, 6 letters
-    { w: 'VElOU0VM', hint: '' }, // #94 Dec 23, 6 letters
-    { w: 'WVVMRQ==', hint: '' }, // #95 Dec 24, 4 letters
-    { w: 'Q1JJTkdMRQ==', hint: '' }, // #96 Dec 25, 7 letters
-    { w: 'RklSRQ==', hint: '' }, // #97 Dec 26, 4 letters
-    { w: 'TUVDSA==', hint: '' }, // #98 Dec 27, 4 letters
-    { w: 'VE9XRVI=', hint: '' }, // #99 Dec 28, 5 letters
-    { w: 'RFdBUkY=', hint: '' }, // #100 Dec 29, 5 letters
-    { w: 'U0hBTUFO', hint: '' }, // #101 Dec 30, 6 letters
-    { w: 'Q1JPV04=', hint: '' }  // #102 Dec 31, 5 letters
-  ];
+  // the words come from the web app, today's only, at START (HGServe; game audit 2026-11-29)
+  var WORDS = HG_WORD.puzzles.map(function (s) { return s ? JSON.parse(s) : null; });
   var TRIES = 6;
   /* A win is claimed straight from the page: the Loot Boxes web app checks the
      guesses against its own copy of WORDS (apps-script/lootbox.gs) and records
@@ -1469,6 +1482,7 @@ var HGBoard = (function () {
     var play = document.getElementById('thw-play'), clockEl = document.createElement('p');
     clockEl.style.cssText = 'text-align:center;font-weight:700;letter-spacing:.08em;font-size:14px;color:#607667;margin:14px 0 0';
     function paint() { clockEl.textContent = (over ? 'TIME ' : '') + clockText(); }
+    if (!started && !over && board && board.started()) { started = true; save(); }   // START was pressed on the puzzle cover (HGServe)
     if (!started && !over && board) {
       // a board game: its name and START over the puzzle, and the server's clock
       var gbox = board.cover(play, function () { started = true; save(); });
@@ -1547,6 +1561,6 @@ var HGBoard = (function () {
   }
   tick();
   setInterval(tick, 1000);
-})();
+});
 </script>
 <!-- END OF FILE - if you cannot find this comment after pasting, the paste was truncated -->
