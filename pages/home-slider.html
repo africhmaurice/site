@@ -53,6 +53,24 @@ a{color:#fff}
 /* Hero modes (Maurice, 2026-11-12). Strips: on wide screens each slide is a numbered strip and the chosen one
    slides open across the slider (after VILDMARK). Stairs: the next slide wipes in as stepped bands (phones). */
 #ma-slider.ma-strips{--strip:clamp(44px,4.2cqw,64px)}
+/* Wide and in-between screens (Maurice, 2026-11-30: "This doesn't shrink well"): captions, the line above the title, and the button never
+   drop under 11px; a caption that outgrows its cover breaks onto two lines; if the block still needs more room than the
+   open slide has, the script below draws the whole block smaller as one piece, so nothing is cut off or overlaps. */
+@media (min-width:761px){
+  #ma-track [data-screen-label="ED"]{padding:20px !important}
+  #ma-track [data-screen-label="ED"]>.ed-dfit{display:flex;flex-direction:column;align-items:center;flex:none;transform-origin:50% 50%;scale:var(--edT,1);margin:calc(0px - var(--edMy,0px)) calc(0px - var(--edMx,0px))}
+  #ma-track [data-screen-label="ED"]>.ed-dfit>div:first-child{font-size:max(11px,1.15cqw) !important}
+  #ma-track [data-screen-label="ED"] .ed-label{font-size:max(11px,.95cqw) !important;max-width:max(9.5em,100%);margin:0 auto}
+  #ma-track [data-screen-label="ED"] .ed-book{min-width:min-content}
+  #ma-track [data-screen-label="ED"]>.ed-dfit .ed-book img{zoom:var(--edI,1)}
+  #ma-track [data-screen-label="ED"] .ed-label,#ma-track [data-screen-label="ED"] .ed-label>span{overflow-wrap:normal;word-break:normal;hyphens:none}
+  #ma-track .ma-enter>.ed-dfit{animation:none}
+  #ma-track .ma-enter>.ed-dfit>*{animation:maUp .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0s) + .05s)}
+  #ma-track .ma-enter>.ed-dfit>*:nth-child(2){animation-delay:calc(var(--d,0s) + .15s)}
+  #ma-track .ma-enter>.ed-dfit>*:nth-child(3){animation-delay:calc(var(--d,0s) + .25s)}
+  #ma-track .ma-enter>.ed-dfit>*:nth-child(n+4){animation-delay:calc(var(--d,0s) + .35s)}
+  #ma-track [data-screen-label="ED"]>.ed-dfit>a.hv0{font-size:max(12px,1.2cqw) !important;padding:max(10px,.83cqw) max(22px,3cqw) !important}
+}
 #ma-slider.ma-strips #ma-track,#ma-slider.ma-stairs #ma-track{width:100% !important;transform:none !important;transition:none !important}
 .ma-strips .ma-arrow,.ma-strips .ma-dots{display:none !important}
 .ma-strips .ma-pnl{position:relative;flex:0 0 var(--strip);height:100%;overflow:hidden;transition:flex-basis .95s cubic-bezier(.77,0,.18,1)}
@@ -570,10 +588,23 @@ maStart();
 (function(){
   var s=document.querySelector('#ma-track [data-screen-label="ED"]');if(!s)return;
   var mq=window.matchMedia&&matchMedia('(max-width:760px)'),st=s.style,P=['--eds','--edt','--edf','--edw','--edmx','--edmy','--edpt','--edpb','--edls','--edlf','--edcw'];
+  // wide and in-between screens: the block keeps its own size unless it needs more room than the open slide has
+  function edUnwide(){var d=s.querySelector(':scope>.ed-dfit');if(d){while(d.firstChild)s.insertBefore(d.firstChild,d);s.removeChild(d);}['--edT','--edMx','--edMy','--edI'].forEach(function(p){st.removeProperty(p);});}
+  function edWide(){
+    var d=s.querySelector(':scope>.ed-dfit');
+    if(!d){d=document.createElement('div');d.className='ed-dfit';while(s.firstChild)d.appendChild(s.firstChild);s.appendChild(d);}
+    ['--edT','--edMx','--edMy'].forEach(function(p){st.removeProperty(p);});
+    var W=s.clientWidth-40,H=s.clientHeight-40;if(W<=0||H<=0||!d.offsetWidth)return;
+    // the covers give up room first (down to 70%), so the words keep their size; only then is the whole block drawn smaller
+    var I=1,T=1;st.removeProperty('--edI');
+    for(var i=0;i<8;i++){T=Math.min(1,W/d.offsetWidth,H/d.offsetHeight);if(T>=1||I<=.7)break;I=Math.max(.7,I-.05);st.setProperty('--edI',I);}
+    st.setProperty('--edT',T);st.setProperty('--edMx',d.offsetWidth*(1-T)/2+'px');st.setProperty('--edMy',d.offsetHeight*(1-T)/2+'px');
+  }
   function fit(){
     P.forEach(function(p){st.removeProperty(p);});
     var w=s.querySelector(':scope>.ed-fit');
-    if(!mq||!mq.matches){if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);s.removeChild(w);}return;}
+    if(!mq||!mq.matches){if(w){while(w.firstChild)s.insertBefore(w.firstChild,w);s.removeChild(w);}edWide();return;}
+    edUnwide();
     // the wide-screen strips hold each slide in a panel until the switch to phones lets go of it: wait for that
     if(s.parentNode!==sl.querySelector('#ma-track')){later(250);return;}
     if(!w){w=document.createElement('div');w.className='ed-fit';while(s.firstChild)w.appendChild(s.firstChild);s.appendChild(w);}

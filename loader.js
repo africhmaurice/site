@@ -355,6 +355,9 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
     // they take a finger drag on phones, and on a short phone (360x640) the links sit closer so a whole folder fits
     // ("All Retailers" was cut at the bottom of the Order folder, QA pass 7, 2026-11-14)
     'html body #header .header-menu .header-menu-nav-folder{-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}' +
+    // tablets and narrow laptops (Maurice, 2026-11-30: "way too much space on this"): Squarespace spaces the menu links
+    // by 5% of the screen width, which spread them 105px apart at 853px wide; hold the phone spacing on every width
+    'html body #header .header-menu .header-menu-nav-folder .header-menu-nav-item a{margin-top:min(5vw,20px)!important;margin-bottom:min(5vw,20px)!important}' +
     '@media (max-height:760px){html body #header .header-menu .header-menu-nav-folder .header-menu-nav-item a{margin-top:11px!important;margin-bottom:11px!important}' +
     'html body #header .header-menu .header-menu-nav-folder-content{padding-bottom:16px}}' +
     '#hunt-nav-ov{scrollbar-width:none}#hunt-nav-ov::-webkit-scrollbar{display:none}' +
