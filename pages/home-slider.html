@@ -13,7 +13,7 @@
 html,body{margin:0;padding:0;background:#0b170f}
 a{color:#fff}
 #ma-slider{position:relative;width:100%;aspect-ratio:1366/576;overflow:hidden;background:#111;font-family:'Almarai',sans-serif;container-type:inline-size}
-#ma-track{display:flex;width:700%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+#ma-track{display:flex;width:800%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 /* swipe: the page still scrolls up and down; sideways moves belong to the slider (2026-11-14) */
 #ma-slider,#ma-track{touch-action:pan-y}
 #ma-slider.ma-drag,#ma-slider.ma-drag *{-webkit-user-select:none;user-select:none}
@@ -162,6 +162,15 @@ a{color:#fff}
   #ma-track>div[data-screen-label="IG"] .ig-kick{font-size:max(11px,2.6cqw) !important;margin-top:4cqw !important}
   #ma-track>div[data-screen-label="IG"] .ig-t{font-size:6cqw !important;margin-top:4cqw !important}
   #ma-track>div[data-screen-label="IG"] .ig-q{margin-top:4cqw !important}
+  /* Daily Mail slide: same stack as IGN */
+  #ma-track>div[data-screen-label="DM"]{flex-direction:column-reverse !important;gap:6cqw !important}
+  #ma-track>div[data-screen-label="DM"] .dm-book img{height:58cqw !important}
+  #ma-track>div[data-screen-label="DM"] .dm-text{max-width:100% !important}
+  #ma-track>div[data-screen-label="DM"] .dm-logo{padding:2cqw 3.6cqw !important}
+  #ma-track>div[data-screen-label="DM"] .dm-logo img{width:34cqw !important}
+  #ma-track>div[data-screen-label="DM"] .dm-kick{font-size:2.6cqw !important;margin-top:4cqw !important}
+  #ma-track>div[data-screen-label="DM"] .dm-t{font-size:6cqw !important;margin-top:4cqw !important}
+  #ma-track>div[data-screen-label="DM"] .dm-q{margin-top:4cqw !important}
   /* Sky Pirate Quiz slide: the crew on top, the words under them */
   #ma-track>div[data-screen-label="QZ"]>div{max-width:100% !important}
   #ma-track>div[data-screen-label="QZ"] .qz-crew{width:86cqw !important}
@@ -225,7 +234,7 @@ a{color:#fff}
 
 
     <!-- SLIDE ED : CELLO'S GATE RELEASE, FIVE EDITIONS (Maurice, 2026-11-09; copy is DRAFT). -->
-    <div data-screen-label="ED" style="flex:0 0 14.2857%;height:100%;position:relative;background:linear-gradient(rgba(24,84,56,.84),rgba(13,40,26,.93)),url(https://africhmaurice.github.io/site/assets/img/ef80affe30140e01.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.4cqw 5cqw 3.6cqw;box-sizing:border-box;overflow:hidden">
+    <div data-screen-label="ED" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(24,84,56,.84),rgba(13,40,26,.93)),url(https://africhmaurice.github.io/site/assets/img/ef80affe30140e01.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.4cqw 5cqw 3.6cqw;box-sizing:border-box;overflow:hidden">
       <div style="font-family:'Almarai',sans-serif;font-weight:800;color:#a2f590;font-size:1.15cqw;letter-spacing:.18em;text-shadow:0 .15cqw .35cqw rgba(0,0,0,.45);margin-bottom:1.2cqw">FOUR EDITIONS AND THE AUDIOBOOK</div>
       <div class="ed-head" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fffffe;font-size:3.8cqw;line-height:1.1;text-shadow:0 0.19cqw 0.38cqw rgba(0,0,0,.5)">Cello&rsquo;s Gate Is Here!</div>
       <div class="ed-row" style="display:flex;align-items:flex-start;justify-content:center;gap:2.2cqw;margin-top:2.2cqw">
@@ -253,7 +262,7 @@ a{color:#fff}
       <a href="https://www.mauriceafrich.com/order" style="display:inline-block;border:1px solid #f3ead9;box-shadow:0.22cqw 0.26cqw 0 rgba(0,0,0,.35);color:#fff;font-weight:800;font-size:1.2cqw;letter-spacing:.05em;padding:0.83cqw 3cqw;text-decoration:none;margin-top:2.2cqw;background:#c1330a" class="hv0">ORDER TODAY</a>
     </div>
 
-    <div data-screen-label="QZ" style="flex:0 0 14.2857%;height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.84),rgba(45,28,83,.92)),url(https://africhmaurice.github.io/site/assets/bg/nebula-glow-as332921866.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:2.25cqw 6cqw;box-sizing:border-box;overflow:hidden">
+    <div data-screen-label="QZ" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.84),rgba(45,28,83,.92)),url(https://africhmaurice.github.io/site/assets/bg/nebula-glow-as332921866.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:2.25cqw 6cqw;box-sizing:border-box;overflow:hidden">
       <div class="qz-crew" style="position:relative;flex:none;width:46cqw;filter:drop-shadow(0.5cqw 0.7cqw 1cqw rgba(0,0,0,.4))">
         <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/quiz/crew/crew-adult.webp" alt="The crew of the Cello: Grey, Minn, Farlow, Bones, Willow, Mars, and Dot" draggable="false" style="width:100%;height:auto;display:block">
       </div>
@@ -266,7 +275,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE CO : COLLIDER, ALL THREE ARTICLES (Maurice, 2026-11-09; copy is DRAFT; quotes are Collider's, as on the press kit) -->
-    <div data-screen-label="CO" style="flex:0 0 14.2857%;height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/floating-blocks-city-as311317794.webp) center/cover;display:flex">
+    <div data-screen-label="CO" style="flex:0 0 12.5%;height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/floating-blocks-city-as311317794.webp) center/cover;display:flex">
       <div class="co-col" style="flex:1 1 0;min-width:0;background:linear-gradient(rgba(13,26,17,.84),rgba(13,26,17,.84));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:12.5cqw 3cqw 5cqw 5.5cqw;box-sizing:border-box">
         <div class="co-n" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;font-size:6cqw;line-height:1.05">10</div>
         <div class="co-t" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;font-size:2.3cqw;line-height:1.15;margin-top:1cqw;max-width:26cqw">Sci-Fi Books That Are Perfect From Start to Finish</div>
@@ -289,7 +298,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE SR : SCREEN RANT, BOTH ARTICLES (Maurice, 2026-11-09; copy is DRAFT). The X in EXCLUSIVE is golden spot 15 (span.gd-x; Golden Trail, Maurice 10/31). -->
-    <div data-screen-label="SR" style="flex:0 0 14.2857%;height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/city-skyline-panorama-as348070597.webp) center/cover;display:flex">
+    <div data-screen-label="SR" style="flex:0 0 12.5%;height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/city-skyline-panorama-as348070597.webp) center/cover;display:flex">
       <div class="sr-col" style="flex:1 1 0;min-width:0;background:linear-gradient(rgba(13,26,17,.84),rgba(13,26,17,.88));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:12.5cqw 4cqw 5cqw 8cqw;box-sizing:border-box">
         <div class="sr-kick" style="font-weight:800;color:#a2f590;font-size:1.15cqw;letter-spacing:.16em">E<span class="gd-x">X</span>CLUSIVE EXCERPT</div>
         <div class="sr-t" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fffffe;font-size:3.2cqw;line-height:1.15;margin-top:1.2cqw;max-width:34cqw;text-shadow:0 0.19cqw 0.38cqw rgba(0,0,0,.4)">Read a Sneak Peek of Cello&rsquo;s Gate</div>
@@ -309,7 +318,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE IG : IGN, BEST NEW BOOKS OF NOVEMBER (Maurice, 2026-11-11; copy is DRAFT; the quote is IGN's). Logo is IGN's own, from ign.com. -->
-    <div data-screen-label="IG" style="flex:0 0 14.2857%;height:100%;position:relative;background:linear-gradient(rgba(26,94,65,.86),rgba(13,40,26,.92)),url(https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
+    <div data-screen-label="IG" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(26,94,65,.86),rgba(13,40,26,.92)),url(https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
       <a class="ig-book" href="https://www.ign.com/articles/best-new-books-november-2026" target="_blank" rel="noopener" style="flex:none;display:block">
         <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/ed-deluxe-sm.webp" alt="Cello's Gate" draggable="false" style="height:30cqw;width:auto;display:block;filter:drop-shadow(0.6cqw 0.75cqw 1cqw rgba(0,0,0,.45))">
       </a>
@@ -324,8 +333,24 @@ a{color:#fff}
       </div>
     </div>
 
+    <!-- SLIDE DM : DAILY MAIL, THIS MONTH'S SCI-FI AND FANTASY (Maurice, 2026-11-27; copy is DRAFT). Logo is the Daily Mail masthead (Wikimedia Commons, public domain). The quote is the Daily Mail's, confirmed by Maurice 2026-11-30. -->
+    <div data-screen-label="DM" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.86),rgba(35,20,66,.92)),url(https://africhmaurice.github.io/site/assets/bg/dome-city-mist-as159145789.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
+      <a class="dm-book" href="https://www.dailymail.co.uk/home/books/article-16306353/Tender-funny-resplendently-revolting-months-sci-fi-fantasy-Monsters-Ohio-John-Scalzi-Exhumation-Nicholas-Binge-Cellos-Gate-Maurice-Africh.html" target="_blank" rel="noopener" style="flex:none;display:block">
+        <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/ed-hodderscape-cover-sm.webp" alt="Cello's Gate, Hodderscape edition" draggable="false" style="height:30cqw;width:auto;display:block;filter:drop-shadow(0.6cqw 0.75cqw 1cqw rgba(0,0,0,.45))">
+      </a>
+      <div class="dm-text" style="text-align:center;max-width:40cqw;display:flex;flex-direction:column;align-items:center">
+        <div class="dm-logo" style="background:#fffffe;padding:1cqw 1.8cqw;box-shadow:0.22cqw 0.26cqw 0 rgba(0,0,0,.35)">
+          <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/dailymail-logo.svg" alt="Daily Mail" style="display:block;width:16cqw;height:auto">
+        </div>
+        <div class="dm-kick" style="font-weight:800;color:#d9c8ff;font-size:1.15cqw;letter-spacing:.16em;margin-top:2cqw;text-shadow:0 .15cqw .35cqw rgba(0,0,0,.45)">THIS MONTH&rsquo;S SCI-FI AND FANTASY</div>
+        <div class="dm-t" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fffffe;font-size:3.2cqw;line-height:1.15;margin-top:1.2cqw;text-shadow:0 0.19cqw 0.38cqw rgba(0,0,0,.4)">Reviewed in the Daily Mail</div>
+        <p class="dm-q" style="color:#fff;font-style:italic;font-size:1.3cqw;line-height:1.5;margin:1.4cqw 0 0;max-width:30cqw">&ldquo;A terrific, full throttle debut.&rdquo;</p>
+        <a href="https://www.dailymail.co.uk/home/books/article-16306353/Tender-funny-resplendently-revolting-months-sci-fi-fantasy-Monsters-Ohio-John-Scalzi-Exhumation-Nicholas-Binge-Cellos-Gate-Maurice-Africh.html" target="_blank" rel="noopener" style="display:inline-block;border:1px solid #f3ead9;box-shadow:0.22cqw 0.26cqw 0 rgba(0,0,0,.35);color:#fff;font-weight:800;font-size:1.2cqw;letter-spacing:.05em;padding:0.83cqw 3cqw;text-decoration:none;margin-top:2.1cqw;background:#c1330a" class="hv0">READ THE REVIEW</a>
+      </div>
+    </div>
+
     <!-- SLIDE 4 : DISCORD -->
-    <div data-screen-label="04" style="flex:0 0 14.2857%;height:100%;background:linear-gradient(rgba(60,10,4,.5),rgba(24,6,4,.7)),url(https://africhmaurice.github.io/site/assets/bg/red-sun-ruins-as360866146.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.25cqw 9cqw;box-sizing:border-box">
+    <div data-screen-label="04" style="flex:0 0 12.5%;height:100%;background:linear-gradient(rgba(60,10,4,.5),rgba(24,6,4,.7)),url(https://africhmaurice.github.io/site/assets/bg/red-sun-ruins-as360866146.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.25cqw 9cqw;box-sizing:border-box">
       <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/7bf9c98ba157d33f.webp" alt="Trench skull and crossed tanto" style="width:12cqw;height:auto;filter:drop-shadow(0 0.38cqw 0.75cqw rgba(0,0,0,.4))">
       <div class="dc-head" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;font-size:3.9cqw;line-height:1.15;margin-top:1.2cqw;text-shadow:0 0.19cqw 0.3cqw rgba(0,0,0,.45)">join the TRENCH Community Discord!</div>
       <p style="color:#fff;font-size:1.35cqw;line-height:1.55;margin:1.2cqw 0 0;max-width:43.5cqw;text-shadow:0 0.11cqw 0.26cqw rgba(0,0,0,.45)">Oh, you're not in the Discord community? Well, guess what? It's totally free to join! We have daily tournament brackets, book discussions, chat sessions, a fan fiction contest with a $100 cash prize, and more!</p>
@@ -333,7 +358,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE 0 : TRENCH MARKET (the merch shop) -->
-    <div data-screen-label="06" style="flex:0 0 14.2857%;height:100%;background:linear-gradient(rgba(45,28,83,.86),rgba(29,16,58,.9)),url(https://africhmaurice.github.io/site/assets/bg/overgrown-sphere-as470076105.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3.5cqw;padding:2.25cqw 7cqw;box-sizing:border-box">
+    <div data-screen-label="06" style="flex:0 0 12.5%;height:100%;background:linear-gradient(rgba(45,28,83,.86),rgba(29,16,58,.9)),url(https://africhmaurice.github.io/site/assets/bg/overgrown-sphere-as470076105.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3.5cqw;padding:2.25cqw 7cqw;box-sizing:border-box">
       <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/merch/trench-market-fan.webp" alt="Trench Market merch: The Crew hoodie, the I Survived Loot Box 13 tee, and the Little Dot hat" style="width:36cqw;height:auto;flex:none;filter:drop-shadow(0.5cqw 0.7cqw 1cqw rgba(0,0,0,.4))">
       <div style="text-align:center;max-width:38cqw">
         <div style="font-family:'Almarai',sans-serif;font-weight:800;color:#9e74fd;font-size:1.15cqw;letter-spacing:.18em;margin-bottom:1.2cqw;text-shadow:0 .15cqw .35cqw rgba(0,0,0,.45)">THE OFFICIAL MERCH SHOP</div>
@@ -359,14 +384,15 @@ a{color:#fff}
     <div class="ma-dot" onclick="maGo(4)" role="button" aria-label="Slide 5"></div>
     <div class="ma-dot" onclick="maGo(5)" role="button" aria-label="Slide 6"></div>
     <div class="ma-dot" onclick="maGo(6)" role="button" aria-label="Slide 7"></div>
+    <div class="ma-dot" onclick="maGo(7)" role="button" aria-label="Slide 8"></div>
   </div>
 </div>
 <script>
 var maI=0,maHover=false,maTimer=null;
 function maGo(n){
   var prev=maI;
-  maI=(n+7)%7;
-  document.getElementById('ma-track').style.transform='translateX(-'+(maI*100/7)+'%)';
+  maI=(n+8)%8;
+  document.getElementById('ma-track').style.transform='translateX(-'+(maI*100/8)+'%)';
   var dots=document.querySelectorAll('.ma-dot');
   for(var i=0;i<dots.length;i++)dots[i].className='ma-dot'+(i===maI?' on':'');
   if(window.maHeroShow&&prev!==maI)maHeroShow(prev,maI,n>prev?1:-1);
@@ -415,9 +441,9 @@ maStart();
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pick=(location.search.match(/[?&]hero=(strips|stairs|slide)\b/)||[])[1];
   // a straight apostrophe: the curly one turns into a dash when the title runs sideways
-  var NAMES=['Cello\'s Gate Is Here','Sky Pirate Quiz','Collider','Screen Rant','IGN','Trench Discord','Trench Market'];
+  var NAMES=['Cello\'s Gate Is Here','Sky Pirate Quiz','Collider','Screen Rant','IGN','Daily Mail','Trench Discord','Trench Market'];
   // each strip is its color at 90% over a black-and-white copy of the open slide's photo (Maurice, 2026-11-12)
-  var TINT=['rgba(26,94,65,.9)','rgba(72,45,133,.9)','rgba(44,96,33,.9)','rgba(197,50,0,.9)','rgba(38,142,98,.9)','rgba(145,37,1,.9)','rgba(45,28,83,.9)'];
+  var TINT=['rgba(26,94,65,.9)','rgba(72,45,133,.9)','rgba(44,96,33,.9)','rgba(197,50,0,.9)','rgba(38,142,98,.9)','rgba(72,45,133,.9)','rgba(145,37,1,.9)','rgba(45,28,83,.9)'];
   function clamp(v){return v<0?0:v>1?1:v;}
   function ease(v){return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;}
   function wide(){return sl.getBoundingClientRect().width>=900;}
