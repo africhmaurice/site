@@ -964,7 +964,7 @@ var HGBoard = (function () {
       pending = true; asks++;
       var my = ++askN, who = (o.me && o.me()) || {};
       var giveUp = setTimeout(function () { if (pending && my === askN) { pending = false; retry(); } }, 20000);
-      o.send({ action: 'dailystart', game: o.game, day: o.day, email: myEmail(), first_name: who.first_name || '', handle: who.handle || '' }, function (res) {
+      o.send({ action: 'dailystart', game: o.game, day: o.day, email: myEmail(), first_name: who.first_name || '', handle: who.handle || '', open: (rec && rec.open) || '' }, function (res) {
         clearTimeout(giveUp);
         if (my === askN) pending = false;
         if (!(res && res.ok && res.ticket) && !rec.ticket) retry();
@@ -1224,14 +1224,15 @@ var HGServe = (function () {
     function fetchPuzzle() {
       if (busy) return; busy = true; btn.disabled = true; msg.textContent = 'Getting today’s puzzle…';
       var who = get(ME) || {};
-      send({ action: 'dailystart', game: game, day: day, email: String(who.email || '').trim(), first_name: who.first_name || '', handle: who.handle || '', want: 'puzzle' }, function (res) {
+      // (Maurice, 2026-12-01: times ran long while the puzzle waited on START. The puzzle now comes from a quick call that
+      // never waits in line, the clock starts the moment it is on screen, and START follows in the background.)
+      send({ action: 'dailyopen', game: game, day: day, email: String(who.email || '').trim() }, function (res) {
         busy = false; btn.disabled = false;
-        if (res && res.ok && res.ticket) {
-          var r = get(REC + game + ':' + day) || { local: Date.now() };
-          if (!r.ticket) { r.ticket = res.ticket; if (res.again && res.t0 && res.now && !r.end) r.local = Date.now() - Math.max(0, res.now - res.t0); }
-          put(REC + game + ':' + day, r);
-        }
         if (res && res.ok && typeof res.puzzle === 'string' && res.puzzle) {
+          var r = get(REC + game + ':' + day);
+          if (!r) { r = { local: Date.now() }; if (res.again && res.t0 && res.now) r.local = Date.now() - Math.max(0, res.now - res.t0); }   // opened earlier today: that clock stands
+          if (res.open) r.open = res.open;
+          put(REC + game + ':' + day, r);
           put(PK, res.puzzle); list[index] = res.puzzle;
           cover.remove(); wrap.classList.remove('hgs-wait');
           run();
@@ -1250,8 +1251,6 @@ var HGServe = (function () {
         var m = get(ME) || {}; if (m.email && m.email.toLowerCase() !== em.toLowerCase()) m = {};
         m.email = em; m.first_name = fn; put(ME, m);
       }
-      // the clock starts now, as the board's own START would start it
-      if (!get(REC + game + ':' + day)) put(REC + game + ':' + day, { local: Date.now() });
       fetchPuzzle();
     };
     // already started today on this device (the puzzle was cleared, or the answer was lost): fetch it straight away
