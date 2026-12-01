@@ -244,7 +244,16 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
     if (!document.getElementById('ma-more-css')) {
       var cs = document.createElement('style'); cs.id = 'ma-more-css';
       cs.textContent = '#page .sqs-svg-icon--list[data-ma-more]{flex-wrap:nowrap!important;justify-content:center!important;gap:16px!important}#page .sqs-svg-icon--list[data-ma-more]>a{flex:none!important}' +
-        '@media (max-width:640px){#page .sqs-svg-icon--list[data-ma-more]{gap:9px!important}#page .sqs-svg-icon--list[data-ma-more]>a{width:28px!important;height:28px!important;flex:none}}';
+        '@media (max-width:640px){#page .sqs-svg-icon--list[data-ma-more]{gap:9px!important}#page .sqs-svg-icon--list[data-ma-more]>a{width:28px!important;height:28px!important;flex:none}}' +
+        // each icon grows on its own and turns ember under the pointer (Maurice, 2026-12-01)
+        '#page .sqs-svg-icon--list[data-ma-more]>a{transition:transform .2s ease!important}' +
+        '#page .sqs-svg-icon--list[data-ma-more]>a .sqs-use--icon,#page .sqs-svg-icon--list[data-ma-more]>a svg,#page .sqs-svg-icon--list[data-ma-more]>a svg *,#page .sqs-svg-icon--list[data-ma-more]>a>span{transition:fill .2s ease,background-color .2s ease}' +
+        '@media (hover:hover){#page .sqs-svg-icon--list[data-ma-more]>a:hover{transform:scale(1.25)!important}' +
+        '#page .sqs-svg-icon--list[data-ma-more]>a:hover .sqs-use--icon,#page .sqs-svg-icon--list[data-ma-more]>a:hover svg,#page .sqs-svg-icon--list[data-ma-more]>a:hover svg *{fill:#c53200!important}' +
+        '#page .sqs-svg-icon--list[data-ma-more]>a:hover>span{background-color:#c53200!important}}' +
+        '#page .sqs-svg-icon--list[data-ma-more]>a:focus-visible{transform:scale(1.25)!important}' +
+        '#page .sqs-svg-icon--list[data-ma-more]>a:focus-visible .sqs-use--icon,#page .sqs-svg-icon--list[data-ma-more]>a:focus-visible svg,#page .sqs-svg-icon--list[data-ma-more]>a:focus-visible svg *{fill:#c53200!important}' +
+        '#page .sqs-svg-icon--list[data-ma-more]>a:focus-visible>span{background-color:#c53200!important}';
       document.head.appendChild(cs);
     }
     Array.prototype.forEach.call(lists, function (list) {
