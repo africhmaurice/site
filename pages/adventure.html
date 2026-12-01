@@ -316,40 +316,651 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       <p class="av-top">THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE</p>
       <h1>The Adventure <span>So Far</span></h1>
       <p class="av-intro">Every choice in the adventure so far, newest first. I post a choice, the frens vote together, and majority rules. Where the crew goes next is up to you, and every vote you seal earns 1,000 Trench XP.</p>
-      <nav class="av-chips" aria-label="Chapters"><a class="av-chip" href="#av-what-the-guardian-left">What the Guardian Left</a><a class="av-chip" href="#av-one-last-medpack">One Last Medpack</a><a class="av-chip" href="#av-the-first-guardian">The First Guardian</a><a class="av-chip" href="#av-through-the-mountains">Through the Mountains</a><a class="av-chip" href="#av-the-crew-decides">The Crew Decides</a><a class="av-chip" href="#av-back-to-the-hunt">Back to the Hunt</a><a class="av-chip" href="#av-saving-scarlett">Saving Scarlett</a><a class="av-chip" href="#av-the-captains-request">The Captain’s Request</a><a class="av-chip" href="#av-search-the-building">Search the Building</a><a class="av-chip" href="#av-the-break-in">The Break-⁠In Gone Wrong</a><a class="av-chip" href="#av-the-source">The Source of the Wave</a><a class="av-chip" href="#av-pull-her-out">Pull Her Out</a><a class="av-chip" href="#av-light-on-her-feet">Light on Her Feet</a><a class="av-chip" href="#av-finding-scarlett">Finding Scarlett</a><a class="av-chip" href="#av-the-energy-wave">The Energy Wave</a><a class="av-chip" href="#av-the-reunion">The Reunion</a><a class="av-chip" href="#av-cerunine-attack">Cerunine Attack</a><a class="av-chip" href="#av-washed-ashore">Washed Ashore</a><a class="av-chip" href="#av-river-mayhem">River Mayhem</a><a class="av-chip" href="#av-the-raft">Cross the River</a><a class="av-chip" href="#av-the-river">Fight the Levian</a><a class="av-chip" href="#av-the-crash">Crash Landing</a><a class="av-chip" href="#av-the-crew">Meet the Crew</a><a class="av-chip" href="#av-red-city">Shopping in the Red City</a><a class="av-chip" href="#av-fenna">A New Transmission</a></nav>
+      <nav class="av-chips" aria-label="Chapters"><a class="av-chip" href="#av-the-sword-platform">The Sword Platform</a><a class="av-chip" href="#av-what-the-guardian-left">What the Guardian Left</a><a class="av-chip" href="#av-one-last-medpack">One Last Medpack</a><a class="av-chip" href="#av-the-first-guardian">The First Guardian</a><a class="av-chip" href="#av-through-the-mountains">Through the Mountains</a><a class="av-chip" href="#av-the-crew-decides">The Crew Decides</a><a class="av-chip" href="#av-back-to-the-hunt">Back to the Hunt</a><a class="av-chip" href="#av-saving-scarlett">Saving Scarlett</a><a class="av-chip" href="#av-the-captains-request">The Captain’s Request</a><a class="av-chip" href="#av-search-the-building">Search the Building</a><a class="av-chip" href="#av-the-break-in">The Break-⁠In Gone Wrong</a><a class="av-chip" href="#av-the-source">The Source of the Wave</a><a class="av-chip" href="#av-pull-her-out">Pull Her Out</a><a class="av-chip" href="#av-light-on-her-feet">Light on Her Feet</a><a class="av-chip" href="#av-finding-scarlett">Finding Scarlett</a><a class="av-chip" href="#av-the-energy-wave">The Energy Wave</a><a class="av-chip" href="#av-the-reunion">The Reunion</a><a class="av-chip" href="#av-cerunine-attack">Cerunine Attack</a><a class="av-chip" href="#av-washed-ashore">Washed Ashore</a><a class="av-chip" href="#av-river-mayhem">River Mayhem</a><a class="av-chip" href="#av-the-raft">Cross the River</a><a class="av-chip" href="#av-the-river">Fight the Levian</a><a class="av-chip" href="#av-the-crash">Crash Landing</a><a class="av-chip" href="#av-the-crew">Meet the Crew</a><a class="av-chip" href="#av-red-city">Shopping in the Red City</a><a class="av-chip" href="#av-fenna">A New Transmission</a></nav>
     </div>
   </div>
-  <div class="av-band av-next" data-theme="red" style="--img:url('https://africhmaurice.github.io/site/assets/bg/desert-ruins-as500884178.webp')">
+<!-- AVM: the treasure map (DRAFT 2026-11-30) -->
+<style>
+/* Map markers and their popups (scripts/hunt-next.mjs) */
+/* The De'gaté chapter: the treasure map, the recon, and the crash (scripts/map-degate.mjs) */
+#map .mh-map{isolation:isolate}
+#map .mh-tmap{position:absolute;inset:0;z-index:3;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s linear 1s}
+#map .mh-tmap img{width:100%;height:100%;display:block;object-fit:cover}
+#map .mh-map.mh-treasure .mh-tmap{opacity:1;visibility:visible;transition:opacity 1s ease,visibility 0s}
+/* the unroll: the treasure map opens left to right; the part still rolled up is a parchment cylinder (the map's own paper,
+   shaded round) that travels across, casting a shadow on the world map ahead of it and a curl shadow on the sheet behind it */
+#map .mh-roll{display:none;position:absolute;top:-1.5%;bottom:-1.5%;left:0;width:clamp(22px,4.2%,46px);z-index:4;pointer-events:none;border-radius:40% / 6%;
+  background:linear-gradient(90deg,rgba(58,34,12,.85) 0%,rgba(120,82,40,.35) 18%,rgba(255,244,214,.35) 42%,rgba(255,244,214,.15) 58%,rgba(98,64,28,.55) 82%,rgba(46,26,8,.9) 100%),url('https://africhmaurice.github.io/site/assets/maps/treasure-map-degate.jpg') center/auto 100%;
+  box-shadow:16px 0 22px rgba(11,23,15,.5),-10px 0 16px rgba(58,34,12,.35)}
+#map .mh-roll::before,#map .mh-roll::after{content:'';position:absolute;left:0;right:0;height:2.2%;min-height:8px;border-radius:50%;background:radial-gradient(ellipse at center,#3b2610 0 22%,#c49a5e 30% 62%,#6b4a24 72%)}
+#map .mh-roll::before{top:0}#map .mh-roll::after{bottom:0}
+#map .mh-map.mh-unrolling .mh-tmap{opacity:1;visibility:visible;transition:none;animation:mh-unroll 2.8s cubic-bezier(.42,.05,.3,1) both}
+#map .mh-map.mh-unrolling .mh-roll{display:block;animation:mh-rollbar 2.8s cubic-bezier(.42,.05,.3,1) both}
+@keyframes mh-unroll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes mh-rollbar{0%{left:0;opacity:0;transform:translateX(-50%) scaleX(1.4)}5%{opacity:1}92%{opacity:1;transform:translateX(-50%) scaleX(1)}100%{left:100%;opacity:0;transform:translateX(-50%) scaleX(.4)}}
+/* the first arrival at De'gaté: the world map leans in toward the island */
+#map .mh-zoom.mh-near-degate{transform-origin:18.44% 80.58%;transform:scale(1.55);transition:transform 2.8s cubic-bezier(.45,0,.25,1)}
+#map .mh-zoom.mh-near-degate.mh-now{transition:none}
+
+#map .mh-map.mh-treasure .mh-zoom .mh-spot{visibility:hidden}
+#map .mh-tmap .mh-routes{filter:drop-shadow(0 1px 2px rgba(11,23,15,.85)) drop-shadow(0 0 3px rgba(11,23,15,.5))}
+#map .mh-tmap .mh-spot svg{filter:drop-shadow(0 3px 4px rgba(11,23,15,.75)) drop-shadow(0 0 2px rgba(11,23,15,.6))}
+#map .mh-zoom.mh-to-degate{transform-origin:18.44% 80.58%;transform:scale(3.4);transition:transform 2.2s cubic-bezier(.5,0,.25,1)}
+#map .mh-switch{position:absolute;top:12px;left:12px;right:12px;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#map .mh-switch[hidden]{display:none}
+#map .mh-switch button{font-family:'Almarai',sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;padding:8px 14px;background:rgba(11,23,15,.72);color:#fffffe;border:1.5px solid rgba(243,234,217,.6);cursor:pointer}
+#map .mh-switch button[aria-pressed="true"]{background:#482d85;border-color:#fffffe}
+/* chapter 5, on foot (scripts/map-river.mjs): after the crash the map zooms in close and the trail is footprints */
+#map .mh-foot{position:absolute;inset:0;z-index:4;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+#map .mh-map.mh-onfoot .mh-foot{opacity:1;visibility:visible;transition:opacity .6s ease}
+#map .mh-foot-in{position:absolute;inset:0;transform-origin:0 0;transition:transform 2.6s cubic-bezier(.45,0,.25,1)}
+#map .mh-map.mh-close .mh-foot-in{transform:scale(3) translate(-38.750%,-54.167%)}
+#map .mh-map.mh-snap .mh-foot-in,#map .mh-map.mh-snap .mh-foot{transition:none}
+#map .mh-foot-in img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+#map .mh-prints{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(11,23,15,.9)) drop-shadow(0 0 2px rgba(11,23,15,.5))}
+#map .mh-prints .ft{fill:#fffffe;stroke:rgba(11,23,15,.55);stroke-width:.28;opacity:0;transition:opacity .25s ease}
+#map .mh-prints .ft.on{opacity:.95}
+#map .mh-prints .mh-x line{stroke-linecap:round}
+#map .mh-foot .mh-spot{width:clamp(12.67px,1.667vw,23.33px);height:clamp(12.67px,1.667vw,23.33px)}
+#map .mh-foot .mh-spot svg{filter:drop-shadow(0 9px 9px rgba(0,0,0,.6)) drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+@media (prefers-reduced-motion:reduce){#map .mh-foot-in{transition:none}}
+/* chapters 6 and 7 (scripts/map-raft.mjs): the raft's wake across the river, the wreckage, the drift downstream */
+#map .mh-prints .wk{stroke:#fffffe;stroke-width:1.15;stroke-linecap:round;opacity:0;transition:opacity .25s ease}
+#map .mh-prints .wk.on{opacity:.95}
+#map .mh-prints .mh-wreck{opacity:0;transition:opacity .4s ease}
+#map .mh-prints .mh-wreck.on{opacity:1}
+#map .mh-prints .mh-wreck rect{fill:#c9a36b;stroke:#3b2410;stroke-width:.35}
+#map .mh-map.mh-break{animation:mh-bigshake .9s cubic-bezier(.36,.07,.19,.97) both}
+@media (prefers-reduced-motion:reduce){#map .mh-map.mh-break{animation:none}}
+/* markers a fren has not opened yet are red (scripts/map-fork.mjs) */
+#map .mh-spot.mh-unseen .core,#map .mh-spot.mh-unseen .glow{fill:#ff4c0f}
+#map .mh-spot.mh-unseen .ring{stroke:#ff4c0f}
+/* chapter 7: the crew splits up and the view follows the river down to the coast */
+#map .mh-map.mh-close.mh-ashore .mh-foot-in{transform:scale(2.3) translate(-24.5%,-55%)}
+/* the zoomed layer scales the focus ring too; keep it thin */
+#map .mh-foot .mh-spot:focus-visible{outline-width:1px;outline-offset:1px}
+/* the Levian's roar shakes the map and washes it in river green */
+#map .mh-map.mh-roar{animation:mh-bigshake .9s cubic-bezier(.36,.07,.19,.97) both}
+#map .mh-map.mh-roar::after{animation:mh-wave 1.4s ease-out both}
+@keyframes mh-wave{0%{opacity:1;background:radial-gradient(ellipse at 52% 70%,rgba(38,142,98,.75),rgba(11,23,15,.55))}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#map .mh-map.mh-roar{animation:none}}
+/* the alarm: the map pulses red and shakes; the shot down flash */
+#map .mh-map::after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,rgba(197,50,0,0) 30%,rgba(197,50,0,.55) 100%);opacity:0}
+#map .mh-map.mh-alarm::after{animation:mh-redpulse .9s ease-in-out infinite}
+#map .mh-map.mh-alarm{animation:mh-shake .5s linear infinite}
+#map .mh-map.mh-hit{animation:mh-bigshake .8s cubic-bezier(.36,.07,.19,.97) both}
+#map .mh-map.mh-hit::after{animation:mh-flash .9s ease-out both}
+.mh-pop.mh-alarm .mh-card{animation:mh-shake .5s linear infinite;border-color:#c53200;box-shadow:0 0 0 2px #c53200,0 30px 80px rgba(197,50,0,.35)}
+@keyframes mh-redpulse{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes mh-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-2px)}}
+@keyframes mh-bigshake{10%,90%{transform:translate(-3px,0)}20%,80%{transform:translate(6px,2px)}30%,50%,70%{transform:translate(-10px,-3px)}40%,60%{transform:translate(10px,3px)}}
+@keyframes mh-flash{0%{opacity:1;background:rgba(255,76,15,.8)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#map .mh-map.mh-alarm,#map .mh-map.mh-hit,.mh-pop.mh-alarm .mh-card{animation:none}#map .mh-zoom.mh-to-degate{transition:none}}
+.mh-pop .mh-scene{margin:16px 0 0;padding:14px 16px;border-left:3px solid #9e74fd;background:rgba(45,28,83,.35);font-size:15px;line-height:1.65;color:#ede9dc}
+.mh-pop .mh-scene b{display:block;font-weight:800;font-size:12px;letter-spacing:.14em;color:#9e74fd;margin-bottom:6px}
+.mh-pop .mh-soon{margin:20px 0 0;font-weight:800;font-size:13px;letter-spacing:.12em;color:#a2f590}
+
+/* The routes between markers and the Gresnick chapter (scripts/map-crew.mjs) */
+#map .mh-routes{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;filter:drop-shadow(0 2px 3px rgba(0,0,0,.65))}
+#map .mh-routes .dots{fill:none;stroke:#fffffe;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 13;vector-effect:non-scaling-stroke}
+#map .mh-routes .wipe{fill:none;stroke:#fff;stroke-width:70;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.45,0,.3,1)}
+#map .mh-routes .mh-drawn .wipe{stroke-dashoffset:0}
+#map .mh-routes .mh-now .wipe{transition:none}
+.mh-pop .mh-card .mh-blurb:first-of-type{margin-top:0}
+@media (prefers-reduced-motion:reduce){#map .mh-routes .wipe{transition:none}}
+@media (max-width:560px){#map .mh-routes .dots{stroke-width:3.5;stroke-dasharray:0 9}}
+
+#map .mh-tun{position:absolute;width:max(3.4%,24px);aspect-ratio:1/1;height:auto;min-height:0;transform:translate(-50%,-50%);border:0;border-radius:0;padding:0;margin:0;background:transparent;box-shadow:none;opacity:0;cursor:default;z-index:2}
+#map .mh-dbox{position:absolute;width:max(3%,16px);aspect-ratio:1/1;height:auto;min-height:0;transform:translate(-50%,-50%) rotate(-9deg);border:0;border-radius:0;padding:0;margin:0;background:transparent;box-shadow:none;cursor:pointer;z-index:2;opacity:.6;filter:saturate(.8) sepia(.2)}
+#map .mh-dbox img{width:100%;height:100%;max-width:none;display:block;pointer-events:none}
+#map .mh-map.mh-treasure .mh-dbox{visibility:hidden;pointer-events:none}
+#map .mh-spot{position:absolute;width:clamp(38px,5vw,70px);height:clamp(38px,5vw,70px);transform:translate(-50%,-50%);border:0;padding:0;background:none;cursor:pointer;z-index:2}
+#map .mh-spot[hidden]{display:none}
+#map .mh-map{overflow:hidden}
+#map .mh-zoom{position:relative;transform-origin:72% 72.4%;transition:transform 3s cubic-bezier(.45,0,.2,1);will-change:transform}
+#map .mh-map.mh-zoomed .mh-zoom{transform:translate(-22%,-22.4%) scale(3.2);transition-duration:4.5s}
+#map .mh-spot svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 5px 5px rgba(0,0,0,.55)) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+#map .mh-spot .core{fill:#fffffe;transform-origin:50px 50px;transition:transform .15s ease}
+#map .mh-spot .ring{fill:none;stroke:#fffffe;stroke-linecap:round;transform-origin:50px 50px}
+#map .mh-spot .r1{stroke-width:5;stroke-dasharray:62 38;animation:mh-spin 7s linear infinite}
+#map .mh-spot .r2{stroke-width:4;stroke-dasharray:34 22 18 30;opacity:.85;animation:mh-spin 11s linear infinite reverse}
+#map .mh-spot .r3{stroke-width:3;stroke-dasharray:20 60;opacity:.6;animation:mh-spin 15s linear infinite}
+#map .mh-spot .glow{fill:#fffffe;opacity:.35;transform-origin:50px 50px;animation:mh-pulse 2.4s ease-out infinite}
+#map .mh-spot:hover .core,#map .mh-spot:focus-visible .core{transform:scale(1.25)}
+#map .mh-spot.mh-in{animation:mh-arrive .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mh-arrive{0%{transform:translate(-50%,-50%) scale(0);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+#map .mh-spot:focus-visible{outline:3px solid #fffffe;outline-offset:4px;border-radius:50%}
+@keyframes mh-spin{to{transform:rotate(360deg)}}
+@keyframes mh-pulse{0%{transform:scale(.4);opacity:.55}100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){#map .mh-spot .ring,#map .mh-spot .glow,#map .mh-spot.mh-in{animation:none}}
+button.mh-cta{cursor:pointer;font-family:'Almarai',sans-serif}
+.mh-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,23,15,.72)}
+.mh-pop[hidden]{display:none!important}
+.mh-card{position:relative;width:100%;max-width:620px;max-height:calc(100vh - 40px);overflow:auto;background:#0b170f;border:1px solid rgba(243,234,217,.3);box-shadow:0 30px 80px rgba(0,0,0,.5);padding:40px 40px 34px;color:#fffffe;font-family:'Almarai',sans-serif;letter-spacing:.03em;text-align:left}
+.mh-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;background:none;color:#fffffe;font-size:28px;line-height:1;cursor:pointer}
+.mh-x:hover{color:#fd7547}
+.mh-kick{font-weight:700;font-size:13px;letter-spacing:.14em;color:#a2f590;margin:0 0 10px}
+.mh-card h3{font-family:'Atomic Marker',cursive!important;font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.1;color:#89fbcb;margin:0 0 18px;text-transform:none;letter-spacing:.02em}
+.mh-blurb{font-size:16px;line-height:1.6;color:#ede9dc;margin:18px 0 0}
+.mh-player{display:flex;align-items:center;gap:16px;background:rgba(45,28,83,.6);border:1px solid rgba(195,166,255,.35);padding:14px 18px}
+.mh-pbtn{flex:none;width:52px;height:52px;border-radius:50%;background:#482d85;border:0;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.mh-pbtn svg{width:22px;height:22px;fill:#c3a6ff}
+.mh-pmid{flex:1;min-width:0}
+.mh-plabel{font-weight:700;font-size:13px;letter-spacing:.1em;color:#c3a6ff;margin-bottom:10px}
+.mh-ptrack{position:relative;height:10px;background:rgba(195,166,255,.2);cursor:pointer}
+.mh-pfill{position:absolute;top:0;bottom:0;left:0;width:0;background:#9e74fd}
+.mh-ptime{flex:none;font-weight:700;font-size:15px;color:#c3a6ff;font-variant-numeric:tabular-nums}
+.mh-tx{margin-top:12px}
+.mh-tx summary{cursor:pointer;width:max-content;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(237,233,220,.72)}
+.mh-tx summary:hover{color:#fffffe}
+.mh-tx div{margin-top:10px;display:grid;gap:8px;font-size:14px;line-height:1.6;color:#ede9dc;border-left:2px solid rgba(195,166,255,.35);padding-left:14px}
+.mh-tx p{margin:0}
+.mh-tx b{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#c3a6ff;margin-right:6px}
+.mh-tx i{color:rgba(237,233,220,.72)}
+.mh-cta{display:inline-block;margin-top:24px;color:#fff!important;text-decoration:none!important;font-weight:800;font-size:15px;letter-spacing:.1em;border:1.5px solid #f3ead9;background:#c1330a;padding:14px 26px;transition:transform .15s ease}
+.mh-cta:hover{transform:scale(1.04)}
+#map .mh-vote{background:#fff !important;color:#912501 !important;border:2px solid #912501 !important}
+#map .mh-vote:hover{background:#912501 !important;color:#fff !important;border-color:#fff !important}
+@media (max-width:560px){.mh-card{padding:34px 20px 26px}.mh-player{gap:12px;padding:12px}.mh-pbtn{width:44px;height:44px}}
+
+/* ---- Adventure page: the treasure map band (DRAFT 2026-11-30) ---- */
+#av #map{scroll-margin-top:90px}
+#av #map .avm-head{display:grid;gap:12px;margin:0 0 24px;max-width:860px}
+#av #map h2{line-height:1.2;letter-spacing:.03em}
+#av #map .avm-intro{margin:0;font-size:clamp(15px,1.4vw,18px);line-height:1.6;color:var(--body)}
+#av #map .avm-switch{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px}
+#av #map .avm-switch button{min-height:44px;font-family:'Almarai',sans-serif;font-weight:800;font-size:13px;letter-spacing:.12em;padding:10px 18px;background:rgba(11,23,15,.72);color:#fffffe;border:1.5px solid rgba(237,233,220,.55);border-radius:0;cursor:pointer}
+#av #map .avm-switch button:hover{border-color:#fffffe}
+#av #map .avm-switch button[aria-pressed="true"]{background:#ede9dc;color:#0b170f;border-color:#ede9dc}
+#av #map .mh-map{position:relative;border:1px solid rgba(237,233,220,.45);box-shadow:0 18px 50px rgba(0,0,0,.45);background:#0b170f}
+#av #map .mh-spot{min-width:44px;min-height:44px}
+#av #map .mh-foot .mh-spot{min-width:0;min-height:0}
+@media (max-width:760px){#av #map .mh-zoom .mh-spot,#av #map .mh-tmap .mh-spot{width:26px;height:26px;min-width:0;min-height:0}}
+#av #map .avm-places{margin:20px 0 0;display:grid;gap:12px}
+#av #map .avm-places p{margin:0;font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--accent)}
+#av #map .avm-places ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+#av #map .avm-places button{min-height:44px;font-family:'Almarai',sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;padding:10px 16px;background:rgba(11,23,15,.55);color:#fffffe;border:1px solid rgba(237,233,220,.4);border-radius:0;cursor:pointer;text-align:left}
+#av #map .avm-places button:hover,#av #map .avm-places button:focus-visible{border-color:#fffffe;background:rgba(11,23,15,.8)}
+/* new markers (control centers, crashed airships) */
+#map .mh-spot.avm-k-control .core,#map .mh-spot.avm-k-control .glow{fill:#89fbcb}
+#map .mh-spot.avm-k-control .ring{stroke:#89fbcb}
+#map .mh-spot.avm-k-wreck .core,#map .mh-spot.avm-k-wreck .glow{fill:#fd7547}
+#map .mh-spot.avm-k-wreck .ring{stroke:#fd7547}
+/* popups: brand display rules */
+.mh-card h3{line-height:1.2!important;letter-spacing:.03em!important;margin:12px 0 18px!important}
+.mh-card .mh-kick{margin:0 40px 0 0}
+.mh-x{width:44px;height:44px}
+/* placing mode (?place=1): click the map to drop a pin and read its x,y */
+#map .avm-pin{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #0b170f;background:#ffd84a;z-index:7;pointer-events:none;box-shadow:0 0 0 2px #ffd84a}
+#map .avm-pin.k-control{background:#89fbcb;box-shadow:0 0 0 2px #89fbcb}
+#map .avm-pin.k-wreck{background:#fd7547;box-shadow:0 0 0 2px #fd7547}
+#map .avm-pin b{position:absolute;left:22px;top:-4px;font:800 12px/1 'Almarai',sans-serif;color:#fffffe;background:#0b170f;padding:4px 6px;white-space:nowrap}
+#map .mh-map.avm-placing{cursor:crosshair}
+#map .mh-map.avm-placing .mh-spot{pointer-events:none}
+#av #map .avm-place{margin:20px 0 0;padding:20px;background:#0b170f;border:2px solid #ffd84a;display:grid;gap:12px;color:#fffffe;font-family:'Almarai',sans-serif}
+#av #map .avm-place h3{margin:0;font:800 14px/1.4 'Almarai',sans-serif;letter-spacing:.12em;color:#ffd84a}
+#av #map .avm-place p{margin:0;font-size:14px;line-height:1.6}
+#av #map .avm-place .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#av #map .avm-place select,#av #map .avm-place button{min-height:44px;font:700 14px 'Almarai',sans-serif;padding:8px 14px;border-radius:0;border:1.5px solid #ede9dc;background:#213226;color:#fffffe;cursor:pointer}
+#av #map .avm-place textarea{width:100%;box-sizing:border-box;min-height:140px;font:13px/1.5 ui-monospace,Consolas,monospace;background:#000;color:#a2f590;border:1px solid #607667;border-radius:0;padding:12px}
+@media (max-width:560px){#av #map .avm-switch button{flex:1 1 auto;padding:10px 12px;font-size:12px}}
+
+</style>
+  <div class="av-band" id="map" data-theme="olive" style="--img:url('https://africhmaurice.github.io/site/assets/maps/treasure-map-degate.jpg')">
+    <div class="av-wrap avm-wrap-map">
+      <div class="avm-head">
+        <h2>The Treasure Map</h2>
+        <p class="avm-intro">Every stop on the crew's trail, from Fenna's Soul to the island of De'gaté. Tap a marker to hear that part of the story.</p>
+      </div>
+      <div class="avm-switch" role="group" aria-label="Which map"><button type="button" data-map="world" aria-pressed="false">WORLD MAP</button><button type="button" data-map="treasure" aria-pressed="true">DE'GATÉ</button><button type="button" data-map="foot" aria-pressed="false">ON FOOT</button></div>
+            <div class="mh-map mh-treasure">
+        <div class="mh-zoom"><img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/62e204cf291948bf.jpg" alt="The world map" width="1600" height="1200" style="width:100%;height:auto;display:block">
+        <svg class="mh-routes" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="mh-mask-degate-out" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1400"><path class="wipe" d="M1522,738 Q1580,760 1640,800" pathLength="1"/></mask><mask id="mh-mask-degate-in" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1400"><path class="wipe" d="M-40,800 Q150,860 295,967" pathLength="1"/></mask><mask id="mh-mask-pontune" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><path class="wipe" d="M1152,869 Q1300,760 1280,604" pathLength="1"/></mask><mask id="mh-mask-gresnick" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="1200"><path class="wipe" d="M1280,604 Q1400,712 1522,738" pathLength="1"/></mask></defs><g id="mh-route-degate-out"><path class="dots" d="M1522,738 Q1580,760 1640,800" mask="url(#mh-mask-degate-out)"/></g><g id="mh-route-degate-in"><path class="dots" d="M-40,800 Q150,860 295,967" mask="url(#mh-mask-degate-in)"/></g><g id="mh-route-pontune" class="mh-drawn mh-now"><path class="dots" d="M1152,869 Q1300,760 1280,604" mask="url(#mh-mask-pontune)"/></g><g id="mh-route-gresnick"><path class="dots" d="M1280,604 Q1400,712 1522,738" mask="url(#mh-mask-gresnick)"/></g></svg>
+        <button type="button" class="mh-spot" id="mh-spot-fenna" data-pop="mh-fenna" style="left:72%;top:72.4%" aria-label="Fenna's Soul: Next stop: the Red City"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        <button type="button" class="mh-spot" id="mh-spot-pontune" data-pop="mh-pontune" style="left:80%;top:50.3%" aria-label="Pontune: Benji's Bargain Shop"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        <button type="button" class="mh-spot" id="mh-spot-gresnick" data-pop="mh-gresnick" style="left:95.13%;top:61.50%" aria-label="The Gresnick Ocean: Flying Over the Gresnick Ocean"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        <button type="button" class="mh-spot" id="mh-spot-degate" data-pop="mh-degate" style="left:18.44%;top:80.58%" aria-label="De'gaté: This Is Your Captain Speaking"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        </div>
+        <div class="mh-tmap" aria-label="The treasure map of De'gaté"><img src="https://africhmaurice.github.io/site/assets/maps/treasure-map-degate.jpg" alt="The treasure map of De'gaté" width="2400" height="1800" loading="lazy">
+        <svg class="mh-routes mh-troutes" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="mh-mask-cathedral" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1400"><path class="wipe" d="M640,-30 Q540,60 520,167 Q470,330 613,467" pathLength="1"/></mask><mask id="mh-mask-sword" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1400"><path class="wipe" d="M613,467 Q640,650 733,793" pathLength="1"/></mask><mask id="mh-mask-skull" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1400"><path class="wipe" d="M733,793 Q880,720 1025,777" pathLength="1"/></mask><mask id="mh-mask-crash" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1800" height="1400"><path class="wipe" d="M1025,777 C1090,720 1030,690 1000,745 S925,815 947,854" pathLength="1"/></mask></defs><g id="mh-route-cathedral"><path class="dots" d="M640,-30 Q540,60 520,167 Q470,330 613,467" mask="url(#mh-mask-cathedral)"/></g><g id="mh-route-sword"><path class="dots" d="M613,467 Q640,650 733,793" mask="url(#mh-mask-sword)"/></g><g id="mh-route-skull"><path class="dots" d="M733,793 Q880,720 1025,777" mask="url(#mh-mask-skull)"/></g><g id="mh-route-crash"><path class="dots" d="M1025,777 C1090,720 1030,690 1000,745 S925,815 947,854" mask="url(#mh-mask-crash)"/></g></svg>
+        <button type="button" class="mh-spot" id="mh-spot-cathedral" data-pop="mh-cathedral" style="left:38.31%;top:38.92%" aria-label="The Cathedral"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        <button type="button" class="mh-spot" id="mh-spot-sword" data-pop="mh-sword" style="left:45.81%;top:66.08%" aria-label="The Sword"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        <button type="button" class="mh-spot" id="mh-spot-skull" data-pop="mh-skull" style="left:64.06%;top:64.75%" aria-label="The Goma Skull"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        <button type="button" class="mh-spot mh-crash" id="mh-spot-crash" data-pop="mh-crash" style="left:59.19%;top:71.17%" aria-label="Shot Down"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        </div>
+        <div class="mh-foot" aria-label="On foot: the crew's trail from the crash"><div class="mh-foot-in">
+          <img src="https://africhmaurice.github.io/site/assets/maps/treasure-map-degate.jpg" alt="The treasure map of De'gaté, close up on the valley" width="2400" height="1800" loading="lazy">
+          <svg class="mh-prints" viewBox="0 0 1600 1200" preserveAspectRatio="none" aria-hidden="true">
+            <path id="mh-fpath-orders" d="M947,854 Q905,892 862,886" fill="none" stroke="none"/><path id="mh-fpath-river" d="M862,886 Q832,872 822,836" fill="none" stroke="none"/>
+            <g class="mh-x"><line x1="942" y1="849" x2="952" y2="859" stroke="#fffffe" stroke-width="4.2"/><line x1="952" y1="849" x2="942" y2="859" stroke="#fffffe" stroke-width="4.2"/>
+              <line x1="942" y1="849" x2="952" y2="859" stroke="#c53200" stroke-width="2.4"/><line x1="952" y1="849" x2="942" y2="859" stroke="#c53200" stroke-width="2.4"/></g>
+            <path id="mh-fpath-raft" d="M822,836 Q813,831 804,830" fill="none" stroke="none"/><path id="mh-fpath-drift" d="M804,830 C799,832 791,836 786,839 S778,846 776,848 S772,853 771,855 S767,859 765,861 S761,866 760,870" fill="none" stroke="none"/>
+            <path id="mh-fpath-frune" d="M760,870 Q749,876 733,893" fill="none" stroke="none"/><path id="mh-fpath-fhale" d="M760,870 C752,880 748,888 746.7,892.4 S740,925 736,938.7 S722,960 714.7,967 S703,975 697,978" fill="none" stroke="none"/><path id="mh-fpath-fscarlett" d="M714.7,967 C708,978 704,982 700.4,988.4 S688,1010 682.7,1020.5 S672,1042 668.5,1052.5 S662,1070 663,1081 S665,1105 666.7,1116.5 S672,1148 674,1159" fill="none" stroke="none"/>
+            <path id="mh-fpath-fshore" d="M674,1159 C660,1158 645,1152 630,1147 S590,1134 564,1130" fill="none" stroke="none"/>
+            <path id="mh-fpath-hsource" d="M726,877 C716,866 706,856 697,846 S678,826 668,814" fill="none" stroke="none"/>
+            <path id="mh-fpath-hreunion" d="M697,978 C700,968 703,960 706,952 S714,936 716,926 S722,900 726,877" fill="none" stroke="none"/>
+            <g class="mh-wreck" id="mh-wreck"><rect x="798.6" y="827.45" width="4.8" height="1.1" transform="rotate(24 801 828)"/><rect x="804.1" y="830.95" width="4.8" height="1.1" transform="rotate(-38 806.5 831.5)"/><rect x="800.6" y="832.6500000000001" width="4.8" height="1.1" transform="rotate(70 803 833.2)"/><rect x="805.6" y="826.85" width="4.8" height="1.1" transform="rotate(8 808 827.4)"/></g>
+            <g id="mh-fprints-orders"></g><g id="mh-fprints-river"></g><g id="mh-fprints-raft"></g><g id="mh-fprints-drift"></g><g id="mh-fprints-frune"></g><g id="mh-fprints-fhale"></g><g id="mh-fprints-fscarlett"></g><g id="mh-fprints-hreunion"></g><g id="mh-fprints-hsource"></g><g id="mh-fprints-fshore"></g><path id="mh-quicksand" d="M546,1113 C552,1104 588,1100 620,1102 S654,1105 656,1113 C658,1122 640,1127 612,1126 S562,1129 550,1123 C545,1120 544,1116 546,1113 Z" fill="none" stroke="#d11a1a" stroke-width="2.5" stroke-dasharray="6 4" pointer-events="none"/>
+          </svg>
+          <button type="button" class="mh-spot" id="mh-spot-orders" data-pop="mh-orders" style="left:53.88%;top:73.83%" aria-label="Setting Out: Orders From the Captain"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot mh-river" id="mh-spot-river" data-pop="mh-river" style="left:51.38%;top:69.67%" aria-label="The River"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-raft" data-pop="mh-raft" style="left:50.25%;top:69.17%" aria-label="Cross the River: the raft breaks"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-mayhem" data-pop="mh-mayhem" style="left:47.50%;top:72.50%" aria-label="River Mayhem"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-rune" data-pop="mh-rune" style="left:45.81%;top:74.42%" aria-label="Rune"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-sparrow" data-pop="mh-sparrow" style="left:45.31%;top:76.50%" aria-label="Sparrow"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-hale" data-pop="mh-hale" style="left:43.56%;top:81.50%" aria-label="Hale"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-scarlett" data-pop="mh-scarlett" style="left:42.13%;top:96.58%" aria-label="Scarlett"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-reunion" data-pop="mh-reunion" style="left:45.38%;top:73.08%" aria-label="The Reunion"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-shore" data-pop="mh-shore" style="left:35.25%;top:94.17%" aria-label="Finding Scarlett"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+          <button type="button" class="mh-spot" id="mh-spot-source" data-pop="mh-source" style="left:41.75%;top:67.83%" aria-label="The Source of the Wave"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r3" cx="50" cy="50" r="46" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="36" pathLength="100"/><circle class="ring r1" cx="50" cy="50" r="26" pathLength="100"/><circle class="core" cx="50" cy="50" r="13"/></svg></button>
+        </div></div>
+        
+      </div>
+      <div class="avm-places"><p>PLACES ON THIS MAP</p><ul></ul></div>
+  <div class="mh-pop" id="mh-fenna" role="dialog" aria-modal="true" aria-labelledby="mh-fenna-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">A NEW TRANSMISSION</p>
+    <h3 id="mh-fenna-t">Next stop: the Red City</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play INCOMING TRANSMISSION · CPT. GREY SHIMADA"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">INCOMING TRANSMISSION · CPT. GREY SHIMADA</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/red-city-grey.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><b>Grey</b>First stop, we’ve got a date with a one-eyed sewer rat. Put together your inventory list. Buckle up, frens. We’re settin’ sail for the Red City. I hope you brought sunblock.</p></div></details>
+    <p class="mh-blurb">Before you sail for the island, Grey is sending you shopping in Pontune. Head that way now. You're looking for the one-eyed sewer rat!</p>
+    <button type="button" class="mh-cta" data-open="pontune">GO SHOPPING IN PONTUNE</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-pontune" role="dialog" aria-modal="true" aria-labelledby="mh-pontune-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">PONTUNE · THE RED CITY</p>
+    <h3 id="mh-pontune-t">Benji's Bargain Shop</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play BENJI'S BARGAIN SHOP"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">BENJI'S BARGAIN SHOP</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/red-city-felix-benji.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><b>Felix</b>No fuckin’ way! Grey sent you? What is this, some kind of shopping trip? I don’t even know your names… The boss ain’t gonna like him sendin’ people his way without a word or nothing. Tell him the next time it happens, I’ll send their heads back in a box. Now get the fu—</p><p><b>Benji (far away)</b>Felix, who is it?!</p><p><b>Felix (calling back)</b>Sky pirates! From the redcoat!</p><p><b>Benji (far away)</b><i>Laughs</i> Let em in, let em in!</p><p><i>Door creaking</i></p><p><b>Benji</b>Hello, hello. Welcome to the Red City. I hope you’re good and lubed up, cause Sola don’t give a shit what backwater city you call home, it’ll burn your ass and charge a cover fee. Grey told me you were comin’. I forgot to tell Felix. That’s on me. What can I getcha?</p></div></details>
+    <p class="mh-blurb">Benji's expecting you. Felix isn't—but it all works out! The frens voted together: the crew is picked, the kits are bought, and the plan is made.</p>
+    <a class="mh-cta" href="https://www.mauriceafrich.com/red-city">SEE WHAT THE FRENS CHOSE</a>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-gresnick" role="dialog" aria-modal="true" aria-labelledby="mh-gresnick-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">EAST OF PONTUNE · THE GRESNICK OCEAN</p>
+    <h3 id="mh-gresnick-t">Flying Over the Gresnick Ocean</h3>
+    <p class="mh-blurb">The kits are loaded and Pontune is behind you. Before the island, the crew needed faces, names, and a ship. The frens rolled for each crew member, picked their names, specialties, and weapons, then rolled for the ship that carries them.</p>
+    <a class="mh-cta" href="https://www.mauriceafrich.com/the-crew">MEET THE CREW</a>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-degate" role="dialog" aria-modal="true" aria-labelledby="mh-degate-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">DE'GATÉ · THE ISLAND</p>
+    <h3 id="mh-degate-t">This Is Your Captain Speaking</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CAPTAIN · DE'GATÉ"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CAPTAIN · DE'GATÉ</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/degate-1-arrival.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><i>Intercom chime</i></p><p><b>Captain</b>This is your captain speaking. Grey is busy with his real crew, so I'm taking over the captain's spot. You can call me Captain. Or hey fuckface! I don't fuckin' care...</p><p>Before we start, I should add--none of this is canon. Ah'right? This is made-up gobble-dy gook for the sake of tellin' a good story without spoiling anything. That's a little fourth wall break for ya'.</p><p>Right now, we're on <i>Second Wind</i>, bound for De'gaté. Just found this out: De'gaté means the Gate of Death, so that's fun. Hope you all found your bunks. Yes, I said bunks. I know you requested individual apartments with en-suite bathrooms, but listen, those things don't come cheap.</p><p>We cleared the Gresnick about an hour ago. If you felt a little shudder over open water, that was us flying off the edge of the map and coming back in on the other side. Don't think about it too hard. Rune says it's fine. He's our resident techtailor. Rune also says the rail guns work half the time, so, you know, take his word with a grain of salt.</p><p>Local time is none of your business, the weather on the island is hot, and the in-flight meal is whatever Scarlett didn't eat.</p><p>Here's the plan, which you numbskulls concocted in the Red City. Recon first. We fly low, we fly quiet. Ah'right? Well... I mean, we hum. This ship ain't quiet, but she ain't loud neither. And we stick together. Nobody wanders off. I'm looking at you, Sparrow. None of that shadow jumping out the airship. I swear to Ghan, I'll leave you behind this time.</p><p>Hale, you've got the window. Orion, tell me if the island starts looking back at us.</p><p>Buckle up, frens. De'gaté is dead ahead.</p></div></details>
+    <p class="mh-blurb">The Second Wind is crossing the Gresnick Ocean and fast approaching De'gaté. Recon first, like you voted. It's time to open the treasure map and get this hunt started.</p>
+    
+    <button type="button" class="mh-cta" data-open="cathedral">UNROLL THE TREASURE MAP</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-cathedral" role="dialog" aria-modal="true" aria-labelledby="mh-cathedral-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE NORTH SHORE</p>
+    <h3 id="mh-cathedral-t">The Cathedral</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CAPTAIN · FIRST PASS"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CAPTAIN · FIRST PASS</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/degate-2-cathedral.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><b>Captain</b>Ah'right, first pass...</p><p>It's the temple.</p><p>We fly in over the north shore, and the first thing we see is the well. But we don't stop there because... I mean, why would we stop at a well? There's probably snakes in it.</p><p>Anyway, we head to the temple. But truth told, it's a fuckin' cathedral. I don't know what the cartographer was thinking. I mean, who builds a cathedral out here, on an island nobody lives on? Stone walls are crumbling, a bell tower with no bell, the mark of the crest on the door, and ivy crawling up the whole west side, like the imperia is trying to take this thing and slowly break it down to its finite parts and consume them.</p><p>We don't see much in the way of action, not at first. It's graveyard silent down there. Of course, if Rune could get his ghandamn parabolics to work, but ugh, nevermind.</p><p>Orion, he... goes quiet as we pass over it. With a haunted voice more like a ghost than a person, he says it feels &quot;occupied.&quot; Whatever that means. I tell him nobody's been here in a thousand years. Then Hale points at the path up to the front door. It's trampled. Fresh.</p><p>So either this island has very tidy ghosts, or we're not the only ones here. That could be good news. It could also be bad news.</p><p>We're not landing. We're just looking. But at least we know we're on the right track. Marking it on the map and heading south, toward the sword.</p></div></details>
+    <p class="mh-blurb">A cathedral nobody should have built, on an island nobody lives on. Except, for some reason, the path to the front door is freshly trampled. Uh-oh.</p>
+    
+    <button type="button" class="mh-cta" data-open="sword">HEAD OVER TO THE SWORD</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-sword" role="dialog" aria-modal="true" aria-labelledby="mh-sword-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE VALLEY</p>
+    <h3 id="mh-sword-t">The Sword</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CAPTAIN · THE SWORD"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CAPTAIN · THE SWORD</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/degate-3-sword.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><b>Captain</b>The Sword, first pass. Or what we think is the sword?</p><p>Listen. These landmarks ain't one-for-one. Not by a long shot. We expect a giant sword sticking out of the ground. What we find is a platform made of alien metal. A <i>lot</i> of it. A sword is etched into its surface.</p><p>Rune runs a scan but we already know we won't see through it. The jungle is thick around here. Sparrow is convinced she saw something crawlin' in the trees, but I didn't see it, so...</p><p>Who knows?</p></div></details>
+    <p class="mh-blurb">A platform made from alien metal with a sword engraved on it.  Thick jungle. Possible sighting of creatures in the trees. I wonder what those are...</p>
+    
+    <button type="button" class="mh-cta" data-open="skull">GOMA SKULL, HERE WE COME</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-skull" role="dialog" aria-modal="true" aria-labelledby="mh-skull-t" hidden data-alarm="29">
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE EAST RIDGE</p>
+    <h3 id="mh-skull-t">The Goma Skull</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CAPTAIN · THE GOMA SKULL"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CAPTAIN · THE GOMA SKULL</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/degate-4-goma-skull.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><b>Captain</b>First pass, the goma skull.</p><p>It's a mountain. Well, okay, it's not a mountain, it's a ghandamn skull. The goma that made it must've been huge. I've never seen one this big. And guess what, there are gomas all over it. Dozens of 'em sunning themselves on the teeth like it's a beach day.</p><p>Sparrow wants to name one. No, she can't. I'm not jokin'.</p><p>Rune, keep us high. Don't spook 'em.</p><p>Orion, what's that on the ridge down there? Is that--</p><p><i>ALARM: a low klaxon, then faster, red hues flashing on the screen while this is happening</i></p><p>What is that? Rune?</p><p><b>Robot</b>Warning. You have entered restricted airspace. This island is closed by order of... <i>[static]</i> ...Turn back. This is your only warning.</p><p><b>Captain</b>I thought she said this island was empty!?</p><p><b>Robot</b>Target acquired.</p><p><b>Captain</b>Shields! Rune, shields!</p><p><b>Rune</b>Our shields can't block a missile, cap. They're repurposed kinetics!</p><p><b>Captain</b>What do you mean, our shields can't block a missile? We got shields, don't we? What the fuck are shields good for if we can't--</p><p><i>Impact. The alarm cuts out. Rushing air.</i></p><p>Hold on, frens! We're goin' down!</p><p><i>CRASH!</i></p></div></details>
+    <p class="mh-blurb">A goma skull, now a mountain. It's covered in gomas. But then the alarms start blaring and a robotic voice takes over the comms.</p>
+    
+    
+  </div>
+</div>
+  <div class="mh-pop" id="mh-crash" role="dialog" aria-modal="true" aria-labelledby="mh-crash-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">CRASH LANDING</p>
+    <h3 id="mh-crash-t">Shot Down</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CAPTAIN · SHOT DOWN"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CAPTAIN · SHOT DOWN</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/degate-5-shot-down.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><i>Ringing ears. Metal groaning. A long exhale.</i></p><p><b>Captain</b>Everybody sound off.</p><p><b>Hale</b>here</p><p><b>Scarlett</b>shit</p><p><b>Orion</b>I am here</p><p><b>Rune</b>aye</p><p><b>Captain</b>Where's Sparrow?</p><p><b>Sparrow</b>I'm outside the ship!</p><p><b>Captain</b>SIGH Good. Good. Nobody's dead.</p><p>The Second Wind is less good. We're down, hard, in the gomas' valley, half a kilometer south of the skull. Stick together, you said. Well... (laughs) lucky for you, we don't got a choice. We're together. Right smack dab in the middle of the shit.</p><p>Nobody move until we talk this out and make a plan.</p></div></details>
+    <p class="mh-blurb">The Second Wind takes a hit to the port engine and loses altitude over the eastern ridge. The shields flicker and give out. The captain fights the stick all the way down.</p>
+    <div class="mh-scene"><b>WHAT THE CREW SEES</b>The crew is scattered, bodies piled on the deck. Sparrow got scared and teleported out of the ship right before the crash. She's the least dinged up. But at least everyone survived. Now what?</div><a class="mh-cta" href="https://www.mauriceafrich.com/the-crash">SEE WHAT THE CREW DECIDED</a>
+    
+  </div>
+</div>
+  <div class="mh-pop" id="mh-orders" role="dialog" aria-modal="true" aria-labelledby="mh-orders-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">SETTING OUT</p>
+    <h3 id="mh-orders-t">Orders From the Captain</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CAPTAIN · SETTING OUT"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CAPTAIN · SETTING OUT</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/river-1-orders.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><i>Radio static. Metal clanks against metal, blow torch sounds.</i></p><p><b>Captain</b>Ah'right, you ghanforsaken shit kabobs, listen up. You're headin' west to the Sword, and you're stickin' together. Good. I ain't got the patience to lose any of yous.</p><p>Supply check. Defense Kit, which you're probably gonna need, is in perfect working condition. Shield belts are fully charged, we got a couple of plates, a shield dome, <i>clicks tongue</i>. Climbing Kit, it's been better. Med kit's fine, thank Ghan for steel cases. Breach Kit, we're down a couple of charges, but that's fine. Don't breach nothin' bigger than a hovertank. And the Survival Kit...</p><p><b>Rune</b>It's in the fish tank, Cap.</p><p><b>Captain</b>I know where it is!!</p><p><i>audibly gets himself together</i></p><p>Point is, you got no clean water and no food that ain't been chewed on by my sweet girls--and I won't hear no shit about 'em, you understand me? Missy, Elliot, Nelly, and The Piranha That Could So I Dare You To Fuckin' Try are SWEET girls! So keep your eyes open for water. And the stone. Mostly the stone. You can survive 24 hours without water. A week without food, or somethin'.</p><p>I'm stayin' with the Second Wind. Somebody's gotta fix her, it ain't gonna be Rune. Hit the comms if you find somethin'. Hit the comms if you die, so I know to stop waitin'.</p></div></details>
+    <p class="mh-blurb">The Captain stays behind to patch up the Second Wind. The rest of the crew heads west across the valley, toward the Sword, with whatever the crash left them.</p>
+    <button type="button" class="mh-cta" data-open="valley">KEEP WALKIN'</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-valley" role="dialog" aria-modal="true" aria-labelledby="mh-valley-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE VALLEY</p>
+    <h3 id="mh-valley-t">On Foot</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CREW · THROUGH THE VALLEY"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CREW · THROUGH THE VALLEY</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/river-2-valley.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><i>Footsteps in tall grass. Insects. Something big calls out in the distance.</i></p><p><b>Sparrow</b>What was that? Was that a goma? That sounded like a goma.</p><p><b>Hale</b>Keep walkin'.</p><p><b>Rune</b>Oi, Captain, you still there? I've got the comms on loop, so if you go quiet I'm assumin' the worst.</p><p><b>Captain</b>I'm under the engine, you little muff diver. Keep walkin'.</p><p><b>Scarlett</b>Lord, I would kill for a slice of pie right now. Peach. Warm. Little bit of cream on top.</p><p><b>Orion</b>Water. I can hear water. Ahead of us, and something old ... nestled into the depths beneath it.</p><p><b>Sparrow</b>Like in the ground beneath the water?</p><p><b>Orion</b>In it. Around it. Among it. Beside it. A part of it. The water itself is anathema by the masquerade of its concoction. We are but travelers treading on lonely ground once walked but never--</p><p><b>Rune</b>Captain, are you hearin' this?</p><p><b>Captain</b>...No.</p><p><b>Hale</b>Keep. Walkin'.</p></div></details>
+    <p class="mh-blurb">The crew crosses the valley on foot, keeping clear of the gomas. Orion hears water ahead.</p>
+    <button type="button" class="mh-cta" data-open="river">HEAD FOR THE WATER</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-river" role="dialog" aria-modal="true" aria-labelledby="mh-river-t" hidden data-roar="38.5">
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE RIVER</p>
+    <h3 id="mh-river-t">The Levian</h3>
+    <div class="mh-player"><button type="button" class="mh-pbtn" aria-label="Play THE CREW · THE RIVER"><svg class="p" viewBox="0 0 24 24" style="margin-left:3px"><path d="M7 4l13 8-13 8z"/></svg><svg class="s" viewBox="0 0 24 24" style="display:none"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button>
+      <div class="mh-pmid"><div class="mh-plabel">THE CREW · THE RIVER</div><div class="mh-ptrack"><div class="mh-pfill"></div></div></div>
+      <div class="mh-ptime">0:00</div><audio preload="none" src="https://africhmaurice.github.io/site/assets/audio/river-3-the-river.m4a"></audio></div>
+    <details class="mh-tx"><summary>Read the transcript</summary><div><p><i>Rushing water, loud and close.</i></p><p><b>Rune</b>Well, there's the water, innit.</p><p><b>Scarlett</b>That ain't a river, sugar. That's a stampede.</p><p><b>Hale</b>Too deep to wade. Current'll take you.</p><p><b>Sparrow</b>I could blink across. Probably. Maybe. If I can see the other side.</p><p><b>Orion</b>The Sword is just beyond it... <i>[creepy music score]</i> but that is nothing compared to the endless tribulations of the water we must first--</p><p><b>Captain</b>You're at a river? Perfect. Fill your canteens. Then get across it. And whatever you do, don't fall in.</p><p><b>Rune</b>Why? What's in it, bruv?</p><p><b>Captain</b>How should I know? I'm not there, you fuckin' clink-stain. That's why you don't fall in!</p><p><b>Orion</b>Something is moving beneath the surface.</p><p><b>Rune</b>Where?</p><p><b>Hale</b>There! <i>[draws torch, hums as it glows]</i></p><p><i>Monster roar! A Levian, a giant sea serpent trapped in the river, rises from the water and lunges.</i></p></div></details>
+    <p class="mh-blurb">A wide, fast river cuts across the valley between the crew and the Sword. There's no bridge, and then something massive pops out of the water--A LEVIAN! A giant sea serpent, for some reason, trapped within this river. It rises from the water and lunges.</p>
+    <button type="button" class="mh-cta" data-open="raft">CROSS THE RIVER</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-raft" role="dialog" aria-modal="true" aria-labelledby="mh-raft-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">CROSS THE RIVER</p>
+    <h3 id="mh-raft-t">The Raft Breaks</h3>
+    <p class="mh-blurb">The frens find all 100 pieces, and the crew lashes together a raft. It floats ... for a while. About halfway across, it breaks apart, and the river sweeps the crew downstream. Now they’re stuck in the water.</p><p class="mh-blurb">Fortunately, the Levian doesn’t come back. But there are other things in this river...</p>
+    <button type="button" class="mh-cta" data-open="mayhem">DOWN THE RIVER</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-mayhem" role="dialog" aria-modal="true" aria-labelledby="mh-mayhem-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">IN THE WATER</p>
+    <h3 id="mh-mayhem-t">River Mayhem</h3>
+    <p class="mh-blurb">The river is roiling, spitting white foam. As the raft cracks, the wood separating beneath them, Orion turns to Hale, his eyes wide, and time slows as he sees his death—a death he has always known would come, just not here, not now.</p><p class="mh-blurb">A Levian erupts from the churning surface of the river, arcs high, and falls onto the raft, its mouth open wide as it consumes the oracle right before Hale’s eyes.</p>
+    <button type="button" class="mh-cta" data-open="rune">THE CREW SPLITS UP</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-rune" role="dialog" aria-modal="true" aria-labelledby="mh-rune-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE FAR SHORE</p>
+    <h3 id="mh-rune-t">Rune</h3>
+    <p class="mh-blurb">Rune’s armor inflates into an emergency raft, and he makes it across with the Field Medic Kit.</p>
+    <button type="button" class="mh-cta" data-open="sparrow">FIND SPARROW</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-sparrow" role="dialog" aria-modal="true" aria-labelledby="mh-sparrow-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE FAR SHORE</p>
+    <h3 id="mh-sparrow-t">Sparrow</h3>
+    <p class="mh-blurb">Sparrow tumbles under the water, hits her head on a rock, and teleports to the shore near Rune, landing hard on the Breach Kit.</p>
+    <button type="button" class="mh-cta" data-open="hale">WHERE IS HALE?</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-hale" role="dialog" aria-modal="true" aria-labelledby="mh-hale-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">WASHED ASHORE</p>
+    <h3 id="mh-hale-t">Hale</h3>
+    <p class="mh-blurb">Hale plunges his torches into the beast, rides it down into the river, and cuts it open. He drags himself onto the shore with the top half of Orion, but his comm is gone, his wrist display is shattered, and none of the crew is anywhere near him. Then he spots a supply crate out in the water, the Defense Kit, and jumps back in after it.</p>
+    <button type="button" class="mh-cta" data-open="scarlett">WHERE IS SCARLETT?</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-scarlett" role="dialog" aria-modal="true" aria-labelledby="mh-scarlett-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">DOWN THE RIVER</p>
+    <h3 id="mh-scarlett-t">Scarlett</h3>
+    <p class="mh-blurb">Scarlett was never a great swimmer, so when the Levian splinters the raft, she lets the river take her. Some say she is still drifting through the split streams of the Meridian.</p><p class="mh-blurb">The Climbing Kit is lost.</p>
+    <button type="button" class="mh-cta" data-open="reunion">THE CREW REGROUPS</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-reunion" role="dialog" aria-modal="true" aria-labelledby="mh-reunion-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">BACK TOGETHER</p>
+    <h3 id="mh-reunion-t">The Reunion</h3>
+    <p class="mh-blurb">The last Cerunine drops, and the shore goes quiet. Rune patches Sparrow’s head wound with the Field Medic Kit while she sits on the Breach Kit, still complaining about the ache it left in her back.</p><p class="mh-blurb">A proximity alarm from one of Rune’s drones, followed by heavy footsteps on the rocks. They jump up, turn, blades bared.</p><p class="mh-blurb">It’s Hale, jogging up the riverbank with the Defense Kit in one hand and Orion’s top half slung over his shoulder. Three of them made it out of the river. Scarlett is missing, Orion’s legs are still in the Levian. The sun is in the middle of the sky. It’s still early.</p>
+    <button type="button" class="mh-cta" data-open="shore">MEANWHILE, SCARLETT...</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-shore" role="dialog" aria-modal="true" aria-labelledby="mh-shore-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE SOUTHERN SHORE</p>
+    <h3 id="mh-shore-t">Finding Scarlett</h3>
+    <p class="mh-blurb">Meanwhile, on the southern shore, west of where the river spills into the sea, a body washes up on the sand. It’s Scarlett. She’s alive, but that’s about all we know. What made it to shore with her? Did the energy wave reach her? And how safe is the spot where she landed?</p><p class="mh-blurb">Roll for Scarlett’s Supplies, her Weapons (w/Advantage: roll 2, take the higher of the 2), the EMP Blast, and how safe the spot is where she lands.</p>
+    <button type="button" class="mh-cta" data-open="source">MEANWHILE, THE CREW...</button>
+  </div>
+</div>
+  <div class="mh-pop" id="mh-source" role="dialog" aria-modal="true" aria-labelledby="mh-source-t" hidden>
+  <div class="mh-card">
+    <button type="button" class="mh-x" aria-label="Close">&times;</button>
+    <p class="mh-kick">THE SOUTHERN WOODS</p>
+    <h3 id="mh-source-t">The Crew Decides</h3>
+    <p class="mh-blurb">The frens sent the crew toward the Temple, and a high secret roll saved them from a night attack. The crew also heard every idea the frens sent.</p><p class="mh-blurb">Roll for each of the crew as they investigate the building. Then pick the plan, and roll to see how well it starts.</p>
+    <a class="mh-cta" href="https://www.mauriceafrich.com/the-crew-decides">SEE WHAT THE CREW DECIDED</a>
+  </div>
+</div>
+    </div>
+  </div>
+<script>(function(){
+  // The treasure map on the Adventure page (DRAFT 2026-11-30): every marker open, every trail drawn.
+  var root = document.getElementById('map'); if (!root) return;
+  var map = root.querySelector('.mh-map'), sw = root.querySelector('.avm-switch'), list = root.querySelector('.avm-places ul'),
+      calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, SVGNS = 'http://www.w3.org/2000/svg';
+
+  // New markers go here. x and y are in the 1600 x 1200 frame of that map (use ?place=1 to read them off the map).
+  // map: 'treasure' (the whole island), 'foot' (the close-up of the valley), or 'world'. kind: 'control' or 'wreck'.
+  // { id: 'control-1', map: 'treasure', x: 0, y: 0, kind: 'control', kick: 'CONTROL CENTER', title: 'Control Center', body: '' }
+  var MARKERS = [
+    { id: 'control-1', map: 'treasure', x: 1051, y: 563, kind: 'control', kick: 'CONTROL CENTER', title: 'Control Center 1', body: 'One of three control centers that project the shielding and camouflage over De’gaté. The crew has to find every one of them to bring it down.' },
+    { id: 'control-2', map: 'treasure', x: 786, y: 339, kind: 'control', kick: 'CONTROL CENTER', title: 'Control Center 2', body: 'One of three control centers that project the shielding and camouflage over De’gaté. The crew has to find every one of them to bring it down.' },
+    { id: 'control-3', map: 'treasure', x: 409, y: 603, kind: 'control', kick: 'CONTROL CENTER', title: 'Control Center 3', body: 'One of three control centers that project the shielding and camouflage over De’gaté. The crew has to find every one of them to bring it down.' },
+    { id: 'wreck-1', map: 'treasure', x: 1161, y: 618, kind: 'wreck', kick: 'CRASHED AIRSHIP', title: 'Crashed Airship 1', body: 'One of five crashed airships marked on the First Guardian’s map. The crew may need to search them for the airship part the Captain asked for.' },
+    { id: 'wreck-2', map: 'treasure', x: 924, y: 302, kind: 'wreck', kick: 'CRASHED AIRSHIP', title: 'Crashed Airship 2', body: 'One of five crashed airships marked on the First Guardian’s map. The crew may need to search them for the airship part the Captain asked for.' },
+    { id: 'wreck-3', map: 'treasure', x: 744, y: 653, kind: 'wreck', kick: 'CRASHED AIRSHIP', title: 'Crashed Airship 3', body: 'One of five crashed airships marked on the First Guardian’s map. The crew may need to search them for the airship part the Captain asked for.' },
+    { id: 'wreck-4', map: 'treasure', x: 472, y: 841, kind: 'wreck', kick: 'CRASHED AIRSHIP', title: 'Crashed Airship 4', body: 'One of five crashed airships marked on the First Guardian’s map. The crew may need to search them for the airship part the Captain asked for.' },
+    { id: 'wreck-5', map: 'treasure', x: 463, y: 445, kind: 'wreck', kick: 'CRASHED AIRSHIP', title: 'Crashed Airship 5', body: 'One of five crashed airships marked on the First Guardian’s map. The crew may need to search them for the airship part the Captain asked for.' }
+  ];
+
+  var LAYER = { world: '.mh-zoom', treasure: '.mh-tmap', foot: '.mh-foot-in' };
+  var SPOT_SVG = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring r1" cx="50" cy="50" r="38" pathLength="100"/><circle class="ring r2" cx="50" cy="50" r="30" pathLength="100"/><circle class="ring r3" cx="50" cy="50" r="22" pathLength="100"/><circle class="core" cx="50" cy="50" r="12"/></svg>';
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  MARKERS.forEach(function (m) {
+    var layer = map.querySelector(LAYER[m.map] || LAYER.treasure); if (!layer) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'mh-spot avm-k-' + (m.kind || 'control'); b.id = 'mh-spot-' + m.id;
+    b.setAttribute('data-pop', 'mh-' + m.id); b.setAttribute('aria-label', m.title);
+    b.style.left = (m.x / 16).toFixed(2) + '%'; b.style.top = (m.y / 12).toFixed(2) + '%'; b.innerHTML = SPOT_SVG; layer.appendChild(b);
+    var p = document.createElement('div'); p.className = 'mh-pop'; p.id = 'mh-' + m.id; p.hidden = true;
+    p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-labelledby', 'mh-' + m.id + '-t');
+    p.innerHTML = '<div class="mh-card"><button type="button" class="mh-x" aria-label="Close">&times;</button>' + (m.kick ? '<p class="mh-kick">' + esc(m.kick) + '</p>' : '') +
+      '<h3 id="mh-' + m.id + '-t">' + esc(m.title) + '</h3>' + (m.body ? '<p class="mh-blurb">' + esc(m.body) + '</p>' : '') + '</div>';
+    root.appendChild(p);
+  });
+
+  // Popups live on <body> so no band's stacking or overflow can clip them.
+  var pops = Array.prototype.slice.call(root.querySelectorAll('.mh-pop')), last = null;
+  pops.forEach(function (p) { document.body.appendChild(p); });
+
+  // Draw every trail at once.
+  Array.prototype.forEach.call(map.querySelectorAll('.mh-routes .wipe'), function (w) { w.style.transition = 'none'; w.style.strokeDashoffset = '0'; });
+  function prints(id){ var path = document.getElementById('mh-fpath-'+id), g = document.getElementById('mh-fprints-'+id); if(!path||!g||g.childNodes.length) return;
+    var L = path.getTotalLength(), n = 0;
+    for(var d = 3; d < L - 2; d += 7.2, n++){ var a = path.getPointAtLength(d), b = path.getPointAtLength(Math.min(L, d + .6)), ang = Math.atan2(b.y - a.y, b.x - a.x), side = n % 2 ? 1.9 : -1.9;
+      var f = document.createElementNS(SVGNS, 'g'); f.setAttribute('class', 'ft on');
+      f.setAttribute('transform', 'translate(' + (a.x - Math.sin(ang) * side).toFixed(2) + ',' + (a.y + Math.cos(ang) * side).toFixed(2) + ') rotate(' + (ang * 180 / Math.PI).toFixed(1) + ')');
+      f.innerHTML = '<ellipse cx="0.9" cy="0" rx="2.1" ry="1.0"/><ellipse cx="-2.1" cy="0" rx="0.95" ry="0.82"/>'; g.appendChild(f); } }
+  function wake(id){ var path = document.getElementById('mh-fpath-'+id), g = document.getElementById('mh-fprints-'+id); if(!path||!g||g.childNodes.length) return;
+    var L = path.getTotalLength(), n = 0;
+    for(var d = 2; d < L - 1; d += 4.2, n++){ var a = path.getPointAtLength(d), b = path.getPointAtLength(Math.min(L, d + 2.2)), wob = id === 'drift' || id === 'fscarlett' || id === 'fshore' ? (n % 2 ? 1.1 : -1.1) : 0, ang = Math.atan2(b.y - a.y, b.x - a.x);
+      var l = document.createElementNS(SVGNS, 'line'); l.setAttribute('class', 'wk on');
+      l.setAttribute('x1', (a.x - Math.sin(ang) * wob).toFixed(2)); l.setAttribute('y1', (a.y + Math.cos(ang) * wob).toFixed(2)); l.setAttribute('x2', (b.x - Math.sin(ang) * wob).toFixed(2)); l.setAttribute('y2', (b.y + Math.cos(ang) * wob).toFixed(2)); g.appendChild(l); } }
+  ['orders', 'river', 'hreunion', 'hsource'].forEach(prints);
+  ['raft', 'drift', 'frune', 'fhale', 'fscarlett', 'fshore'].forEach(wake);
+  var wr = document.getElementById('mh-wreck'); if (wr) wr.classList.add('on');
+
+  // Which map is showing.
+  var current = 'treasure';
+  function layerOf(spot){ return spot.closest('.mh-foot') ? 'foot' : spot.closest('.mh-tmap') ? 'treasure' : 'world'; }
+  function nameOf(spot){ return (spot.getAttribute('aria-label') || '').split(':')[0]; }
+  function showMap(which){ current = which; map.classList.toggle('mh-treasure', which !== 'world'); map.classList.toggle('mh-onfoot', which === 'foot');
+    map.classList.add('mh-close', 'mh-ashore');
+    Array.prototype.forEach.call(sw.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-map') === which)); });
+    if (list) { list.innerHTML = '';
+      Array.prototype.forEach.call(map.querySelectorAll('.mh-spot'), function (s) { if (layerOf(s) !== which) return;
+        var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = nameOf(s);
+        b.addEventListener('click', function(){ open(s.getAttribute('data-pop').replace(/^mh-/, ''), b); }); li.appendChild(b); list.appendChild(li); }); } }
+  sw.addEventListener('click', function(e){ var b = e.target.closest('button'); if (b) showMap(b.getAttribute('data-map')); });
+
+  function stopAll(){ pops.forEach(function(p){ var a = p.querySelector('audio'); if (a) a.pause(); }); }
+  function open(id, from){ var p = document.getElementById('mh-' + id); if (!p) return;
+    var s = document.getElementById('mh-spot-' + id); if (s && layerOf(s) !== current) showMap(layerOf(s));
+    pops.forEach(function(q){ if (q !== p && !q.hidden) { stopAll(); q.hidden = true; } });
+    last = from || s || last; p.hidden = false; document.documentElement.style.overflow = 'hidden'; p.querySelector('.mh-x').focus(); }
+  function close(p){ stopAll(); p.hidden = true; p.classList.remove('mh-alarm'); map.classList.remove('mh-alarm'); document.documentElement.style.overflow = '';
+    if (last && last.isConnected) last.focus({ preventScroll: true }); }
+
+  Array.prototype.forEach.call(map.querySelectorAll('.mh-spot'), function (b) {
+    b.addEventListener('click', function () { open(b.getAttribute('data-pop').replace(/^mh-/, ''), b); }); });
+  function clock(s){ s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  pops.forEach(function (p) {
+    p.querySelector('.mh-x').addEventListener('click', function(){ close(p); });
+    p.addEventListener('click', function(e){ if (e.target === p) close(p); });
+    var nx = p.querySelector('[data-open]');
+    if (nx) nx.addEventListener('click', function(){ var to = nx.getAttribute('data-open'); stopAll(); p.hidden = true; open(to); });
+    var a = p.querySelector('audio'); if (!a) return;
+    var btn = p.querySelector('.mh-pbtn'), fill = p.querySelector('.mh-pfill'), t = p.querySelector('.mh-ptime'),
+        ip = p.querySelector('svg.p'), is = p.querySelector('svg.s'), label = p.querySelector('.mh-plabel').textContent,
+        alarm = +p.getAttribute('data-alarm') || 0, roar = +p.getAttribute('data-roar') || 0, roared = false;
+    function paint(){ fill.style.width = (a.duration ? a.currentTime / a.duration * 100 : 0) + '%'; t.textContent = clock(a.paused && !a.currentTime ? a.duration : a.currentTime);
+      ip.style.display = a.paused ? '' : 'none'; is.style.display = a.paused ? 'none' : ''; btn.setAttribute('aria-label', (a.paused ? 'Play ' : 'Pause ') + label);
+      if (alarm && !calm) { var on = !a.paused && a.currentTime >= alarm; p.classList.toggle('mh-alarm', on); map.classList.toggle('mh-alarm', on); }
+      if (roar && !calm) { if (a.currentTime < roar - 1) roared = false; else if (!roared && !a.paused && a.currentTime >= roar) { roared = true; map.classList.remove('mh-roar'); void map.offsetWidth; map.classList.add('mh-roar'); } } }
+    ['timeupdate', 'loadedmetadata', 'play', 'pause'].forEach(function(ev){ a.addEventListener(ev, paint); });
+    a.addEventListener('ended', function(){ a.currentTime = 0; paint(); });
+    btn.addEventListener('click', function(){ if (a.paused) { stopAll(); a.play(); } else a.pause(); });
+    p.querySelector('.mh-ptrack').addEventListener('click', function(e){ if (!a.duration) return; var r = this.getBoundingClientRect(); a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * a.duration; });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key !== 'Escape') return; pops.forEach(function(p){ if (!p.hidden) close(p); }); });
+  showMap('treasure');
+
+  // Placing mode: /adventure?place=1#map. Click the map to drop a pin; the x,y (1600 x 1200 frame) lists below, ready to copy.
+  if (!/[?&]place=1\b/.test(location.search)) return;
+  map.classList.add('avm-placing');
+  var box = document.createElement('div'); box.className = 'avm-place';
+  box.innerHTML = '<h3>PLACING MODE</h3><p>Pick what you are placing, then click the map where it goes. Each click drops a numbered pin. Switch maps with the buttons above. Copy the list and send it to me.</p>' +
+    '<div class="row"><select aria-label="What you are placing"><option value="control">Control center</option><option value="wreck">Crashed airship</option></select>' +
+    '<button type="button" data-a="undo">UNDO LAST PIN</button><button type="button" data-a="copy">COPY THE LIST</button></div><textarea readonly aria-label="Placed pins"></textarea>';
+  root.querySelector('.avm-wrap-map').appendChild(box);
+  var kindSel = box.querySelector('select'), out = box.querySelector('textarea'), pins = [];
+  function write(){ out.value = pins.map(function(p, i){ return '{ id: \'' + p.kind + '-' + (pins.filter(function(q, j){ return j <= i && q.kind === p.kind; }).length) + '\', map: \'' + p.map + '\', x: ' + p.x + ', y: ' + p.y + ', kind: \'' + p.kind + '\' },'; }).join('\n'); }
+  map.addEventListener('click', function (e) {
+    var layer = map.querySelector(LAYER[current]), img = layer && layer.querySelector('img'); if (!img) return;
+    var r = img.getBoundingClientRect(), x = Math.round((e.clientX - r.left) / r.width * 1600), y = Math.round((e.clientY - r.top) / r.height * 1200);
+    if (x < 0 || y < 0 || x > 1600 || y > 1200) return;
+    var kind = kindSel.value, pin = document.createElement('span'); pin.className = 'avm-pin k-' + kind;
+    pin.style.left = (x / 16) + '%'; pin.style.top = (y / 12) + '%';
+    pins.push({ kind: kind, map: current, x: x, y: y, el: pin });
+    pin.innerHTML = '<b>' + (kind === 'control' ? 'C' : 'A') + pins.filter(function(q){ return q.kind === kind; }).length + '</b>';
+    layer.appendChild(pin); write(); }, true);
+  box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return;
+    if (b.getAttribute('data-a') === 'undo') { var p = pins.pop(); if (p) p.el.remove(); write(); }
+    else { out.select(); try { navigator.clipboard.writeText(out.value); b.textContent = 'COPIED'; } catch (err) { document.execCommand('copy'); } setTimeout(function(){ b.textContent = 'COPY THE LIST'; }, 1500); } });
+})();</script>
+<!-- /AVM -->
+  <div class="av-band av-next" data-theme="teal" style="--img:url('https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp')">
     <div class="av-wrap">
       <h2>What Happens Next?</h2>
       <div class="av-next-open">
-        <p>Scarlett is buried on the Sword Platform. Now the crew loots the First Guardian and investigates the platform it guarded. Roll for what they find.</p>
-        <div class="av-next-btns"><a class="av-cta" href="https://www.mauriceafrich.com/what-the-guardian-left">ROLL FOR THE LOOT</a></div>
+        <p>Ten electric pylons burst from the ground around the Sword Platform. Every fren fights them once. Knock out all ten before they knock out the crew.</p>
+        <div class="av-next-btns"><a class="av-cta" href="https://www.mauriceafrich.com/the-sword-platform">FIGHT THE PYLONS</a></div>
       </div>
       <div class="av-next-shut" hidden>
-        <p>The rolls are in, and the Captain is counting. Updates soon!</p>
+        <p>The battles are in, and the Captain is counting. Updates soon!</p>
         <div class="av-next-btns"><a class="av-cta" href="https://www.mauriceafrich.com/games">PLAY A GAME</a></div>
       </div>
-      <script>(function(){var c=Date.parse("2026-11-30T22:00:00Z");function flip(){var o=document.querySelector('.av-next-open'),s=document.querySelector('.av-next-shut');if(o&&s){o.hidden=true;s.hidden=false;}}
+      <script>(function(){var c=Date.parse("2026-12-02T21:30:00Z");function flip(){var o=document.querySelector('.av-next-open'),s=document.querySelector('.av-next-shut');if(o&&s){o.hidden=true;s.hidden=false;}}
       // When the Crash Landing vote closes (midnight ET), the What Happens Next band switches to its after-the-vote words (Maurice, 2026-10-01).
       if(Date.now()>=c)flip();else if(c-Date.now()<2147483647)setTimeout(flip,c-Date.now()+500);})();</script>
+    </div>
+  </div>
+  <div class="av-band" data-theme="teal" style="--img:url('https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp')">
+    <div class="av-wrap">
+      <div class="av-line">
+        <section class="av-ch" id="av-the-sword-platform" data-status="vote" data-closes="2026-12-02T21:30:00Z" data-count-action="pycount" data-after="SEE THE FIGHT">
+          <div class="av-dot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring" cx="50" cy="50" r="30" pathLength="100"/><circle class="core" cx="50" cy="50" r="14"/></svg></div>
+          <div class="av-card">
+            <p class="av-kick">CHAPTER 26 · DE'GATÉ · THE SWORD<span class="av-pill">FIGHTING NOW</span></p>
+            <h2>The Sword Platform</h2>
+            <p class="av-lede">The moment the crew reaches the center of the Sword Platform, ten electric pylons burst from the ground and start to hum. Every fren fights them once.</p>
+      <div class="av-live">
+        <div><div class="k">BATTLES FOUGHT</div><div class="v" data-count>…</div></div>
+        <div><div class="k">TRENCH XP</div><div class="v">1,000 / 500</div></div>
+        <div><div class="k" data-when-k>FIGHT CLOSES</div><div class="v sm" data-when>Wednesday, December 2 at 4:30 PM ET</div></div>
+      </div>
+      <a class="av-cta" data-vote-cta href="https://www.mauriceafrich.com/the-sword-platform">FIGHT THE PYLONS</a>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
   <div class="av-band" data-theme="red" style="--img:url('https://africhmaurice.github.io/site/assets/bg/desert-ruins-as500884178.webp')">
     <div class="av-wrap">
       <div class="av-line">
-        <section class="av-ch" id="av-what-the-guardian-left" data-status="vote" data-closes="2026-11-30T22:00:00Z" data-count-action="advcount&vote=loot_vote" data-after="SEE THE ROLLS">
+        <section class="av-ch" id="av-what-the-guardian-left" data-status="done">
           <div class="av-dot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring" cx="50" cy="50" r="30" pathLength="100"/><circle class="core" cx="50" cy="50" r="14"/></svg></div>
           <div class="av-card">
-            <p class="av-kick">CHAPTER 25 · DE'GATÉ · THE SWORD<span class="av-pill">ROLLING NOW</span></p>
+            <p class="av-kick">CHAPTER 25 · DE'GATÉ · THE SWORD<span class="av-pill">DECIDED</span></p>
             <h2>What the Guardian Left</h2>
             <p class="av-lede">Scarlett is buried on the Sword Platform, and Paraxis lies dead beside the blade. Roll to loot the First Guardian's body, then roll to investigate the Sword Platform.</p>
+      <p class="av-lede">18 frens rolled. The looting roll was a 14: a map of the island, a medpack for each of them, a revolver, and a vibroblade. The platform roll was a 5, and ten pylons burst from the ground.</p>
       <div class="av-live">
-        <div><div class="k">FRENS ROLLED</div><div class="v" data-count>…</div></div>
-        <div><div class="k">TRENCH XP</div><div class="v">1,000</div></div>
-        <div><div class="k" data-when-k>ROLLING CLOSES</div><div class="v sm" data-when>Monday, November 30 at 5 PM ET</div></div>
+        <div><div class="k">FRENS ROLLED</div><div class="v">18</div></div>
+        <div><div class="k">LOOT ROLL</div><div class="v">14</div></div>
+        <div><div class="k">PLATFORM ROLL</div><div class="v">5</div></div>
       </div>
-      <a class="av-cta" data-vote-cta href="https://www.mauriceafrich.com/what-the-guardian-left">ROLL FOR THE LOOT</a>
+      <a class="av-cta" href="https://www.mauriceafrich.com/what-the-guardian-left">SEE THE ROLLS</a>
           </div>
         </section>
       </div>

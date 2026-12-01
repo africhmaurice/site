@@ -29,7 +29,8 @@
     ['/through-the-mountains', 'Through the Mountains', ['rgba(21,13,40,.78)', '#c3a6ff', '#7b4ee1']],
     ['/the-first-guardian', 'The First Guardian', ['rgba(11,23,15,.86)', '#ede9dc', '#607667']],
     ['/one-last-medpack', 'One Last Medpack', ['rgba(11,23,15,.88)', '#a2f590', '#2c6021']],
-    ['/what-the-guardian-left', 'What the Guardian Left', ['rgba(26,9,4,.88)', '#fd7547', '#c53200']]
+    ['/what-the-guardian-left', 'What the Guardian Left', ['rgba(26,9,4,.88)', '#fd7547', '#c53200']],
+    ['/the-sword-platform', 'The Sword Platform', ['rgba(7,32,28,.88)', '#5fe0c8', '#13806f']]
   ];
   var path = (window.CHAPTER_PATH || location.pathname).replace(/\/+$/, '');
   var at = -1;
@@ -56,13 +57,13 @@
     if (document.getElementById('ma-chapters')) return true;
     var mount = document.querySelector('[data-ma-page]');
     if (!mount || !mount.children.length) return false;
-    var page = mount.querySelector('#rc');
+    var page = mount.querySelector('#rc, #px, #py'); // vote pages, and the two fight pages (Paraxis, the pylons)
     if (!page) return false;
     var strip = document.createElement('nav');
     strip.id = 'ma-chapters'; strip.setAttribute('aria-label', 'Chapters');
     strip.innerHTML = '<div class="mc-in">' +
       (prev ? link('mc-prev', '← Previous chapter', prev[1], SITE + prev[0]) : '<span class="mc-gap"></span>') +
-      link('mc-map', 'The treasure map', 'See the map', SITE + '/the-hunt#map') +
+      link('mc-map', 'The treasure map', 'See the map', SITE + '/adventure#map') +
       (next ? link('mc-next', 'Next chapter →', next[1], SITE + next[0]) : link('mc-next', 'The story so far →', 'The Adventure So Far', SITE + '/adventure')) +
       '</div>';
     page.appendChild(strip);
