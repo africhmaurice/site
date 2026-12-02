@@ -10,9 +10,9 @@
   var ALL = '/collections/merch', AURA = SITE + '/oracles-gift/aura-spectrum', QUIZ = SITE + '/sky-pirate-quiz-61748';   // the quiz under Aura Spectrum (Maurice, 2026-10-24)
   var ORDER_URL = SITE + '/order', ORDER_TEXT = "ORDER CELLO'S GATE";
   var HUNT = [['TREASURE HUNTER PROFILE', SITE + '/profile']];
-  // Maurice, 2026-11-12: Arcade and Adventure under Games, Bookshelf under Extras, then Contests moved to Extras
+  // Maurice, 2026-11-12: Arcade and Adventure under Games, Bookshelf under Extras, then Contests moved to Extras; 2026-12-02: Bookshelf out of Fun Stuff, onto the bar before Newsletter
   var GAMES = [['ARCADE', SITE + '/arcade'], ['ADVENTURE', SITE + '/adventure']];
-  var EXTRAS = [['AURA SPECTRUM', AURA], ['TAKE THE QUIZ!', QUIZ], ['CREW DOSSIERS', SITE + '/crew-dossier'], ['BOOKSHELF', SITE + '/bookshelf'], ['CONTESTS', SITE + '/contests']];
+  var EXTRAS = [['AURA SPECTRUM', AURA], ['TAKE THE QUIZ!', QUIZ], ['CREW DOSSIERS', SITE + '/crew-dossier'], ['CONTESTS', SITE + '/contests']];
   var RETAIL = [['Amazon', 'https://www.amazon.com/Cellos-Gate-Sky-Pirates-Imperia/dp/1668242834/ref=sr_1_1?crid=279A8MV3ZYP0T&dib=eyJ2IjoiMSJ9.RBX2LzKjSJiNUWTqmNKtS75WGKoRJIDr7LrYojLn1a7OJ-VKrLzE7_KGvq2QdIBq-PMve7-kIS5x7P0LX7pLXQXqXw7rm9JyqHzVf0Uujj1FDAqiGnSlEN0YwgWPkZX7KtiGUStagN0Lv_Mzbxkx1A.bAa6jbgYADzwequhA3uY18cTabBf0XksaeGD6jgY2ps&dib_tag=se&keywords=cellos+gate&qid=1770340593&sprefix=cellos%27+gate%2Caps%2C179&sr=8-1&ascsubtag=srctok-f7d285c3c39c18b3&btn_ref=srctok-f7d285c3c39c18b3'],
     ['Audible', 'https://www.amazon.com/Audible-Cellos-Gate/dp/B0GKZWW416/ref=tmm_aud_swatch_0?_encoding=UTF8&dib_tag=se&dib=eyJ2IjoiMSJ9.RBX2LzKjSJiNUWTqmNKtS75WGKoRJIDr7LrYojLn1a7OJ-VKrLzE7_KGvq2QdIBq-PMve7-kIS5x7P0LX7pLXQXqXw7rm9JyqHzVf0Uujj1FDAqiGnSlEN0YwgWPkZX7KtiGUStagN0Lv_Mzbxkx1A.bAa6jbgYADzwequhA3uY18cTabBf0XksaeGD6jgY2ps&qid=1770340593&sr=8-1&ascsubtag=srctok-d4f496760f7c524a&btn_ref=srctok-d4f496760f7c524a'],
     ['Walmart Special Edition', 'https://www.walmart.com/ip/Cello-s-Gate-Walmart-Exclusive-Hardcover-9781668266922/20417514704'],
@@ -123,7 +123,7 @@
     cats(tmIn, function (a) { tmIn.appendChild(a); });
     var gm = fill(drop('GAMES', GAMES[0][1]), 'GAMES', GAMES);
     // Home first, above The Hunt (Maurice, 2026-11-13)
-    var row = [link(SITE + '/', 'HOME', 'tm-nav__link'), th, tm, link(SITE + '/links', 'LINKS', 'tm-nav__link'), gm, link(SITE + '/newsletter', 'NEWSLETTER', 'tm-nav__link'), ex, link(DISCORD, 'JOIN TRENCH!', 'tm-nav__link')];
+    var row = [link(SITE + '/', 'HOME', 'tm-nav__link'), th, tm, link(SITE + '/links', 'LINKS', 'tm-nav__link'), gm, link(SITE + '/bookshelf', 'BOOKSHELF', 'tm-nav__link'), link(SITE + '/newsletter', 'NEWSLETTER', 'tm-nav__link'), ex, link(DISCORD, 'JOIN TRENCH!', 'tm-nav__link')];
     while (nav.firstChild) nav.removeChild(nav.firstChild);
     row.forEach(function (n) { nav.appendChild(n); });
     if (pre) {
@@ -143,7 +143,7 @@
       var mShop = sum('MARKET');
       cats(mShop, function (a) { mShop.appendChild(a); }, true);
       var mrow = [link(SITE + '/', 'HOME'), link(SITE + '/the-hunt', 'THE HUNT'), mShop, link(SITE + '/links', 'LINKS'), sum('GAMES', GAMES),
-        link(SITE + '/newsletter', 'NEWSLETTER'), sum('FUN STUFF', EXTRAS), link(DISCORD, 'JOIN TRENCH!'), sum(ORDER_TEXT, RETAIL.map(shopLink))];
+        link(SITE + '/bookshelf', 'BOOKSHELF'), link(SITE + '/newsletter', 'NEWSLETTER'), sum('FUN STUFF', EXTRAS), link(DISCORD, 'JOIN TRENCH!'), sum(ORDER_TEXT, RETAIL.map(shopLink))];
       while (list.firstChild) list.removeChild(list.firstChild);
       mrow.forEach(function (n) { list.appendChild(n); });
     }

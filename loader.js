@@ -992,8 +992,9 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
     ['The Hunt', SITE + '/the-hunt'],   // no dropdown: the one-page hunt recap (Maurice, 2026-11-12)
     ['Market', MERCH_URL], ['Links', SITE + '/links'],
     ['Games', '/ma-games', [['Arcade', SITE + '/arcade'], ['Adventure', SITE + '/adventure']]],
+    ['Bookshelf', SITE + '/bookshelf'],   // out of Fun Stuff, right before Newsletter (Maurice, 2026-12-02)
     ['Newsletter', SITE + '/newsletter'],
-    ['Fun Stuff', '/ma-extras', [['Aura Spectrum', AURA_URL], ['Take the Quiz!', QUIZ_URL], ['Crew Dossiers', SITE + '/crew-dossier'], ['Bookshelf', SITE + '/bookshelf'], ['Contests', SITE + '/contests']]],
+    ['Fun Stuff', '/ma-extras', [['Aura Spectrum', AURA_URL], ['Take the Quiz!', QUIZ_URL], ['Crew Dossiers', SITE + '/crew-dossier'], ['Contests', SITE + '/contests']]],
     ['Join Trench!', DISCORD]
   ];
   var RETAIL = [['Amazon', 'https://www.amazon.com/Cellos-Gate-Sky-Pirates-Imperia/dp/1668242834/ref=sr_1_1?crid=279A8MV3ZYP0T&dib=eyJ2IjoiMSJ9.RBX2LzKjSJiNUWTqmNKtS75WGKoRJIDr7LrYojLn1a7OJ-VKrLzE7_KGvq2QdIBq-PMve7-kIS5x7P0LX7pLXQXqXw7rm9JyqHzVf0Uujj1FDAqiGnSlEN0YwgWPkZX7KtiGUStagN0Lv_Mzbxkx1A.bAa6jbgYADzwequhA3uY18cTabBf0XksaeGD6jgY2ps&dib_tag=se&keywords=cellos+gate&qid=1770340593&sprefix=cellos%27+gate%2Caps%2C179&sr=8-1&ascsubtag=srctok-f7d285c3c39c18b3&btn_ref=srctok-f7d285c3c39c18b3'],
