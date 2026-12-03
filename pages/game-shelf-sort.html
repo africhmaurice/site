@@ -990,9 +990,9 @@ var HGBoard = (function () {
       (function poll() { if (done) return; if (rec.ticket) return once(); if (!pending) getTicket(); setTimeout(poll, 1500); })();
     }
     function ping() {
-      if (!rec || !rec.ticket || !solve || rec.pinged || pinging) return;
+      if (!rec || !(rec.ticket || rec.open) || !solve || rec.pinged || pinging) return;   // the open token stands in until START answers
       pinging = true;
-      var p = { action: 'dailysolve', game: o.game, day: o.day, ticket: rec.ticket, email: myEmail() };
+      var p = { action: 'dailysolve', game: o.game, day: o.day, ticket: rec.ticket || '', open: rec.open || '', email: myEmail() };
       for (var k in solve) p[k] = solve[k];
       o.send(p, function (res) { pinging = false; if (res && res.ok) { rec.pinged = true; save(); } });
     }
@@ -1088,8 +1088,8 @@ var HGBoard = (function () {
       waiting: function () { return !!(rec && !rec.ticket); },
       // Added to the claim.
       extra: function () {
-        if (!rec || !rec.ticket) return {};
-        return { ticket: rec.ticket, client_secs: rec.end ? Math.round((rec.end - rec.local) / 100) / 10 : '' };
+        if (!rec || !(rec.ticket || rec.open)) return {};   // no ticket yet: the open token vouches for the time
+        return { ticket: rec.ticket || '', open: rec.ticket ? '' : rec.open, client_secs: rec.end ? Math.round((rec.end - rec.local) / 100) / 10 : '' };
       },
       // The claim's answer: the board time becomes the clock's time; the panel shows the new standings.
       claimed: function (res) {
