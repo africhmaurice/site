@@ -763,6 +763,19 @@ var HGBoard = (function () {
       for (var k in solve) p[k] = solve[k];
       o.send(p, function (res) { pinging = false; if (res && res.ok) { rec.pinged = true; save(); } });
     }
+    // the daily clock's solve stamp (step 5): the moment the solve reached it, tied to this answer
+    var clocking = false;
+    function clockSolve() {
+      if (!rec || !solve || rec.wsolve || clocking || !window.HG_CLOCK || !window.fetch) return;
+      clocking = true;
+      var ans = JSON.stringify(solve), tries = 0;
+      (function go() {
+        fetch(window.HG_CLOCK + '/solve', { method: 'POST', body: JSON.stringify({ game: o.game, day: o.day, email: myEmail(), ans: ans }) })
+          .then(function (r) { return r.json(); })
+          .then(function (res) { clocking = false; if (res && res.ok && res.wsolve) { rec.wsolve = res.wsolve; rec.wans = ans; save(); } })
+          .catch(function () { if (++tries < 3) setTimeout(go, 1500); else clocking = false; });
+      })();
+    }
     if (rec && !rec.end) getTicket();   // started, but the ticket never came back (say the page was closed too soon)
 
     // ---- the board panel and the one-line rule ----
@@ -848,7 +861,7 @@ var HGBoard = (function () {
       solved: function (payload) {
         if (!rec) return;
         if (!rec.end) { rec.end = Date.now(); save(); }
-        solve = payload || {}; ping();
+        solve = payload || {}; ping(); clockSolve();
       },
       // Before the claim: waits (up to 20 s) for the ticket when it isn't back yet.
       whenTicket: whenTicket,
@@ -856,7 +869,7 @@ var HGBoard = (function () {
       // Added to the claim.
       extra: function () {
         if (!rec || !(rec.ticket || rec.open)) return {};   // no ticket yet: the open token vouches for the time
-        return { ticket: rec.ticket || '', open: rec.ticket ? '' : rec.open, client_secs: rec.end ? Math.round((rec.end - rec.local) / 100) / 10 : '' };
+        return { ticket: rec.ticket || '', open: rec.ticket ? '' : rec.open, client_secs: rec.end ? Math.round((rec.end - rec.local) / 100) / 10 : '', wsolve: rec.wsolve || '', wans: rec.wsolve ? rec.wans || '' : '' };
       },
       // The claim's answer: the board time becomes the clock's time; the panel shows the new standings.
       claimed: function (res) {
@@ -918,6 +931,8 @@ var HGBoard = (function () {
 var HGServe = (function () {
   var TZ = 'America/New_York', ME = 'thLoot:me', REC = 'thDaily:', PUZ = 'thDailyP:';
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
+  // the daily clock (Maurice, 2026-12-07): a fast Worker that hands out the puzzle and stamps the open and solve moments
+  var CLOCK = window.HG_CLOCK = 'https://daily-clock.daily-clock.workers.dev';
   var OK_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function today() {
@@ -945,6 +960,19 @@ var HGServe = (function () {
     window[name] = function (res) { clean(); done(res); };
     s.onerror = function () { clean(); done({ ok: false, error: 'network' }); };
     s.src = ENDPOINT + '?' + q.join('&'); document.body.appendChild(s);
+  }
+  // The open goes to the daily clock first; when it is slow (4 s) or down, the web app answers as before.
+  function clockOpen(payload, done) {
+    var settled = false, t = setTimeout(function () { fin(null); }, 4000);
+    function fin(res) {
+      if (settled) return; settled = true; clearTimeout(t);
+      if (res && (res.ok ? typeof res.puzzle === 'string' && res.puzzle : /^(stale|email)$/.test(res.error || ''))) return done(res);
+      send(payload, done);
+    }
+    try {
+      fetch(CLOCK + '/open', { method: 'POST', body: JSON.stringify({ game: payload.game, day: payload.day, email: payload.email }) })
+        .then(function (r) { return r.json(); }).then(fin).catch(function () { fin(null); });
+    } catch (e) { fin(null); }
   }
   var CSS = '.hgs-wait>:not(.hgs-cover){display:none!important}' +
     '.hgs-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:320px;padding:48px 24px 32px;background:#0b170f;border:3px solid #111;text-align:center;box-sizing:border-box}' +
@@ -988,7 +1016,7 @@ var HGServe = (function () {
       var who = get(ME) || {};
       // (Maurice, 2026-12-01: times ran long while the puzzle waited on START. The puzzle now comes from a quick call that
       // never waits in line, the clock starts the moment it is on screen, and START follows in the background.)
-      send({ action: 'dailyopen', game: game, day: day, email: String(who.email || '').trim() }, function (res) {
+      clockOpen({ action: 'dailyopen', game: game, day: day, email: String(who.email || '').trim() }, function (res) {
         busy = false; btn.disabled = false;
         if (res && res.ok && typeof res.puzzle === 'string' && res.puzzle) {
           var r = get(REC + game + ':' + day);
