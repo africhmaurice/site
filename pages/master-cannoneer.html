@@ -1,5 +1,70 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
 <link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<script>
+/* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
+   1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
+      start stamp at the same moment, and it rides along with the score as wstart. The web app counts the run's real time
+      from it, so a slow web app at the start of a run can never get a real run refused.
+   2. Every score is kept on this device the moment it is sent, and dropped once the web app answers. If it never does
+      (no connection, the web app too busy, the page closed mid-send), it is sent again by itself every 20 seconds while
+      an arcade page is open, whenever one opens, and when the connection comes back, for up to 36 hours. Sending a
+      score twice is safe: a ticket logs one run, and a copy that already landed is answered "ticket" and dropped. */
+window.HGRunClock = window.HGRunClock || (function () {
+  var CLOCK = 'https://daily-clock.daily-clock.workers.dev';
+  var EP = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
+  var KEY = 'hg-pending-runs', MAX = 36 * 3600 * 1000, GAP = 25000;
+  var ACT = /^(run|needle|trench|gauntlete?|fish|stacker|levian|holdwall|goonscamp|goonsffa)(start|score)$/;
+  var of = window.fetch, stamp = {}, asked = {}, busy = {};
+  if (!of) return null;
+  function load() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function store(a) { try { if (a.length) localStorage.setItem(KEY, JSON.stringify(a)); else localStorage.removeItem(KEY); } catch (e) {} }
+  function id(p) { return String(p.action || '') + '|' + String(p.ticket || '').trim().toLowerCase(); }
+  // still worth sending again: no answer, the web app busy or erroring, or "slow" (another score just landed)
+  function flaky(res) { return !res || (!res.ok && /^(network|server|empty|busy|slow|wait)$/.test(String(res.error || ''))); }
+  function keep(p, body) { var k = id(p), a = load().filter(function (x) { return x.id !== k; }); a.push({ id: k, body: body, at: Date.now(), last: Date.now() }); store(a); }
+  function drop(k) { store(load().filter(function (x) { return x.id !== k; })); }
+  function touch(k) { var a = load(); a.forEach(function (x) { if (x.id === k) x.last = Date.now(); }); store(a); }
+  function answered(k, res) { if (!flaky(res)) drop(k); }
+  function flush() {
+    load().forEach(function (x) {
+      if (!x.at || Date.now() - x.at > MAX) return drop(x.id);
+      if (busy[x.id] || Date.now() - (x.last || 0) < GAP) return;
+      busy[x.id] = true; touch(x.id);
+      of(EP, { method: 'POST', body: x.body }).then(function (r) { return r.json(); })
+        .then(function (res) { busy[x.id] = false; answered(x.id, res); })
+        .catch(function () { busy[x.id] = false; });
+    });
+  }
+  window.fetch = function (url, init) {
+    try {
+      if (typeof url === 'string' && url.indexOf(EP) === 0 && init && String(init.method || '').toUpperCase() === 'POST' && typeof init.body === 'string') {
+        var p = JSON.parse(init.body), m = ACT.exec(String(p.action || ''));
+        if (m && m[2] === 'start') {
+          var g = m[1];
+          // one stamp per run: the ticket's own resends (at 7 s and 15 s) keep the first
+          if (!asked[g] || Date.now() - asked[g] > 20000) {
+            asked[g] = Date.now(); delete stamp[g];
+            of(CLOCK + '/run', { method: 'POST', body: JSON.stringify({ game: g }) }).then(function (r) { return r.json(); })
+              .then(function (res) { if (res && res.ok && res.wstart) stamp[g] = res.wstart; }).catch(function () {});
+          }
+        } else if (m && m[2] === 'score' && p.ticket) {
+          if (!p.wstart && stamp[m[1]]) p.wstart = stamp[m[1]];
+          var body = JSON.stringify(p), k = id(p);
+          keep(p, body);
+          return of.call(window, url, Object.assign({}, init, { body: body })).then(function (r) {
+            try { r.clone().json().then(function (res) { answered(k, res); }).catch(function () {}); } catch (e) {}
+            return r;
+          });
+        }
+      }
+    } catch (e) {}
+    return of.apply(window, arguments);
+  };
+  setTimeout(flush, 4000); setInterval(flush, 20000);
+  window.addEventListener('online', flush);
+  return { flush: flush, pending: function () { return load().length; } };
+})();
+</script>
 <script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
 <!-- ============================================================
      HOLD THE WALL! Replaces the old Master Cannoneer game (10/29), which is
@@ -1334,7 +1399,7 @@ if(/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1/.test(loca
       var e=res&&res.error;
       if(e==='slow'){msg('Easy, captain. Logging it in a few seconds...');return setTimeout(function(){submit(run);},6000);}
       if(e==='landed'){msg('Logged! Check the board for your place.');setTimeout(refreshBoard,10000);setTimeout(refreshBoard,40000);return;}
-      if(e==='wait'){msg('The ship’s log is not answering right now. Check the board in a minute. If your game is not there, tap TRY AGAIN.');setTimeout(refreshBoard,10000);setTimeout(refreshBoard,40000);whoEl.hidden=false;whoEl.innerHTML='<button type="button" class="sm">TRY AGAIN</button>';whoEl.querySelector('button').onclick=function(){whoEl.hidden=true;submit(run);};return;}
+      if(e==='wait'){msg('The ship’s log is not answering right now. Your score is saved on this device and sends itself as soon as the ship answers, even if you leave this page.');setTimeout(refreshBoard,10000);setTimeout(refreshBoard,40000);whoEl.hidden=false;whoEl.innerHTML='<button type="button" class="sm">TRY AGAIN</button>';whoEl.querySelector('button').onclick=function(){whoEl.hidden=true;submit(run);};return;}
       msg(({email:'That email does not look right.',closed:'The board is closed for now.',ticket:'This game took too long to check in, so it cannot go on the board.',
         check:'The Captain could not verify this game.',limit:'That is a lot of defending for one day. Come back tomorrow!'})[e]||'The ship is slow today. Give it another go in a moment.',1);
       if(!e||e==='network'||e==='server'||e==='empty'){whoEl.hidden=false;whoEl.innerHTML='<button type="button" class="sm">TRY AGAIN</button>';whoEl.querySelector('button').onclick=function(){whoEl.hidden=true;submit(run);};}
