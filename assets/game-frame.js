@@ -1519,6 +1519,10 @@
   // The choice is kept for the visit: after Full screen, the next start goes full screen too. Words: DRAFT ('Full screen', 'Exit full screen').
   var fsOn = '', FSK = 'ma-game-fs', html = document.documentElement;
   var START = /^(start|play|set sail|launch|cast off|start wave 1|start level 1|start free-for-all|start campaign)$/i;
+  // a new game after one ends (Aly, 2026-12-08: 'when the game restarts, it exits and I have to refresh the page to get the option
+  // again'): full screen steps aside for the result, and the game's own Fly again, Play again, Restart, New game, New run, or Retry
+  // level button takes it back to full screen, as a start does
+  var AGAIN = /^(play again|fly again|restart|new game|new run|retry level \d+)$/i;
   var FS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   function fsPref() { try { return sessionStorage.getItem(FSK) === '1'; } catch (e) { return false; } }
   function fsSave(v) { try { sessionStorage.setItem(FSK, v ? '1' : '0'); } catch (e) {} }
@@ -1647,7 +1651,8 @@
   // a start pressed after Full screen was chosen this visit goes full screen with it (the press is what lets the browser do it)
   stage.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b || fsOn || !fsPref() || b.classList.contains('gs-fsbtn') || b.closest('.gs-howov')) return;
-    if (START.test(b.textContent.trim()) && (game.contains(b) || b.closest('.gs-pre'))) enterFs();
+    var t = b.textContent.trim();
+    if ((START.test(t) || AGAIN.test(t)) && (game.contains(b) || b.closest('.gs-pre') || b.closest('.gs-cardp'))) enterFs();
   }, true);
   setTimeout(fsButtons, 300);
   if (window.MutationObserver) { var fbT = 0; new MutationObserver(function () { if (fbT) return; fbT = setTimeout(function () { fbT = 0; fsButtons(); }, 250); }).observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); }
