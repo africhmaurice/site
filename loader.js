@@ -586,7 +586,7 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
       })
       .then(function () {
         el.setAttribute('data-ma-state', 'ready');
-        pending--; topGap(); reveal(el); huntGift(); fitNavs();
+        pending--; topGap(); reveal(el); huntGift(); fitNavs(); gameCtas(el);
         // Pages that size themselves on window load get a second chance now that they exist.
         try { window.dispatchEvent(new Event('resize')); } catch (e) {}
         // A link like /the-hunt#rewards arrives before its section exists; scroll once it does.
@@ -972,6 +972,26 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
         });
       });
     });
+  }
+  // Every arcade game gets JOIN THE DISCORD and BUY CELLO'S GATE under it, unless the page already has its own (Maurice, 2026-12-09).
+  var GAME_CTA_PAGES = /^(games|game-shelf-sort|game-emoji-reads|game-blades-brass|game-matching-auras|game-crest-quest|game-sky-mines|airship-runner|thread-the-needle|trench-run|sky-gauntlet|the-levian|master-stacker|master-cannoneer|sky-fishing)$/;
+  function gameCtas(el) {
+    var slug = el.getAttribute('data-ma-page') || '';
+    if (!GAME_CTA_PAGES.test(slug) || el.querySelector('.ma-gcta')) return;
+    var own = Array.prototype.some.call(el.querySelectorAll('a[href]'), function (a) { return /discord\.gg|mauriceafrich\.com\/order/.test(a.href); });
+    if (own) return;
+    if (!document.getElementById('ma-gcta-css')) {
+      var c = document.createElement('style'); c.id = 'ma-gcta-css';
+      c.textContent = '.ma-gcta{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;padding:40px 20px;box-sizing:border-box;clear:both}' +
+        '.ma-gcta a{display:inline-block;border:1px solid #f3ead9;border-radius:0;box-shadow:4px 5px 0 rgba(0,0,0,.35);color:#fff!important;font-family:Almarai,sans-serif;font-weight:800;font-size:16px;line-height:1.3;letter-spacing:.05em;padding:14px 32px;text-decoration:none!important;text-align:center;transition:transform .15s ease}' +
+        '.ma-gcta a.d{background:#123a2a}.ma-gcta a.b{background:#c1330a}' +
+        '@media (hover:hover){.ma-gcta a:hover{transform:translateY(-2px)}}' +
+        '@media (max-width:480px){.ma-gcta a{flex:1 1 100%}}';
+      document.head.appendChild(c);
+    }
+    var row = document.createElement('div'); row.className = 'ma-gcta';
+    row.innerHTML = '<a class="d" href="https://discord.gg/d36Xnj4umU" target="_blank" rel="noopener">JOIN THE DISCORD</a><a class="b" href="https://www.mauriceafrich.com/order">BUY CELLO&rsquo;S GATE</a>';
+    el.appendChild(row);
   }
   function huntGift() {
     orderText(); setTimeout(orderText, 1200); setTimeout(orderText, 4000);
