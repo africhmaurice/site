@@ -631,7 +631,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 
 <script>
 (function () {
-  var DATA = {"key":"tunnel_vote","points":0,"opens":"2026-12-07T21:30:00Z","closes":"2026-12-08T22:00:00Z","title":["Into the","Tunnel"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"The crew is at the bottom of the stairs, walking a tunnel that something cut straight through the rock. Nobody knows how far it goes.\n\nRoll to investigate, then roll two secret dice. One roll gets drawn at random from everyone’s rolls for each die.","reward":{"big":"1,000 XP","note":"Add your Discord username when you seal, and the XP lands in the Trench Discord.","who":"Fill this in once, so your roll is saved under your name."},"tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY ROLLS","draw":true,"onAdventure":true,"badge":["#268e62","#1a5e41","#89fbcb"],"hoursNote":"until 5 PM ET tomorrow","questions":[{"kind":"rolls","tiers":["","","","",""],"id":"investigate","kicker":"THE CREW","title":"Roll to investigate","text":"The crew keeps walking and takes a careful look around. Roll the D20.","items":[["investigate","Investigate"]],"resultText":"One roll was drawn at random from everyone’s rolls."},{"kind":"rolls","tiers":["","","","",""],"id":"secret","kicker":"SECRET ROLLS","title":"Two secret rolls","text":"Roll two D20s. What they’re for stays a secret.","hideRoll":"Secret","items":[["secret_1","Secret Roll One"],["secret_2","Secret Roll Two"]],"resultText":"","hideResults":true}],"resultsLive":false};
+  var DATA = {"key":"tunnel_vote","points":0,"opens":"2026-12-07T21:30:00Z","closes":"2026-12-08T22:00:00Z","title":["Into the","Tunnel"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"The crew is at the bottom of the stairs, walking a tunnel that something cut straight through the rock. Nobody knows how far it goes.\n\nRoll to investigate, then roll two secret dice. One roll gets drawn at random from everyone’s rolls for each die.","reward":{"big":"1,000 XP","note":"Add your Discord username when you seal, and the XP lands in the Trench Discord.","who":"Fill this in once, so your roll is saved under your name."},"tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY ROLLS","draw":true,"onAdventure":true,"badge":["#268e62","#1a5e41","#89fbcb"],"hoursNote":"until 5 PM ET tomorrow","questions":[{"kind":"rolls","tiers":["","","","",""],"id":"investigate","kicker":"THE CREW","title":"Roll to investigate","text":"The crew keeps walking and takes a careful look around. Roll the D20.","items":[["investigate","Investigate"]],"resultText":"One roll was drawn at random from everyone’s rolls."},{"kind":"rolls","tiers":["","","","",""],"id":"secret","kicker":"SECRET ROLLS","title":"Two secret rolls","text":"Roll two D20s. What they’re for stays a secret.","hideRoll":"Secret","items":[["secret_1","Secret Roll One"],["secret_2","Secret Roll Two"]],"resultText":"","hideResults":true}],"resultsLive":true,"results":{"key":"tunnel_vote","sealed":19,"draws":[{"id":"investigate","name":"Investigate","roll":14,"by":"@Spacefoxy9","from":19},{"id":"secret_1","name":"Secret Roll One"},{"id":"secret_2","name":"Secret Roll Two"}],"picks":[],"outcomes":{},"story":"The crew goes further into the tunnel, but about ten meters in, they feel the floor and the walls begin to rumble. They all look at each other in panic, and behind them, the staircase recedes, disappearing, and the platform high above them closes.\n\nThey’re sealed in.\n\nThey continue down the path until they discover a domed chamber. In this chamber, there is a fountain with a statue inside it depicting a regal looking man, dreadlocks tied in a knot, one hand behind his back, another in front of him. He stares forward, and there’s something sad about the look in his eyes. His skin seems to be slightly lined, but not with the lines of age—more like markings.\n\nBeyond the fountain, there are three closed and locked doors with keypads on them.","storyTitle":"Sealed In","lede":"The rolls are in! 19 frens rolled to investigate the tunnel, and rolled two secret dice.","afterNote":"TIME TO ROLL!","next":["NEXT: THE DOMED CHAMBER","https://www.mauriceafrich.com/the-domed-chamber"]}};
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
   var BOARD = 'https://africhmaurice.github.io/leaderboard/leaderboard.json';
   var TZ = 'America/New_York';
@@ -823,6 +823,76 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 0.1);
     }
 
+    // ---- the dice sound (Maurice 2026-12-10): his metal dice recording plays once for each die thrown, slowed down, and
+    // never twice the same. The recording is cut at its five hits; each die plays them in order but with its own rhythm
+    // (every gap stretched or squeezed at random) and its own pitch. Dice thrown together stack 60 to 160 ms apart, so two,
+    // three, or four dice sound like a handful, not one die played louder.
+    var ROLL_HITS = [0.054, 0.199, 0.324, 0.409, 0.469], ROLL_END = 0.86;
+    var ROLL_URL = 'https://africhmaurice.github.io/site/assets/audio/dice-metal.mp3', rollBytes = null, rollBuf = null, rollDecoding = false, rolls = {}, lastRollAt = -1;
+    function fetchRoll() { if (rollBytes || rollBuf) return; rollBytes = fetch(ROLL_URL).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { rollBytes = null; return null; }); }
+    function decodeRoll(a, then) {
+      if (rollBuf) return then && then();
+      if (!rollBytes) return;
+      rollBytes.then(function (ab) { if (!ab) return;
+        if (rollBuf) return then && then();
+        if (rollDecoding) { setTimeout(function () { decodeRoll(a, then); }, 40); return; }
+        rollDecoding = true;
+        a.decodeAudioData(ab.slice(0), function (bf) { rollBuf = bf; if (then) then(); }, function () { rollDecoding = false; }); });
+    }
+    function playRoll(a) {
+      var now = a.currentTime, t = now - lastRollAt < 0.25 ? lastRollAt + 0.06 + Math.random() * 0.1 : now;
+      lastRollAt = t;
+      var stretch = 1.25 + Math.random() * 0.35, pitch = 0.8 + Math.random() * 0.12, at = t;
+      for (var i = 0; i < ROLL_HITS.length; i++) {
+        var from = ROLL_HITS[i], to = i + 1 < ROLL_HITS.length ? ROLL_HITS[i + 1] : ROLL_END, rate = pitch * (0.94 + Math.random() * 0.12);
+        var src = a.createBufferSource(), g = a.createGain(), len = (to - from) / rate;
+        src.buffer = rollBuf; src.playbackRate.value = rate; g.gain.value = 0.8 + Math.random() * 0.35;
+        src.connect(g); g.connect(a.destination); src.start(at, from, to - from);
+        // the next hit lands after this one's own gap, stretched for the slower roll and pushed or pulled at random
+        if (i + 1 < ROLL_HITS.length) at += (to - from) * stretch * (0.65 + Math.random() * 0.75);
+      }
+    }
+    // once per die per roll: the shake in the card and the throw across the screen are the same roll
+    function rollOn(id) {
+      var a = audio(); if (!a || rolls[id]) return;
+      rolls[id] = performance.now(); fetchRoll();
+      if (rollBuf) return playRoll(a);
+      var asked = performance.now();
+      decodeRoll(a, function () { if (performance.now() - asked < 400) playRoll(a); else clack(0.3); });
+      if (!rollBytes) clack(0.3);
+    }
+    function rollOff(id) { delete rolls[id]; }
+
+    // ---- the spin sound (Maurice 2026-12-10): while a die spins in its box before the throw, a skipping rope whirring
+    // fast, kept super soft: high end rolled off, very low volume, faded in and out. One gentle whir however many dice
+    // spin at once, so it never stacks up loud.
+    var ROPE_URL = 'https://africhmaurice.github.io/site/assets/audio/dice-spin-rope.wav', ropeBytes = null, ropeBuf = null, ropeIds = {}, rope = null;
+    function fetchRope() { if (ropeBytes || ropeBuf) return; ropeBytes = fetch(ROPE_URL).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { ropeBytes = null; return null; }); }
+    function ropeStart(a) {
+      if (rope || !ropeBuf) return;
+      var src = a.createBufferSource(), lp = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime;
+      src.buffer = ropeBuf; src.loop = true; src.playbackRate.value = 0.95 + Math.random() * 0.1;
+      lp.type = 'lowpass'; lp.frequency.value = 1800; lp.Q.value = 0.5;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.07, t + 0.35);
+      src.connect(lp); lp.connect(g); g.connect(a.destination); src.start(t, Math.random() * ropeBuf.duration);
+      rope = { src: src, g: g };
+    }
+    function ropeOn(id) {
+      var a = audio(); if (!a || ropeIds[id]) return;
+      ropeIds[id] = 1; fetchRope();
+      if (ropeBuf) return ropeStart(a);
+      if (ropeBytes) ropeBytes.then(function (ab) { if (!ab || ropeBuf) return;
+        a.decodeAudioData(ab.slice(0), function (bf) { ropeBuf = bf; if (Object.keys(ropeIds).length) ropeStart(a); }, function () {}); });
+    }
+    function ropeOff(id) {
+      if (!ropeIds[id]) return;
+      delete ropeIds[id];
+      if (Object.keys(ropeIds).length || !rope || !ctx) return;
+      var r = rope, t = ctx.currentTime; rope = null;
+      r.g.gain.cancelScheduledValues(t); r.g.gain.setValueAtTime(r.g.gain.value, t); r.g.gain.linearRampToValueAtTime(0, t + 0.25);
+      try { r.src.stop(t + 0.3); } catch (e) {}
+    }
+
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
 
     // ---- the throw: a real physics roll (cannon.js, MIT license, from cdnjs) -----------------
@@ -982,10 +1052,10 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       }
       if (!best) return false;
       if (ov.raf) cancelAnimationFrame(ov.raf);
-      stopLoop(d); d.y = 0; d.node.style.visibility = 'hidden';
+      ropeOff(id); stopLoop(d); d.y = 0; d.node.style.visibility = 'hidden';
       o.st = { id: id, n: n, sim: best, done: done, start: performance.now(), hit: 0, fixFrom: 0, fix: n == null ? 0 : -(best.ang || 0) };
       o.cv.style.transition = 'none'; o.cv.style.opacity = '1'; o.cv.style.display = 'block';
-      clack(0.3);
+      rollOn(id);
       o.raf = requestAnimationFrame(play);
       return true;
     }
@@ -1004,7 +1074,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       try { playFrame(now); }
       catch (e) {
         var st = ov && ov.st; if (!st) return;
-        dropThrow(st.id);
+        dropThrow(st.id); rollOff(st.id);
         var d = dice[st.id]; if (d) { d.y = 0; d.mesh.quaternion.copy(pose(st.n)); draw(d); }
         if (st.done) st.done();
       }
@@ -1014,7 +1084,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       if (!st) return;
       // A frame can be stamped a moment before the throw began, so never ask for a step before the first.
       var fr = st.sim.frames, i = Math.max(0, Math.min(fr.length - 1, Math.floor((now - st.start) / (1000 / 60))));
-      while (st.hit < st.sim.hits.length && st.sim.hits[st.hit][0] <= i) { clack(st.sim.hits[st.hit][1]); st.hit++; }
+      if (i >= fr.length - 1) rollOff(st.id);   // at rest: the rattle stops with the die
       var span = Math.max(1, fr.length - 1 - st.fixFrom), k = Math.max(0, Math.min(1, (i - st.fixFrom) / span));
       paintFrame(fr[i], st.sim.g, st.n == null ? 0 : st.fix * k * k * (3 - 2 * k));
       if (i < fr.length - 1 || st.n == null) { o.raf = requestAnimationFrame(play); return; }   // at rest but no number yet: wait
@@ -1048,13 +1118,14 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     function dropThrow(id) {
       if (!ov || !ov.st || ov.st.id !== id) return;
       if (ov.raf) cancelAnimationFrame(ov.raf);
-      ov.raf = 0; ov.st = null; ov.cv.style.display = 'none';
+      rollOff(id); ov.raf = 0; ov.st = null; ov.cv.style.display = 'none';
       if (dice[id]) dice[id].node.style.visibility = '';
     }
 
     return {
       // Builds the die in this node once three.js is in; the node shows the flat die until then.
       attach: function (id, node, n) {
+        fetchRoll(); fetchRope();
         load().then(function () {
           if (dice[id]) return;
           if (!calm) loadPhysics().catch(function () {});
@@ -1083,12 +1154,11 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
         var d = dice[id]; if (!d) return;
         stopLoop(d);
         var axis = new T.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(), last = performance.now(), start = last, tick = 0;
-        d.axis = axis;
+        d.axis = axis; ropeOn(id);
         (function frame(now) {
           var dt = Math.min(0.05, (now - last) / 1000); last = now;
           if (!calm) d.mesh.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(axis, 13 * dt));
           d.y = calm ? 0 : Math.abs(Math.sin((now - start) / 110)) * 0.35;
-          if (now - tick > 95) { tick = now; clack(0.05 + Math.random() * 0.06); }
           draw(d);
           d.raf = requestAnimationFrame(frame);
         })(last);
@@ -1097,6 +1167,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       landCard: function (id, n, done) {
         var d = dice[id]; if (!d) return done();
         stopLoop(d);
+        ropeOff(id);
         var q0 = d.mesh.quaternion.clone(), q1 = pose(n), axis = d.axis || new T.Vector3(1, 0, 0), dur = calm ? 1 : 1150, t0 = performance.now(), hits = [0.286, 0.571, 0.857], hit = 0;
         (function frame(now) {
           var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
@@ -1104,13 +1175,13 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           q.premultiply(new T.Quaternion().setFromAxisAngle(axis, (1 - e) * 7));
           d.mesh.quaternion.copy(q);
           d.y = Math.abs(Math.sin(Math.PI * 3.5 * t)) * 0.85 * Math.pow(1 - t, 2);
-          while (hit < hits.length && t >= hits[hit]) { clack([0.5, 0.28, 0.14][hit]); hit++; }
+          rollOn(id);
           draw(d);
           if (t < 1) d.raf = requestAnimationFrame(frame);
-          else { d.raf = 0; d.mesh.quaternion.copy(q1); d.y = 0; draw(d); done(); }
+          else { d.raf = 0; rollOff(id); d.mesh.quaternion.copy(q1); d.y = 0; draw(d); done(); }
         })(t0);
       },
-      stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
+      stop: function (id) { dropThrow(id); rollOff(id); ropeOff(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
       setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
     };

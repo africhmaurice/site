@@ -32,7 +32,8 @@
     ['/what-the-guardian-left', 'What the Guardian Left', ['rgba(26,9,4,.88)', '#fd7547', '#c53200']],
     ['/the-sword-platform', 'The Sword Platform', ['rgba(7,32,28,.88)', '#5fe0c8', '#13806f']],
     ['/the-platform-opens', 'The Platform Opens', ['rgba(21,13,40,.78)', '#c3a6ff', '#7b4ee1']],
-    ['/into-the-tunnel', 'Into the Tunnel', ['rgba(11,23,15,.9)', '#89fbcb', '#1a5e41']]
+    ['/into-the-tunnel', 'Into the Tunnel', ['rgba(11,23,15,.9)', '#89fbcb', '#1a5e41']],
+    ['/the-domed-chamber', 'The Domed Chamber', ['rgba(11,23,15,.86)', '#ede9dc', '#607667']]
   ];
   var path = (window.CHAPTER_PATH || location.pathname).replace(/\/+$/, '');
   var at = -1;
