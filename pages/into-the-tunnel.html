@@ -486,7 +486,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #rc .cr-tie-go{margin-top:0}
 #rc .cr-tie-out{font-size:16px}
 #rc .cr-tie-out b{color:#c3a6ff}
-@media (max-width:600px){#rc .cr-res-kit{padding:16px}}
+@media (max-width:600px){#rc .cr-res-kit{padding:20px}}
 /* a chart under a die: what each number means, 1 the worst and 20 the best; your roll lights up */
 #rc .cr-chart{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:8px 20px}
 #rc .cr-chart li{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--hair);background:var(--well);font-size:15px;line-height:1.35;min-width:0}
@@ -1285,6 +1285,8 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   var notYet = !PREVIEW && NOW < OPENS, closed = !PREVIEW && NOW > CLOSES, locked = notYet || closed;
   function when(ms) { return new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(ms)).replace(':00', '') + ' ET'; }
   function changed() { S.sealed = false; store(STORE, S); render(); }
+  // Number ranges never break across lines ("1 to 5", "11-20"), Maurice 2026-12-10.
+  function keepRanges(s) { return String(s).replace(/(\d) to (?=\d)/g, '$1\u00a0to\u00a0').replace(/(\d[-\u2013])(?=\d)/g, '$1\u2060'); }
   // a die with q.sides 100 (2026-11-03) is a plain number tile: the 3D die only has 20 faces
   var D100 = {};
   DATA.questions.forEach(function (q) { if (q.sides === 100) q.items.forEach(function (it) { D100[it[0]] = 1; }); });
@@ -1689,7 +1691,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       return '<article class="cr-res-kit' + cls + '">' + d20badge(s.average.toFixed(2), i) +
         '<div><p class="q">' + esc(s.name.toUpperCase()) + '</p>' +
         (s.average === best ? '<p class="t">Best of the bunch</p>' : s.average === worst ? '<p class="t">Took the worst of it</p>' : '') +
-        (out ? '<p class="a">' + esc(out) + '</p>' : '') +
+        (out ? '<p class="a">' + keepRanges(esc(out)) + '</p>' : '') +
         '<p class="crit"><b class="c20">' + s.nat20 + ' NAT 20' + (s.nat20 === 1 ? '' : 'S') + '</b> · <b class="c1">' + s.nat1 + ' NAT 1' + (s.nat1 === 1 ? '' : 'S') + '</b></p></div></article>';
     }).join('');
     var picks = RES.picks.map(function (p) {
@@ -1791,7 +1793,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     function outcome(id) {
       return outs[id] ? paras(outs[id], 'a') : PREVIEW && !DATA.resultsLive ? '<p class="a cr-todo">Outcome goes here.</p>' : '';
     }
-    function paras(t, cls) { return String(t).split(/\n\s*\n/).map(function (p) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(p.trim()) + '</p>'; }).join(''); }
+    function paras(t, cls) { return String(t).split(/\n\s*\n/).map(function (p) { return '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + keepRanges(esc(p.trim())) + '</p>'; }).join(''); }
     function card(id, label, extra, i) {
       var d = draw[id];
       return '<article class="cr-res-kit">' + d20badge(d.roll, i) + '<div><p class="q">' + esc(label.toUpperCase()) + '</p>' +
