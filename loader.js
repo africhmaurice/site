@@ -669,20 +669,27 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
     ov.innerHTML = '<style>#ma-loading{position:fixed;inset:0;z-index:2147483600;background:#912501;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease,visibility .5s}' +
       '#ma-loading.ma-done{opacity:0;visibility:hidden}' +
       '#ma-loading .ma-crest{position:relative;width:min(60vw,340px);aspect-ratio:2/1;background:#fffffe;-webkit-mask:url(' + BASE + 'assets/img/crest-mask.png) center/contain no-repeat;mask:url(' + BASE + 'assets/img/crest-mask.png) center/contain no-repeat}' +
-      '#ma-loading .ma-red{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fd7547,#ff4c0f 55%,#ff4c0f);transition:height .35s ease-out}</style>' +
+      '#ma-loading .ma-red{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fd7547,#ff4c0f 55%,#ff4c0f);transition:height .35s ease-out}' +
+      '#ma-loading.ma-quick{transition:opacity .3s ease,visibility .3s}#ma-loading.ma-quick .ma-red{transition:height .15s ease-out}</style>' +
       '<div class="ma-crest"><div class="ma-red"></div></div>';
+    // The first page of a visit plays the full crest. After that it has been seen, so it lifts as soon as the page is
+    // ready and fades faster (sessionStorage: this tab only, cleared when it closes).
+    var seen = false; try { seen = sessionStorage.getItem('ma-crest') === '1'; } catch (e) {}
+    var MIN = seen ? 0 : 800, HOLD = still ? 0 : seen ? 150 : 420;
+    if (seen) ov.classList.add('ma-quick');
     document.documentElement.appendChild(ov);
     var red = ov.querySelector('.ma-red'), t0 = Date.now(), p = 0, finished = false;
     var tick = setInterval(function () { p += (0.9 - p) * 0.08; red.style.height = p * 100 + '%'; }, 60);
     function finish() {
       if (finished) return; finished = true; clearInterval(tick);
       red.style.height = '100%';
-      setTimeout(function () { ov.classList.add('ma-done'); setTimeout(function () { ov.remove(); }, 600); }, still ? 0 : 420);
+      try { sessionStorage.setItem('ma-crest', '1'); } catch (e) {}
+      setTimeout(function () { ov.classList.add('ma-done'); setTimeout(function () { ov.remove(); }, 600); }, HOLD);
       startAhead();
     }
     // Done once the first screen is ready: the custom sections are in, the fonts have arrived, and the images you
-    // can see right now have loaded. Everything further down loads as you get near it. Shown for at least 0.8s so
-    // the fill reads; never longer than 5s, whatever is still loading.
+    // can see right now have loaded. Everything further down loads as you get near it. On the first page of a visit
+    // it shows for at least 0.8s so the fill reads; never longer than 5s, whatever is still loading.
     function firstReady() {
       if (pending > 0 || document.readyState === 'loading') return false;
       sweep();
@@ -694,7 +701,7 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
       if (!firstReady()) { setTimeout(check, 100); return; }
       waiting = true;
       var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-      Promise.all([fonts, Promise.all(firstScreen)]).then(function () { setTimeout(finish, Math.max(0, 800 - (Date.now() - t0))); });
+      Promise.all([fonts, Promise.all(firstScreen)]).then(function () { setTimeout(finish, Math.max(0, MIN - (Date.now() - t0))); });
     }
     check(); setTimeout(finish, 5000);
   }
