@@ -795,9 +795,11 @@
     // the Scroll button: on to the next section; gone at the end (Maurice, 2026-11-13: 'on horizontal scrolls, add a "scroll" button')
     var atEnd = !stops.length || tx >= stops[stops.length - 1] - 1; hint.style.opacity = atEnd ? '0' : ''; hint.style.pointerEvents = atEnd ? 'none' : ''; /* (none once the page is at its bottom) */ down.classList.toggle('on', stops.length > 0 && atEnd && document.documentElement.scrollHeight - innerHeight - scrollY > 4);
     // (Maurice, 2026-12-10: 'I can't go full screen once I'm already in a game?': it showed only when the row sat exactly on the
-    // game's stop, which a wide screen's strip often never does; now it shows whenever the game is across the middle of the screen)
+    // game's stop, which a wide screen's strip often never does; now it shows whenever the game is across the middle of the screen, or
+    // mostly in view: on a laptop Skyword and Matching Auras sit just right of the middle, 2026-12-16)
     if (fsGo) { var gr9 = panels.indexOf(game) >= 0 && game.getBoundingClientRect(), mid9 = window.innerWidth / 2, m9 = /translate3d\((-?[\d.]+)px/.exec(track.style.transform || ''), now9 = m9 ? -parseFloat(m9[1]) : tx, l9 = gr9 ? gr9.left + now9 - tx : 0;   /* (where the game will sit once the row reaches this stop) */
-      fsGo.classList.toggle('on', !fsOn && !!gr9 && l9 < mid9 && l9 + gr9.width > mid9); }
+      var see9 = gr9 ? Math.min(l9 + gr9.width, window.innerWidth) - Math.max(l9, 0) : 0;   /* (how much of the game is on the screen) */
+      fsGo.classList.toggle('on', !fsOn && !!gr9 && ((l9 < mid9 && l9 + gr9.width > mid9) || (gr9.width > 0 && see9 >= 0.6 * Math.min(gr9.width, window.innerWidth)))); }
     var atStart = tx < 4; back.style.opacity = atStart ? '0' : ''; back.style.pointerEvents = atStart ? 'none' : '';
     if (!glide) glide = requestAnimationFrame(draw);
   }
