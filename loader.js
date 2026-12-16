@@ -96,7 +96,7 @@ if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
 // The Arcade and its games, closed while an update goes up (Maurice, 2026-12-16: 'put the arcade and games on maintenance').
 // Only these pages close; the rest of the site and the Adventure vote stay open. Set GAMES_MAINT to false and publish to reopen them.
 // ?ma-open=1 lets this browser play anyway; ?ma-open=0 undoes that.
-var GAMES_MAINT = true;
+var GAMES_MAINT = false;
 (function () {
   if (!GAMES_MAINT || window.__maClosed || !/^\/(arcade|games|sort-the-shelf|book-icons|blades-and-brass|matching-auras|crest-quest|sky-mines|airship-runner|thread-the-needle|trench-run|sky-gauntlet|the-levian-30527|master-stacker-32368|hold-the-wall-13212|goma-goons-43216)\/?$/i.test(location.pathname)) return;
   var open = false, q = /[?&]ma-open=([01])/.exec(location.search);
