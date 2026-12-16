@@ -639,10 +639,21 @@
   // wide screens: the panels go in screens of their own, as many whole panels to a screen as fit, with the room left over
   // shared out between them, so every stop of the row shows whole panels and never a slice of one (QA 2026-11-14: stops
   // centered on a panel cut the next one at the screen's edge); a panel a screen or wider takes a whole number of screens
+  // (a scaled panel's own margins: Chrome scales them with the panel, Safari 26 doesn't, so on iPads and Macs the row sat short of its
+  // stops and slid back to the first section once a name had been typed; asked of the browser once; QA 2026-12-16)
+  var mgScales = null;
+  function marginZoom(p) {
+    if (mgScales === null) {
+      var t = document.createElement('div'); t.style.cssText = 'position:absolute;left:0;top:0;display:flex;visibility:hidden;pointer-events:none';
+      t.innerHTML = '<i style="display:block;flex:none;width:1px;height:1px;zoom:2;margin:0 0 0 10px"></i>'; document.body.appendChild(t);
+      mgScales = t.firstChild.getBoundingClientRect().left - t.getBoundingClientRect().left > 15; document.body.removeChild(t);
+    }
+    return mgScales ? parseFloat(p.style.zoom) || 1 : 1;
+  }
   function screens() {
     panels.forEach(function (p) { p.style.marginLeft = ''; p.style.marginRight = ''; });
     if (!wide) return;
-    var ws = panels.map(function (p) { return p.getBoundingClientRect().width; }), zs = panels.map(function (p) { return parseFloat(p.style.zoom) || 1; });
+    var ws = panels.map(function (p) { return p.getBoundingClientRect().width; }), zs = panels.map(marginZoom);
     for (var i = 0; i < panels.length;) {
       if (ws[i] > vw - 1) { var fill = Math.ceil(ws[i] / vw - 0.002) * vw - ws[i]; if (fill > 0.5) panels[i].style.marginRight = (fill / zs[i]).toFixed(2) + 'px'; i++; continue; }
       var j = i, sum = ws[i];
@@ -663,7 +674,7 @@
     screens();
     lefts = []; widthsOf = []; W = 0;
     var t0 = track.getBoundingClientRect().left;
-    panels.forEach(function (p) { var r = p.getBoundingClientRect(), mr = (parseFloat(p.style.marginRight) || 0) * (parseFloat(p.style.zoom) || 1); lefts.push(r.left - t0); widthsOf.push(r.width); W = r.left - t0 + r.width + mr; });
+    panels.forEach(function (p) { var r = p.getBoundingClientRect(), mr = (parseFloat(p.style.marginRight) || 0) * marginZoom(p); lefts.push(r.left - t0); widthsOf.push(r.width); W = r.left - t0 + r.width + mr; });
     var end = Math.max(0, W - vw), seen = -1;
     stops = []; at = [];
     // a stop every screen width (phones: one panel a screen; wide screens: the screens laid out above), so a wide part (the Key,
@@ -794,7 +805,8 @@
     gameTouch = 0; if (panels[i] !== game) kbDone();
     wTo({ top: Math.max(0, y0 + posOf(i) + Math.min(HOLD, holds[at[i] || 0] || 0) / 2), behavior: still ? 'auto' : 'smooth' });   // a little way into the hold, so the Scroll Bar shows it's still going
   }
-  function here() { var b = 0; stops.forEach(function (v, k) { if (Math.abs(v - x) < Math.abs(stops[b] - x)) b = k; }); var i = at.indexOf(b); return i < 0 ? 0 : i; }
+  function stopNow() { var b = 0; stops.forEach(function (v, k) { if (Math.abs(v - x) < Math.abs(stops[b] - x)) b = k; }); return b; }
+  function here() { var b = stopNow(), i = at.indexOf(b); if (i < 0) at.forEach(function (v, j) { if (v < b) i = j; }); return i < 0 ? 0 : i; }   // (a screen partway through a wide section is that section's, never the first one's; QA 2026-12-16)
   function gameShown() { var r = game.getBoundingClientRect(); return r.right > 40 && r.left < window.innerWidth - 40; }
   addEventListener('scroll', paint, { passive: true });
   // phones: when the scrolling stops between two panels, the row settles onto the nearer one (Maurice, 2026-11-13: half
@@ -1902,11 +1914,11 @@
     if (tyLock === null && !tyStale && !tyRefit) { tyOff = 0; return; }
     if (!tyFree && !tyOff) { tyOff = Date.now(); return; }
     if ((!tyFree && Date.now() - tyOff < 600) || (snap && snap.busy) || touching) return;
-    var st = tyStale, rf = tyRefit, k = here(); tyStale = 0; tyRefit = false; tyOff = 0; tyLock = null;
+    var st = tyStale, rf = tyRefit, k = here(), on = Math.max(0, stopNow() - (at[k] || 0)); tyStale = 0; tyRefit = false; tyOff = 0; tyLock = null;
     if (!st && !rf) return;
     if (rf) refit();
     if (st) size(st === 2 ? undefined : true);
-    var y = stopY(at[k] || 0); if (Math.abs(window.scrollY - y) > 1) wTo(0, y);   // (the row stays on the screen it was on)
+    var y = stopY(Math.min(stops.length - 1, (at[k] || 0) + on)); if (Math.abs(window.scrollY - y) > 1) wTo(0, y);   // (the row stays on the screen it was on)
     paint();
   }, 150);
   // a daily puzzle: its card, and whether its clock runs (START pressed and no result showing yet)
