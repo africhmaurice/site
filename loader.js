@@ -103,26 +103,28 @@ var GAMES_MAINT = true;
   try { if (q) { if (q[1] === '1') localStorage.setItem('ma-games-open', '1'); else localStorage.removeItem('ma-games-open'); } open = localStorage.getItem('ma-games-open') === '1'; } catch (e) {}
   if (open) return;
   window.__maClosed = true; window.maAfterLoading = function () {};
-  var HEAD = 'Laying The Golden Bricks, Be Patient, You Heathens!', D = '#665726';
+  var HEAD = 'The arcade is getting a retro tech upgrade!', D = '#665726';   // (his words, 2026-12-16)
   var css = '@font-face{font-family:"Cracked Imperia";src:url(https://africhmaurice.github.io/site/assets/fonts/CrackedImperia-Bold.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:109.5%}' +
     'html,body{overflow:hidden!important;background:#0b170f!important}body>*{visibility:hidden!important}' +
     '#ma-closed,#ma-closed *{box-sizing:border-box;border-radius:0}' +
     '#ma-closed{position:fixed;inset:0;z-index:2147483647;overflow-y:auto;background:#0b170f;text-align:center}' +
     '#ma-closed .in{min-height:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px}' +
-    '#ma-closed .b{display:grid;grid-template-columns:repeat(4,clamp(44px,9vw,92px));gap:8px}' +
-    '#ma-closed .b i{display:block;height:clamp(18px,3.4vw,34px);background:#f2cf5b;border:2px solid #912501}#ma-closed .b i:nth-child(n+5){transform:translateX(calc(50% + 4px))}' +
+    '#ma-closed .b{border:2px solid #f2cf5b;padding:6px}#ma-closed .f{display:grid;grid-template-columns:repeat(10,clamp(15px,4.6vw,34px));gap:6px;animation:ma-load 5s infinite}' +
+    '#ma-closed .f i{display:block;height:clamp(22px,3.4vw,34px);background:#f2cf5b}' +
+    '@keyframes ma-load{0%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(10,end)}80%,100%{clip-path:inset(0 0 0 0)}}' +
+    '@media (prefers-reduced-motion:reduce){#ma-closed .f{animation:none;clip-path:inset(0 30% 0 0)}}' +
     '#ma-closed h1{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:700;font-size:clamp(34px,6.4vw,76px);line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:#f2cf5b;text-wrap:balance;text-shadow:.008em .012em 0 ' + D + ',.016em .024em 0 ' + D + ',.024em .036em 0 ' + D + ',.032em .048em 0 ' + D + ',.04em .06em 0 ' + D + '}' +
-    '#ma-closed p{margin:0;max-width:560px;font-family:Almarai,sans-serif;font-weight:400;font-size:clamp(17px,2vw,21px);line-height:1.6;color:#fffffe;text-wrap:balance}' +
+    '#ma-closed p{margin:0;max-width:560px;font-family:Almarai,sans-serif;font-weight:400;font-size:clamp(19px,2.3vw,26px);line-height:1.6;color:#fffffe;text-wrap:balance}' +
     '#ma-closed .go{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}' +
     '#ma-closed .go a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border:1.5px solid #f3ead9;background:#c1330a;color:#fffffe;font-family:Almarai,sans-serif;font-weight:800;font-size:16px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}' +
     '#ma-closed .go a:hover,#ma-closed .go a:focus-visible{background:#f3ead9;color:#0b170f;outline:none}' +
-    '@media (max-width:480px){#ma-closed .go{flex-direction:column;align-self:stretch}#ma-closed .go a{width:100%}}';
+    '@media (max-width:480px){#ma-closed .go{flex-direction:column;align-self:stretch}#ma-closed .go a{width:100%;padding:14px 12px}}';
   function paint() {
     if (document.getElementById('ma-closed')) return;
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap'; (document.head || document.documentElement).appendChild(l);
     var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
     var o = document.createElement('div'); o.id = 'ma-closed'; o.style.visibility = 'visible'; o.setAttribute('role', 'main');
-    o.innerHTML = '<div class="in"><div class="b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1></h1><p>The Arcade and the games are closed for an update. They\u2019ll be back tonight.</p><div class="go"><a href="https://www.mauriceafrich.com/">Home</a><a href="https://www.mauriceafrich.com/adventure">The Adventure So Far</a></div></div>';
+    o.innerHTML = '<div class="in"><div class="b" aria-hidden="true"><div class="f"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h1></h1><p>It\u2019ll be back in a jiff!</p><div class="go"><a href="https://www.mauriceafrich.com/">Home</a><a href="https://www.mauriceafrich.com/adventure">The Adventure So Far</a></div></div>';
     o.querySelector('h1').textContent = HEAD; document.documentElement.appendChild(o);
     var t = HEAD; document.title = t; document.addEventListener('DOMContentLoaded', function () { document.title = t; });
   }
