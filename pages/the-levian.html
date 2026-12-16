@@ -228,6 +228,13 @@ window.HGRunClock = window.HGRunClock || (function () {
 #ma-levian .lv-streak{color:#3adb97;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#ma-levian .lv-streak[hidden]{display:none}
 #ma-levian .lv-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 @media (max-width:560px){#ma-levian .lv-dead{gap:12px;padding:20px}#ma-levian .lv-dead p.big{font-size:22px}#ma-levian .lv-row .lv-btn{padding:10px 12px;font-size:12px;letter-spacing:.1em}}
+/* room between the score row, the board, and the swim buttons (2026-12-16: Pause and Restart sat on the board's edge, because the
+   game frame lays this page out as a block, which drops the gap set above), and a board that stays square at whatever width the
+   frame gives it */
+html.gs-page [data-ma-page] #ma-levian#ma-levian .lv-stage{height:auto!important;aspect-ratio:1/1}
+html.gs-page [data-ma-page] #ma-levian#ma-levian .lv-stage>canvas{height:auto!important}
+html.gs-page [data-ma-page] #ma-levian#ma-levian .gs-game .lv-bar{margin-bottom:12px!important}
+@media (max-width:699px){html.gs-page [data-ma-page] #ma-levian#ma-levian .gs-game .lv-pad{margin-top:12px!important}}
 </style>
 <section id="ma-levian" data-ma-keep-top aria-label="The Levian">
 <!-- ARCADE-TABS:BEGIN (pasted by tools/arcade.mjs from treasure-hunt-leaderboard/games/_tabs.html; do not edit here) -->
