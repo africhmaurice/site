@@ -1209,6 +1209,9 @@ var HGServe = (function () {
     var settled = false, t = setTimeout(function () { fin(null); }, 4000);
     function fin(res) {
       if (settled) return; settled = true; clearTimeout(t);
+      // a day whose puzzle changed (HG_SWAP): the first puzzle, or a clock started on it, is left behind; the web app has the new one
+      var sw = window.HG_SWAP;
+      if (sw && sw.day === payload.day && res && res.ok && ((res.again && res.t0 < sw.at) || String(res.puzzle).indexOf(sw.was) === 0)) res = null;
       if (res && (res.ok ? typeof res.puzzle === 'string' && res.puzzle : /^(stale|email)$/.test(res.error || ''))) return done(res);
       send(payload, done);
     }
@@ -1294,6 +1297,15 @@ var HGServe = (function () {
 </script>
 <script>
 var HG_GAME = {"key":"emoji_reads","label":"Book Icons","points":25,"startDate":"2026-09-24","unlockAt":0,"ready":true,"noun":"Book","storeKey":"thER","puzzles":[],"board":true,"serve":{"count":99,"skip":[]}};
+// Today's book changed partway through December 16 (Maurice: "allow everyone to do it, even those who already tried"): a play
+// saved on this device with the first book is cleared, so START comes back with three fresh tries. Solves already claimed are safe.
+var HG_SWAP = { day: '2026-12-16', at: Date.parse('2026-12-16T11:01:00-05:00'), was: 'eyJlbW9qaSI6IvCfkZ' };
+(function () {
+  try {
+    var d = HG_SWAP.day, p = localStorage.getItem('thDailyP:emoji_reads:' + d);
+    if (p ? p.indexOf(HG_SWAP.was) === 1 : localStorage.getItem('thDaily:emoji_reads:' + d)) ['thDailyP:emoji_reads:', 'thDaily:emoji_reads:', 'thER:'].forEach(function (k) { localStorage.removeItem(k + d); });
+  } catch (e) {}
+})();
 HGServe.when(HG_GAME, function () {
   var g = HG.start(HG_GAME);
   if (!g) return;
