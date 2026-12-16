@@ -249,6 +249,7 @@
     <p class="msg" id="py-bankt-msg"></p>
   </section>
 </div></div>
+<script src="https://africhmaurice.github.io/site/assets/sfx.js?v=8"></script>
 <script>
 (function () {
   var DATA = {"key":"pylon_vote","title":["The Sword","Platform"],"opens":"2026-12-01T15:30:00Z","closes":"2026-12-02T21:30:00Z","every":false,"packs":3,"lede":"The crew steps onto the Sword Platform, and ten electric pylons burst from the ground around them. Every fren fights them once: flip the crest coin, take the crew’s turns, and knock out all ten before they knock out the crew.","storyKick":"LAST TIME","storyTitle":"What the Guardian Left","story":"You rolled a 14. The crew looted the First Guardian. They found a map of the island that points to the control centers keeping the shield over De’gaté, and every crashed airship on the island. They found a medpack for each of them. A revolver and a vibroblade to add to their assortment of weapons. But nothing about the man himself.\n\nYou rolled a 5 investigating the platform, and the crew missed something. The second all three of them stepped onto the carved stone, ten pylons burst from the ground and began to hum.","coin":{"crest":"https://africhmaurice.github.io/site/assets/paraxis/crest-coin-crest.webp","swords":"https://africhmaurice.github.io/site/assets/paraxis/crest-coin-swords.webp"},"audio":null,"icons":{"rune":"https://africhmaurice.github.io/site/assets/paraxis/icon-rune.webp","sparrow":"https://africhmaurice.github.io/site/assets/paraxis/icon-sparrow.webp","hale":"https://africhmaurice.github.io/site/assets/paraxis/icon-hale.webp"}};
@@ -365,7 +366,7 @@ function pyStart_(R, coin, bd20, btgt) {
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var muted = false;
-    try { muted = localStorage.getItem('thDice:muted') === '1'; } catch (e) {}
+    try { muted = localStorage.getItem('thDice:muted') === '1' || localStorage.getItem('ma-sfx-off') === '1'; } catch (e) {}
 
     function load() {
       if (T) return Promise.resolve(T);
@@ -509,32 +510,15 @@ function pyStart_(R, coin, bd20, btgt) {
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, arm, true); });
     }
     ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, arm, true); });
+    // Maurice's sound effects (2026-12-09): his metal dice sound, once per throw, in place of the made-up clacks. A throw's
+    // bounces come in a burst, so a clack plays the sound only after a quiet moment; the light ticks of a die shaken in its card
+    // while the sheet answers play nothing. The page's Sound switch turns every sound on the page on or off.
+    function sfx(n, o) { if (muted) return; try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
+    var rattleAt = 0;
     function clack(vol) {
-      var a = audio(); if (!a) return;
-      try {
-        var t = a.currentTime + 0.004, lvl = 0.2 * Math.max(0.35, Math.min(1, (vol == null ? 0.3 : vol) / 0.5));
-        var dur = 0.03 + Math.random() * 0.025, len = Math.ceil(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
-        for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
-        var out = a.createGain(); out.gain.value = lvl; out.connect(a.destination);
-        var src = a.createBufferSource(); src.buffer = buf; src.playbackRate.value = 0.9 + Math.random() * 0.2;
-        var hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800 + Math.random() * 800;
-        var cg = a.createGain(); cg.gain.value = 0.5;
-        src.connect(hp); hp.connect(cg); cg.connect(out);
-        var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100 + Math.random() * 700; bp.Q.value = 9;
-        var bg = a.createGain(); bg.gain.value = 3;
-        src.connect(bp); bp.connect(bg); bg.connect(out);
-        var w = a.createOscillator(), wg = a.createGain(), wf = 700 + Math.random() * 300;
-        w.type = 'triangle'; w.frequency.setValueAtTime(wf, t); w.frequency.exponentialRampToValueAtTime(wf * 0.85, t + 0.05);
-        wg.gain.setValueAtTime(0.0001, t); wg.gain.exponentialRampToValueAtTime(0.22, t + 0.003); wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-        w.connect(wg); wg.connect(out); w.start(t); w.stop(t + 0.06);
-        var o = a.createOscillator(), og = a.createGain(), f = 2400 + Math.random() * 900;
-        o.type = 'sine';
-        o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.8, t + 0.03);
-        og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.18, t + 0.002); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
-        o.connect(og); og.connect(out); o.start(t); o.stop(t + 0.05);
-        src.start(t); src.stop(t + dur + 0.01);
-        setTimeout(function () { try { out.disconnect(); } catch (e) {} }, 300);
-      } catch (e) {}
+      if (muted || !(vol >= 0.12)) return;
+      var now = Date.now(), quiet = now - rattleAt > 1200; rattleAt = now;
+      if (quiet) sfx('dice', { gap: 0 });
     }
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
@@ -831,7 +815,8 @@ function pyStart_(R, coin, bd20, btgt) {
       clack: function (v) { clack(v); },
       stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
-      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
+      sfx: sfx,
+      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} try { if (window.MASfx) MASfx.setOff(muted); else localStorage.setItem('ma-sfx-off', muted ? '1' : '0'); } catch (e) {} }
     };
   })();
 
@@ -1131,12 +1116,13 @@ function pyStart_(R, coin, bd20, btgt) {
             e.crit ? '. A natural 20! Two pylons go dark.' : ' +' + e.mod + ' = ' + e.total + (e.hit ? '. A pylon goes dark.' : '. A miss.'));
           return (fast || landed ? Promise.resolve() : cardDie(dieId(e.who, e.k), e.roll)).then(function () {
             markRes(e.who, e.k, (e.k ? 'SECOND SWING: ' : '') + (e.crit ? 'TWO DOWN' : e.hit ? 'HIT' : 'MISS'), e.hit ? 'hit' : 'miss');
+            if (!fast && e.kills.length) try { Dice.sfx('explode'); } catch (er) {}
             e.kills.forEach(function (p) { view.py[p] = 0; if (!fast) pop(p); });
             if (e.fumble) { view.hp[e.who] = e.hp; if (!fast) shake(e.who); }
             say(line); log(line, e.hit ? 'good' : e.fumble ? 'bad' : ''); paint(); return fast ? null : wait(600);
           });
         }
-        if (e.t === 'heal') { markRes(e.who, 0, 'MEDPACK', 'heal'); view.hp[e.target] = e.hp; view.packs = e.packs; var hl = NAMES[e.who] + ' uses a medpack on ' + (e.target === e.who ? (HER[e.who] ? 'herself' : 'himself') : NAMES[e.target]) + (e.from <= 0 ? ' and brings ' + NAMES[e.target] + ' back. ' + NAMES[e.target] + ' sits out the rest of this turn.' : '.'); say(hl); log(hl, 'good'); paint(); return fast ? null : wait(700); }
+        if (e.t === 'heal') { if (!fast) try { Dice.sfx('heal'); } catch (er) {} markRes(e.who, 0, 'MEDPACK', 'heal'); view.hp[e.target] = e.hp; view.packs = e.packs; var hl = NAMES[e.who] + ' uses a medpack on ' + (e.target === e.who ? (HER[e.who] ? 'herself' : 'himself') : NAMES[e.target]) + (e.from <= 0 ? ' and brings ' + NAMES[e.target] + ' back. ' + NAMES[e.target] + ' sits out the rest of this turn.' : '.'); say(hl); log(hl, 'good'); paint(); return fast ? null : wait(700); }
         if (e.t === 'pyturn') { busy = true; $('py-pyres').textContent = ''; for (var q = 0; q < R.pylons; q++) { var nn = $('py-pn' + q); if (nn) nn.innerHTML = ''; } say('The pylons hum louder…'); log('The pylons zap.', 'bad'); if (fast) return null; try { $('py-battle').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} return wait(800); }
         if (e.t === 'zap') {
           var who = NAMES[e.who], zl = 'Pylon ' + (e.p + 1) + (e.tg.length > 1 ? ' turns to ' : ' zaps at ') + who + ' and rolls ' + e.roll + '. ' +
@@ -1151,7 +1137,7 @@ function pyStart_(R, coin, bd20, btgt) {
           var zi = (DATA.icons || {})[who.toLowerCase()];
           if (num) num.innerHTML = '<b>' + e.roll + '</b>' + (zi ? '<img loading="lazy" decoding="async" src="' + esc(zi) + '" alt="' + esc(who) + '">' : esc(who.charAt(0)));
           view.hp[e.who] = e.hp; if (e.fumble) view.py[e.p] = 0;
-          if (e.hit && !fast) shake(e.who);
+          if (e.hit && !fast) { shake(e.who); try { Dice.sfx('slash'); } catch (er) {} }
           $('py-pyres').textContent = e.fumble ? 'PYLON ' + (e.p + 1) + ' SHORTS OUT' : (e.hit ? (e.crit ? 'HIT TWICE ' : 'HIT ') : 'MISS ') + who.toUpperCase();
           say(zl); log(zl, e.hit ? 'bad' : e.fumble ? 'good' : ''); paint();
           return fast ? null : wait(e.hit || e.fumble ? 420 : 320).then(function () { if (tile) tile.classList.remove('zap'); aim(-1); });
@@ -1313,10 +1299,12 @@ function pyStart_(R, coin, bd20, btgt) {
       if (!res || !res.ok) { SLOTS.forEach(function (id) { Dice.stop(id); }); busy = false; say(({ closed: 'The fight is over.', network: 'The ship is slow. Try that again in a moment.' })[res && res.error] || 'Something went wrong. Try that again.'); paint(); actions(); return; }
       var target = res.state;
       if (res.status === 'stale') SLOTS.forEach(function (id) { Dice.stop(id); });
-      return play(res.events, res.status === 'stale').then(function () { view = target; busy = false; paint(); actions(); });
+      return play(res.events, res.status === 'stale').then(function () { view = target; busy = false; paint(); endLive = true; actions(); });
     });
   }
+  var endLive = false;
   function finish() {
+    if (endLive) { endLive = false; try { Dice.sfx(view.over === 'win' ? 'heal' : 'lose'); } catch (e) {} }
     var win = view.over === 'win', dead = NAMES.filter(function (n, i) { return view.hp[i] <= 0; }), left = pyLeft_(view);
     $('py-acts').innerHTML = ''; say(win ? 'The last pylon goes dark!' : 'The crew is down.');
     var end = $('py-end'); end.hidden = false; end.className = 'end ' + view.over;

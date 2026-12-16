@@ -17,6 +17,14 @@
    The Arcade holds for about five scrolls before the page moves on, and its tiles play the game trailers.
    Loaded by hand from each game's page file, next to assets/game-frame.css. DRAFT words: HOW TO PLAY, SCROLL. */
 (function () {
+  // sound effects (Maurice, 2026-12-09): the shared player, assets/sfx.js, loaded once for every game page
+  (function () {
+    if (window.MASfx || document.querySelector('script[data-ma-sfx]')) return;
+    var me = document.currentScript && document.currentScript.src, sc = document.createElement('script');
+    sc.src = (me ? me.replace(/[^/]*$/, '') : 'https://africhmaurice.github.io/site/assets/') + 'sfx.js?v=8'; sc.setAttribute('data-ma-sfx', '1');
+    sc.onload = function () { if (window.__gsSfxBtns) window.__gsSfxBtns(); };
+    (document.head || document.documentElement).appendChild(sc);
+  })();
   try { localStorage.removeItem('ma-game-full'); } catch (e) {}   // the old full-screen switch is gone
   var ownAt = 0, nTo = window.scrollTo.bind(window), wBy = window.scrollBy.bind(window);   // the row's own scrolling (a game's is held back, below)
   // (instant: the page's own smooth scrolling cut the row's glides short, a few pixels off its stop)
@@ -477,6 +485,7 @@
           return;
         }
         shrink(p, col.scrollHeight, room);
+        if (p.classList.contains('gs-pre')) fitPre(p);
       });
       return;
     }
@@ -584,6 +593,19 @@
     // showed a 0.1px sliver of the panel before)
     if (!wide) p.style.width = (vw / z).toFixed(4) + 'px';
     return p.clientHeight - pad(p).y;
+  }
+  // a setup screen on a phone (Goma Goons' crew picker) is drawn smaller until it fits, and its words hold their size as it shrinks, so
+  // it is measured and fitted again until it settles (its buttons read at 8 to 10px on short phones; QA 2026-12-15). Always for the
+  // longer words on its Full screen button, so the card keeps its size when that is tapped
+  function fitPre(p) {
+    var col = p.firstChild; if (wide || window.innerWidth > window.innerHeight || !col || !q('.gs-cardbtns', p)) return;   // (held sideways there is no height to spare: as before)
+    p.style.zoom = ''; p.style.height = ''; p.style.removeProperty('--gz'); p.style.width = vw + 'px';
+    var f = q('.gs-cardbtns .gs-fsbtn:not(.gs-howbtn):not(.gs-sfxbtn)', p), t = f && f.textContent; if (f) f.textContent = 'Full screen:\u00a0on';
+    for (var g = 0; g < 5; g++) {
+      cardRows(); var need = col.scrollHeight; if (need <= p.clientHeight - pad(p).y + 1) break;
+      p.style.zoom = ''; p.style.height = ''; shrink(p, need, p.clientHeight - pad(p).y);
+    }
+    if (f) { f.textContent = t; cardRows(); }
   }
   // the phones' pinned background (loader.js puts an .ma-pfx layer over the whole panel) is not part of the game: it never counts
   // when the game is measured (it made every phone game panel shrink to 85%; QA 2026-11-14)
@@ -761,7 +783,10 @@
     tx = x; if (shown !== null) x = shown;
     // the Scroll button: on to the next section; gone at the end (Maurice, 2026-11-13: 'on horizontal scrolls, add a "scroll" button')
     var atEnd = !stops.length || tx >= stops[stops.length - 1] - 1; hint.style.opacity = atEnd ? '0' : ''; hint.style.pointerEvents = atEnd ? 'none' : ''; /* (none once the page is at its bottom) */ down.classList.toggle('on', stops.length > 0 && atEnd && document.documentElement.scrollHeight - innerHeight - scrollY > 4);
-    if (fsGo) { var gi9 = panels.indexOf(game); fsGo.classList.toggle('on', !fsOn && gi9 >= 0 && Math.abs(tx - (stops[at[gi9] || 0] || 0)) < 2); }
+    // (Maurice, 2026-12-10: 'I can't go full screen once I'm already in a game?': it showed only when the row sat exactly on the
+    // game's stop, which a wide screen's strip often never does; now it shows whenever the game is across the middle of the screen)
+    if (fsGo) { var gr9 = panels.indexOf(game) >= 0 && game.getBoundingClientRect(), mid9 = window.innerWidth / 2, m9 = /translate3d\((-?[\d.]+)px/.exec(track.style.transform || ''), now9 = m9 ? -parseFloat(m9[1]) : tx, l9 = gr9 ? gr9.left + now9 - tx : 0;   /* (where the game will sit once the row reaches this stop) */
+      fsGo.classList.toggle('on', !fsOn && !!gr9 && l9 < mid9 && l9 + gr9.width > mid9); }
     var atStart = tx < 4; back.style.opacity = atStart ? '0' : ''; back.style.pointerEvents = atStart ? 'none' : '';
     if (!glide) glide = requestAnimationFrame(draw);
   }
@@ -1146,7 +1171,7 @@
     var roomH = game.clientHeight - parseFloat(gs.paddingTop) - parseFloat(gs.paddingBottom) - 4;
     var flow = el.matches('.hg-card, #daily-word main') || !!cfg.phoneW || !!cfg.phoneFlow;
     el.style.zoom = ''; el.style.removeProperty('--gsz'); el.style.minHeight = ''; el.style.marginLeft = 'auto'; el.style.marginRight = 'auto';
-    el.style.width = flow ? (cfg.phoneW || innerW) + 'px' : (cfg.snug ? 'fit-content' : '');
+    el.style.width = flow ? (cfg.phoneW || innerW) + 'px' : (cfg.snug ? 'fit-content' : ''); cardRows();
     // a visitor with no saved player gets the sign-in questions before START: they keep their full size, one column the
     // screen's width, instead of being scaled down with the board (QA 2026-11-14: 6-10px on phones)
     if (signIn()) { last = 1; capGate(); try { window.dispatchEvent(new Event('ma-zoom')); } catch (e) {} return; }
@@ -1163,7 +1188,11 @@
       // a game box that is always the panel's full width (Trench Run's) is measured by its board, so it is not shrunk again
       // and again for the 4px it is wider than the room (QA 2026-11-14: Trench Run's board at 85% of a 390 screen)
       var bd = cfg.phoneSnug && q(BOARD, el); if (bd && bd.offsetWidth) rw = Math.max(bd.getBoundingClientRect().width, bd.scrollWidth * (r.width / Math.max(1, el.offsetWidth)));
-      return { w: rw, h: r.height, extra: extra, z: Math.min(innerW / rw, (roomH - extra) / r.height) };
+      // measured on screen, compared with the panel's own pixels: a game panel already scaled down to fit a small screen is
+      // allowed for, or a board fitted again mid-game came out too big and ran off the screen's side (QA 2026-12-11: Sort the
+      // Shelf on a 320 screen after its first shelf, 1.44 times too big with its panel at 69%)
+      var gz = parseFloat(game.style.zoom) || 1, rh = r.height / gz; rw /= gz; extra /= gz;
+      return { w: rw, h: rh, extra: extra, z: Math.min(innerW / rw, (roomH - extra) / rh) };
     }
     var m = measure();
     // an arcade game (section 20): its board as large as the screen allows in its own shape. Laid out at the screen's width and
@@ -1206,9 +1235,9 @@
     }
     if (m.h < 40) return;   // (measured mid-change, with nothing showing: left as it is)
     var z = Math.max(0.2, Math.min(flow && !cfg.phoneW && !cfg.phoneFlow ? 1.15 : 3, m.z));   // a daily card never balloons
-    el.style.zoom = z.toFixed(3); el.style.setProperty('--gsz', z.toFixed(3)); last = z;
+    el.style.zoom = z.toFixed(3); el.style.setProperty('--gsz', z.toFixed(3)); last = z; cardRows();
     // words that keep 11px inside the scaled card grow as it shrinks: measured again until it fits
-    for (var it = 0, z0 = z; it < 4; it++) { var m2 = measure(); if (m2.z >= 0.995) break; z = Math.max(0.2, z0 * 0.8, z * m2.z * 0.995); el.style.zoom = z.toFixed(3); el.style.setProperty('--gsz', z.toFixed(3)); last = z; }
+    for (var it = 0, z0 = z; it < 4; it++) { var m2 = measure(); if (m2.z >= 0.995) break; z = Math.max(0.2, z0 * 0.8, z * m2.z * 0.995); el.style.zoom = z.toFixed(3); el.style.setProperty('--gsz', z.toFixed(3)); last = z; cardRows(); }
     lockSize(el);
     try { window.dispatchEvent(new Event('ma-zoom')); } catch (e) {}
   }
@@ -1281,7 +1310,8 @@
     }
   }
   // phones: a score row that stays on one line (The Levian's Segments, Best, Pause, Restart; Maurice, 2026-11-14: 'the top row
-  // should stay on one row and adjust'): as wide as the board, its pieces scaled together if they run long, never under 11px on screen
+  // should stay on one row and adjust'): as wide as the board, its pieces scaled together if they run long, 11px or more on screen
+  // where that fits (smaller only on a screen too narrow for it, never past the screen's side), and fitted again as the score grows
   function fitRow() {
     var r = !wide && cfg.phoneRow && q(cfg.phoneRow, game); if (!r || !r.offsetParent) return;
     Array.prototype.forEach.call(r.children, function (e) { e.style.zoom = ''; });
@@ -1292,13 +1322,17 @@
     var gap = parseFloat(getComputedStyle(r).columnGap) || 0, n = r.children.length, need = r.scrollWidth - gap * (n - 1), room = r.clientWidth - gap * (n - 1);
     // (too long for the board's width even at 11px: as wide as the game's own room instead)
     if (fs < 1e9 && room / Math.max(1, need) < 11.2 / fs) { r.style.width = '100%'; if (r.scrollWidth <= r.clientWidth + 1) return; need = r.scrollWidth - gap * (n - 1); room = r.clientWidth - gap * (n - 1); }
-    var zz = Math.max(fs < 1e9 ? 11.2 / fs : 0.6, room / Math.max(1, need) * 0.995);
+    var zFit = room / Math.max(1, need) * 0.995, zz = Math.max(fs < 1e9 ? 11.2 / fs : 0.6, zFit);
+    // (still too long at 11px, on a 320 screen or once the score runs to three digits: it shrinks on to fit, to 9px at the least,
+    // rather than run off the screen's side; Maurice, 2026-11-13: 'shrinking as it needs to so that it doesn't get weird on ANYONE's
+    // screen'; QA 2026-12-11: The Levian's Restart ran 24px off a 320 screen)
+    if (zFit < zz) zz = Math.max(zFit, fs < 1e9 ? 9 / fs : 0.5);
     Array.prototype.forEach.call(r.children, function (e) { e.style.zoom = zz.toFixed(3); });
   }
   // the Current Champion banner is exactly as wide as the play screen under it and touches it (Maurice, 2026-11-13)
   var BOARD = '.ar-stage,.ch-board,.sg-stage,.ms-stage,.ms-cv,.fl-stage,.lv-stage,.sd-stage,#ma-holdwall .stage,.hg-card,#daily-word main';
   function alignChamp() {
-    fitRow();
+    fitRow(); fsInSize();
     var c = q('.wk-champ, .dbd-champ', game); if (!c || !c.offsetParent || c.closest('.gs-beside')) return;
     var b = null; qa(BOARD, game).forEach(function (e) { if (!b && e.offsetParent && e.getBoundingClientRect().top >= c.getBoundingClientRect().top) b = e; }); if (!b) return;
     var st = function (k, v) { c.style.setProperty(k, v, 'important'); };
@@ -1381,10 +1415,11 @@
   }
   function fitLabels() {
     qa('[data-gs-ff]', game).forEach(function (x) { x.style.removeProperty('font-size'); x.removeAttribute('data-gs-ff'); });
+    cardRows();
     var F = floorPx();
     fitGroups();
     qa('button, .ms-hud > *, .ar-cell, .sg-stat, .tabs > *, .ch-hud, .sd-bar', game).forEach(function (e) {
-      if (!e.offsetParent || !e.clientWidth || e.classList.contains('sd-goma')) return;
+      if (!e.offsetParent || !e.clientWidth || e.classList.contains('sd-goma') || e.classList.contains('gs-fsin')) return;
       if (e.classList.contains('gs-lifted')) { e.style.fontSize = ''; e.style.zoom = ''; return; }   // a lifted score row wraps instead of shrinking (frame CSS)
       e.style.fontSize = ''; e.style.zoom = ''; e.style.removeProperty('white-space'); e.classList.remove('gs-wrap');
       var over = function () { return e.scrollWidth > e.clientWidth + 1 || Array.prototype.some.call(e.children, function (c) { return c.clientWidth && c.scrollWidth > c.clientWidth + 1 && getComputedStyle(c).overflowX === 'visible'; }); };   // (a word running past its own line inside the label counts too)
@@ -1408,6 +1443,7 @@
         if (Math.abs(x.getBoundingClientRect().width - w0) > 0.5) { x.style.removeProperty('font-size'); x.removeAttribute('data-gs-ff'); if (x === e && f) e.style.fontSize = f + 'px'; }
       });
     });
+    fsInSize();
   }
   function steadyPause() {
     // measured with both words each time the row is laid out (and once the fonts are in), so the button never grows or moves
@@ -1430,6 +1466,7 @@
       return;
     }
     if (fresh === true) clear(el);
+    cardRows();
     var gz = parseFloat(game.style.zoom) || 1, gs = getComputedStyle(game), r, w, h, z, room;
     function calc() {
       var cur = parseFloat(el.style.zoom) || 1; r = el.getBoundingClientRect(); if (!r.width || !r.height) return false;
@@ -1475,6 +1512,7 @@
       if (z === 1) clear(el);
       else { el.style.setProperty('width', w.toFixed(1) + 'px', el.__sqW ? 'important' : ''); el.style.marginLeft = 'auto'; el.style.marginRight = 'auto'; el.style.zoom = z.toFixed(3); el.style.setProperty('--gsz', z.toFixed(3)); last = z; }
       try { window.dispatchEvent(new Event('ma-zoom')); } catch (e) {}   // a game that sizes its own words measures again
+      cardRows();
     }
     // the game grew past its frame after the page was laid out (a card that changed shape mid-game): lay the row out again,
     // at most once every two seconds (Maurice, 2026-11-14: 'it's getting wonky again on desktop')
@@ -1534,6 +1572,30 @@
   game.appendChild(fsX);
   var fsGo = document.createElement('button'); fsGo.type = 'button'; fsGo.className = 'gs-fsgo'; fsGo.setAttribute('aria-label', 'Full screen'); fsGo.title = 'Full screen';
   fsGo.innerHTML = FS_SVG; fsGo.addEventListener('click', function () { enterFs(); }); stage.appendChild(fsGo);
+  // the arcade games: the two-arrows icon on the game's own screen, bottom right (Maurice, 2026-12-10), in place of the one above
+  var FSIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+  var fsIn = null;
+  (function () {
+    var cv = qa('canvas', game).filter(function (c) { return !c.closest('.gs-cardp'); }).sort(function (a, b) { return (b.width * b.height) - (a.width * a.height); })[0];
+    if (!cv || !cv.parentElement) return;
+    var host = cv.parentElement; if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    fsIn = document.createElement('button'); fsIn.type = 'button'; fsIn.className = 'gs-fsin'; fsIn.setAttribute('aria-label', 'Full screen'); fsIn.title = 'Full screen';
+    fsIn.innerHTML = FSIN_SVG;
+    fsIn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    fsIn.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+    fsIn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (fsOn) exitFs(); else enterFs(); });
+    host.appendChild(fsIn);
+    html.classList.add('gs-has-fsin');
+  })();
+  // never drawn too small to tap, however small its board is drawn (QA 2026-12-11: on a phone held sideways the board is drawn at a
+  // fifth of its size, and the icon with it, 7px across): 32px on screen at the least on a touch screen, 24px with a mouse, and left
+  // as it is wherever it is already that big
+  function fsInSize() {
+    if (!fsIn || !fsIn.parentElement) return;
+    fsIn.style.zoom = '';
+    var min = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 32 : 24, s = 40 * (zOf(fsIn.parentElement) || 1);
+    if (s < min) fsIn.style.zoom = (min / s).toFixed(3);
+  }
   // the game's screen, set over everything (inline, so no page or game rule outweighs it)
   var FS_CSS = { position: 'fixed', top: '0', right: '0', bottom: '0', left: '0', width: '100%', height: '100%', 'max-width': 'none', 'max-height': 'none', 'min-height': '0',
     margin: '0', border: '0', transform: 'none', zoom: '1', 'z-index': '2147483000', overflow: 'hidden', 'box-sizing': 'border-box',
@@ -1585,7 +1647,13 @@
     fsGone = Date.now(); if (cfg.fsLand) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} }
     fsParts(false); fsResize();
     fsLabels();
-    var back = function () { size(); var gi = panels.indexOf(game); if (gi >= 0 && keep !== true) wTo(0, stopY(at[gi] || 0)); paint(); };
+    // (before a game starts, back to its start button: Goma Goons' has a screen of its own on a phone, just before the game's, and the
+    // player was left one screen past it; QA 2026-12-15)
+    var back = function () {
+      size(); var pre = !wide && !running() && qa('.gs-pre', track).filter(function (p) { var r = q('.gs-cardbtns', p); return r && r.offsetParent; })[0];
+      if (pre) gameTouch = 0;   // (the X is on the game's screen, and a tap there holds the row on it for a moment)
+      var gi = panels.indexOf(pre || game); if (gi >= 0 && keep !== true) wTo(0, stopY(at[gi] || 0)); paint();
+    };
     back(); setTimeout(back, 400);   // (again once the browser's own way out of full screen has settled)
   }
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, function () { if (fsOn === 'api' && !fsEl()) exitFs(); else if (fsOn) setTimeout(fsFit, 60); }); });
@@ -1621,8 +1689,12 @@
     else if (el) { if (!wide) fitPhone(el); else fit(true); }
     steadyPause(); fitLabels(); alignChamp();
   }
+  // (a start card on a screen of its own, just before the game's: Goma Goons on a phone. Full screen there showed the battlefield with no
+  // start button, so the button turns it on instead, and the start button opens the game in full screen. QA 2026-12-15)
+  function fsPick(b) { return !fsOn && !wide && !!b.closest('.gs-pre'); }
+  function fsWords(b) { return fsOn ? 'Exit\u00a0full screen' : fsPick(b) && fsPref() ? 'Full screen:\u00a0on' : 'Full screen'; }
   function fsLabels() {
-    qa('.gs-fsbtn:not(.gs-howbtn)', document).forEach(function (b) { b.textContent = fsOn ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-pressed', fsOn ? 'true' : 'false'); });
+    qa('.gs-fsbtn:not(.gs-howbtn):not(.gs-sfxbtn)', document).forEach(function (b) { b.textContent = fsWords(b); b.setAttribute('aria-pressed', fsOn || (fsPick(b) && fsPref()) ? 'true' : 'false'); });
     if (fsGo) fsGo.classList.toggle('on', false);
     if (!fsOn) paint();
   }
@@ -1632,22 +1704,130 @@
       if (!b.offsetParent || b.classList.contains('gs-fsbtn') || !START.test(b.textContent.trim())) return;
       var nx = b.nextElementSibling; if (nx && nx.classList.contains('gs-cardbtns')) return;
       var c = getComputedStyle(b), f = document.createElement('button');
-      f.type = 'button'; f.className = 'gs-fsbtn'; f.textContent = fsOn ? 'Exit full screen' : 'Full screen';
+      f.type = 'button'; f.className = 'gs-fsbtn'; f.textContent = fsOn ? 'Exit\u00a0full screen' : 'Full screen';   // (a space that never breaks: two lines at most on a small phone)
       f.style.fontFamily = c.fontFamily; f.style.fontWeight = c.fontWeight; f.style.letterSpacing = c.letterSpacing; f.style.textTransform = c.textTransform;
       f.style.fontSize = Math.max(12, parseFloat(c.fontSize) * 0.85).toFixed(1) + 'px';
       var tp = Array.prototype.filter.call(b.parentNode.children, function (x) { return x.tagName === 'P' && x.offsetParent && x.textContent.trim(); })[0];   // (the card's own words' color: a dark card's buttons may set none of their own)
       f.style.setProperty('color', getComputedStyle(tp || b.parentNode).color, 'important');
-      f.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (fsOn) exitFs(); else enterFs(); });
+      f.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); if (fsOn) exitFs(); else if (fsPick(f)) { fsSave(!fsPref()); fsLabels(); cardRows(); } else enterFs(); });
       var row = document.createElement('div'); row.className = 'gs-cardbtns'; row.appendChild(f);
       if (howSrc().length) {
-        var h = f.cloneNode(false); h.className = 'gs-fsbtn gs-howbtn'; h.removeAttribute('aria-pressed'); h.textContent = 'How to play';   // DRAFT label
+        var h = f.cloneNode(false); h.className = 'gs-fsbtn gs-howbtn'; h.removeAttribute('aria-pressed'); h.textContent = 'How\u00a0to play';
         h.setAttribute('aria-haspopup', 'dialog');
         h.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openHow(h); });
         row.appendChild(h);
       }
       b.parentNode.insertBefore(row, b.nextSibling);
+      if (fsPick(f) && fsPref()) { f.textContent = fsWords(f); f.setAttribute('aria-pressed', 'true'); }
+    });
+    sfxBtns();
+  }
+  // the Sound on / Sound off button (an icon, so the row still fits a phone): it takes the Full screen button's look
+  // each game's theme song (assets/music; Maurice, 2026-12-10: 'I want every game to have a theme song that fits the game')
+  var SONGS = { 'airship-runner': 'airship-runner', 'thread-the-needle': 'thread-the-needle', 'trench-run': 'trench-run', 'sky-gauntlet': 'sky-gauntlet',
+    'the-levian': 'the-levian', 'master-stacker': 'master-stacker', 'master-cannoneer': 'hold-the-wall', 'sky-fishing': 'goma-goons',
+    'game-sky-mines': 'sky-mines', 'game-crest-quest': 'crest-quest', 'game-blades-brass': 'blades-brass', 'game-emoji-reads': 'book-icons',
+    'game-matching-auras': 'matching-auras', 'game-shelf-sort': 'sort-the-shelf', 'games': 'skyword' };
+  var SONG = SONGS[mount.getAttribute('data-ma-page')] || null;
+  // the game's song is named once; a START or PLAY AGAIN goes back to it (from a song the game changed to, like Sky Gauntlet's
+  // boss music), and any other tap or key only starts it. (Naming it on every tap and every screen change put the boss song back
+  // to the theme before it could fade in, 2026-12-11.)
+  var songSet = false;
+  function songName() { if (!songSet && window.MASfx && SONG) { songSet = true; MASfx.music(SONG); } }
+  function songGo(fresh) { if (window.MASfx && SONG) { songName(); if (fresh && MASfx.musicSwap) MASfx.musicSwap(SONG); MASfx.musicStart(); } }
+  // a scaled element's own box is measured in screen pixels by some browsers and in the element's own pixels by others: what to
+  // multiply a measurement by to get screen pixels
+  function drawnBy(e) { var z = zOf(e), q = e.offsetWidth ? e.getBoundingClientRect().width / e.offsetWidth : z; return Math.abs(q - z) <= Math.abs(q - 1) ? 1 : z; }
+  // the start card's buttons (QA 2026-12-15), checked only when a card is fitted or gets its buttons, never from the watcher that adds
+  // them. Phones: the words keep to one line beside the icons where there's room, then go on two lines each (gs-2line, and gs-slim with
+  // less space in and between the buttons), then two by two with an icon beside each (gs-2x2), so they never run into a button's edge. On the shortest phones two cards leave out a line of
+  // instructions (gs-lean), so the title and every button show and no line is cut in half: Sky Gauntlet's about what falls (How to play
+  // has it) and Master Stacker's about tapping (its Left, Turn, Right, Down, and Drop buttons are right under the board). Wide screens:
+  //   gs-2x2   the sound or music button would sit alone on a line (a narrow card on a short laptop), or the row would run past the
+  //            game's panel (Sky Gauntlet's card on an upright tablet), so the four go two by two, each word button with an icon
+  //            beside it, which also takes a line off the card
+  //   gs-snug  the card has less height than its words and buttons need (Sky Gauntlet's on a short laptop, Hold the Wall!'s on a
+  //            tablet), so its title and buttons come down a size
+  //   gs-bare  still short: tighter again, and Hold the Wall!'s title gives up its line
+  //   gs-lean  still short (a phone held sideways): the instructions go, so the title and the start button are always in view
+  function cardRows() {
+    qa('.gs-cardbtns', stage).forEach(function (row) {
+      var card = row.parentElement;
+      var alone = function () {
+        var lines = [], g = game.getBoundingClientRect(), gk = drawnBy(game), k = drawnBy(row);
+        if (Array.prototype.some.call(row.children, function (c) { var r = c.getBoundingClientRect(); return r.width && (r.left * k < g.left * gk - 1 || r.right * k > g.right * gk + 1); })) return true;
+        Array.prototype.forEach.call(row.children, function (c) {
+          if (!c.offsetParent) return;
+          var m = c.offsetTop + c.offsetHeight / 2, l = lines.filter(function (x) { return Math.abs(x.m - m) < c.offsetHeight / 2; })[0];
+          if (l) l.n.push(c); else lines.push({ m: m, n: [c] });
+        });
+        return lines.some(function (l) { return l.n.length === 1 && l.n[0].classList.contains('gs-sfxbtn'); });
+      };
+      var noRoom = function (box) {
+        var t = 1e9, b = -1e9, s = getComputedStyle(box);
+        Array.prototype.forEach.call(box.children, function (x) { if (!x.offsetParent || !x.offsetHeight || getComputedStyle(x).position === 'absolute') return; t = Math.min(t, x.offsetTop); b = Math.max(b, x.offsetTop + x.offsetHeight); });
+        return b - t > box.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) + 2;
+      };
+      var cramped = function () {
+        if (row.scrollWidth > row.clientWidth + 1) return true;
+        var k = drawnBy(row), g = document.createRange();
+        return Array.prototype.some.call(row.children, function (b) {
+          if (b.classList.contains('gs-sfxbtn') || !b.offsetParent) return false;
+          g.selectNodeContents(b); var t = g.getBoundingClientRect(), r = b.getBoundingClientRect();
+          return (t.left - r.left) * k < 4 || (r.right - t.right) * k < 4;
+        });
+      };
+      row.classList.remove('gs-2x2', 'gs-2line', 'gs-slim'); card.classList.remove('gs-snug', 'gs-bare');
+      var ov = row.closest('.sg-ov, .ms-cover'); if (ov) ov.classList.remove('gs-lean');
+      if (!row.offsetParent) return;
+      if (!wide) {
+        Array.prototype.forEach.call(row.children, function (b) { b.style.zoom = ''; b.classList.remove('gs-wrap'); });   // (measured at full size, not as fitLabels last left them)
+        [[], ['gs-2line'], ['gs-2line', 'gs-slim'], ['gs-2x2'], ['gs-2x2', 'gs-2line', 'gs-slim']].some(function (c) { row.classList.remove('gs-2x2', 'gs-2line', 'gs-slim'); c.forEach(function (n) { row.classList.add(n); }); return !cramped(); });
+        if (ov && noRoom(ov)) ov.classList.add('gs-lean');
+        return;
+      }
+      if (alone()) row.classList.add('gs-2x2');
+      var box = getComputedStyle(card).position === 'absolute' ? card : ov; if (!box || !noRoom(box)) return;   // (only a card laid over its game has a height it can't outgrow)
+      row.classList.remove('gs-2x2'); card.classList.add('gs-snug'); if (alone()) row.classList.add('gs-2x2');
+      if (noRoom(box)) { row.classList.remove('gs-2x2'); card.classList.add('gs-bare'); if (alone()) row.classList.add('gs-2x2'); }
+      if (ov && noRoom(ov)) { ov.classList.add('gs-lean'); if (cramped()) row.classList.add('gs-2x2', 'gs-2line'); }
     });
   }
+  function sfxBtns() {
+    if (!window.MASfx) return;
+    songName(); var put = false;
+    qa('.gs-cardbtns', stage).forEach(function (row) {
+      if (q('.gs-sfxbtn', row)) return;
+      var f = q('.gs-fsbtn', row); if (!f) return;
+      var sb = MASfx.button({ className: 'gs-fsbtn gs-sfxbtn', words: false });
+      ['fontFamily', 'fontWeight', 'letterSpacing', 'textTransform', 'fontSize'].forEach(function (k) { sb.style[k] = f.style[k]; });
+      sb.style.setProperty('color', f.style.getPropertyValue('color'), 'important');
+      row.appendChild(sb);
+      if (SONG) { var mb = MASfx.musicButton({ className: 'gs-fsbtn gs-sfxbtn gs-musbtn', words: false });
+        ['fontFamily', 'fontWeight', 'letterSpacing', 'textTransform', 'fontSize'].forEach(function (k) { mb.style[k] = f.style[k]; });
+        mb.style.setProperty('color', f.style.getPropertyValue('color'), 'important'); row.appendChild(mb); }
+      put = true;
+    });
+    if (put) { cardRows(); qa('.gs-pre', track).forEach(fitPre); }
+  }
+  window.__gsSfxBtns = sfxBtns;
+  // the corner icon steps aside while a card with its own buttons sits over it (Hold the Wall!'s start card on a phone)
+  function fsInClear() {
+    if (!fsIn) return;
+    fsIn.style.visibility = ''; var r = fsIn.getBoundingClientRect();
+    var hit = qa('.gs-cardbtns, .gs-cardbtns ~ *, button', stage).some(function (e) { if (e === fsIn || !e.offsetParent) return false; var q = e.getBoundingClientRect(); return q.width && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top; });
+    fsIn.style.visibility = hit ? 'hidden' : '';
+  }
+  addEventListener('resize', function () { setTimeout(fsInClear, 300); });
+  setTimeout(fsInClear, 600);
+  // the song starts with the game: its start button, or the first touch or key on the game itself
+  stage.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b || b.classList.contains('gs-fsbtn') || b.classList.contains('gs-fsin')) return;
+    var t = b.textContent.trim(); if (START.test(t) || AGAIN.test(t)) songGo(true);
+  }, true);
+  game.addEventListener('pointerdown', function (e) { if (!(e.target.closest && e.target.closest('.gs-fsbtn, .gs-fsin'))) songGo(); }, true);
+  addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') && !game.contains(e.target)) return;
+    var r = game.getBoundingClientRect(), m = window.innerWidth / 2; if (r.left < m && r.right > m && r.top < window.innerHeight && r.bottom > 0) songGo(); }, true);
   // a start pressed after Full screen was chosen this visit goes full screen with it (the press is what lets the browser do it)
   stage.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b || fsOn || !fsPref() || b.classList.contains('gs-fsbtn') || b.closest('.gs-howov')) return;
@@ -1655,7 +1835,7 @@
     if ((START.test(t) || AGAIN.test(t)) && (game.contains(b) || b.closest('.gs-pre') || b.closest('.gs-cardp'))) enterFs();
   }, true);
   setTimeout(fsButtons, 300);
-  if (window.MutationObserver) { var fbT = 0; new MutationObserver(function () { if (fbT) return; fbT = setTimeout(function () { fbT = 0; fsButtons(); }, 250); }).observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); }
+  if (window.MutationObserver) { var fbT = 0; new MutationObserver(function () { if (fbT) return; fbT = setTimeout(function () { fbT = 0; fsButtons(); fsInClear(); }, 250); }).observe(stage, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class', 'style'] }); }
 
   // phones: the on-screen keyboard (Book Icons' answer box; Maurice's players, 2026-11-15: 'wonky on mobile'): while a box in the
   // game is being typed in, the row holds still (no new layout for the shorter screen, no sideways scroll from the browser bringing
@@ -1836,7 +2016,10 @@
       var hd = c.querySelector('h1, h2, h3, h4'); if (hd && /^how to play$/i.test(hd.textContent.trim())) hd.parentNode.removeChild(hd);
       if (c.textContent.trim() || c.querySelector('img')) body.appendChild(c);
     });
-    game.appendChild(howOv); howOv.hidden = false; body.scrollTop = 0;
+    // (on the screen the button is on: Goma Goons' start card has one of its own on a phone, just before the game's, and the instructions
+    // opened on the game's, out of sight, so the button seemed to do nothing; QA 2026-12-15)
+    var at = (from && from.closest('.gs-panel')) || game; if (at !== game && getComputedStyle(at).position === 'static') at.style.position = 'relative';
+    at.appendChild(howOv); howOv.hidden = false; body.scrollTop = 0;
     try { howOv.querySelector('.gs-howx').focus({ preventScroll: true }); } catch (e) {}
   }
   function closeHow() { if (!howOv) return; howOv.hidden = true; if (howBack && howBack.offsetParent) { try { howBack.focus({ preventScroll: true }); } catch (e) {} } }
@@ -1935,6 +2118,10 @@
       .observe(game, { childList: true, subtree: true, characterData: true });
   }
   if (window.ResizeObserver) { var el0 = cfg.zoom && q(cfg.zoom, game); if (el0) new ResizeObserver(later(soon)).observe(el0); }
+  // the one-line score row is fitted again whenever its numbers change: a score that grows mid-game made it longer than the row
+  // it was fitted to (QA 2026-12-11: The Levian at 390 with Best at three digits put Restart 7px past the screen's side)
+  // (only when the words really changed: The Levian writes its score again on every step of the game)
+  if (window.MutationObserver && cfg.phoneRow) { var prow = q(cfg.phoneRow, game), prowT = prow ? prow.textContent : ''; if (prow) new MutationObserver(later(function () { var t = prow.textContent; if (t !== prowT) { prowT = t; fitRow(); } })).observe(prow, { childList: true, subtree: true, characterData: true }); }
   // the board changes size when its start screen gives way (Trench Run on phones grew from 233 to 365 wide): the champion
   // banner follows it, so it is always exactly as wide as the board and touching it (QA 2026-11-14)
   if (window.ResizeObserver) { var bt = 0, bro = new ResizeObserver(later(function () { clearTimeout(bt); bt = setTimeout(alignChamp, 60); })); qa(BOARD, game).forEach(function (e) { bro.observe(e); }); }

@@ -508,6 +508,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   </section>
 </div>
 
+<script src="https://africhmaurice.github.io/site/assets/sfx.js?v=8"></script>
 <script>
 (function () {
   var DATA = {"_help":"The vote after the crash on De'gaté (chapter 4). Built by scripts/build-crash.mjs into squarespace-crash.html; the sheet checks votes against the ADV block it writes into apps-script/lootbox.gs. Questions: kind 'roll' is a group d20 (average, nat 1 = two 0s, nat 20 = two 20s, five tiers); kind 'pick' is one option.","key":"crash_vote","points":100,"opens":"2026-10-01T04:00:00Z","closes":"2026-10-02T04:00:00Z","title":["Crash","Landing"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"Missile defense systems embedded in the mountains—who'd have thought? The Second Wind comes down hard half a kilometer south of the Goma Skull. The crew makes it, but the ship doesn't. Now the crew needs a plan, and the frens get to decide what that plan is going to be. Majority rules.","tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"Three or more natural 20s lift it a tier. Three or more natural 1s drop it a tier.","questions":[{"id":"supplies","kind":"rolls","kicker":"What do you mean we didn't secure them?","title":"Oh no, the supplies!","text":"How did the supplies fare during the crash? Every fren rolls for each kit. The crew's average on each die decides how that kit holds up.","items":[["kit_survival","Survival Kit"],["kit_medic","Field Medic Kit"],["kit_breach","Breach Kit"],["kit_defense","Defense Kit"],["kit_climbing","Climbing Kit"]],"tiers":["","","","",""]},{"id":"way","kind":"pick","kicker":"THE SHIP IS IN BAD SHAPE","title":"Which direction?","options":[["Northeast","Toward the gomas to see what happens."],["West","Head to the Sword to see what's up with that platform."],["East","Into the mountains in search of missile systems."],["Southeast","Skirt the mountains and head to the shore."],["Northwest","Head to the giant cave at the center and take a peek."],["Southwest",""]],"text":"The captain is staying behind to repair the ship. You need to go find this stone and get it back asap. Where do you start? \n\nNOTE FOR ALL HUNTERS: No spoilers! Things are not the same as the book, there will be no spoilers during this hunt, if something is revealed during the book's story, it will not be revealed during this campaign, so keep in mind that anything is possible and please do not spoil CG for any other hunters."},{"id":"split","kind":"pick","kicker":"STICK TOGETHER","title":"Stay Together, or Split Up?","text":"Sticking together is why everyone walked away. Do we keep it that way?","options":[["Stay Together","Everyone moves as one crew."],["Split Up","Two scout teams. Reconvene once we know more."]]}],"results":{"key":"crash_vote","sealed":30,"rollers":30,"supplies":[{"id":"kit_survival","name":"Survival Kit","average":9.12,"nat20":0,"nat1":4},{"id":"kit_medic","name":"Field Medic Kit","average":10.91,"nat20":1,"nat1":2},{"id":"kit_breach","name":"Breach Kit","average":10.53,"nat20":2,"nat1":2},{"id":"kit_defense","name":"Defense Kit","average":14.24,"nat20":4,"nat1":0},{"id":"kit_climbing","name":"Climbing Kit","average":11.77,"nat20":1,"nat1":0}],"picks":[{"id":"way","title":"Which direction?","counts":{"Northeast":6,"West":10,"East":7,"Southeast":2,"Northwest":5,"Southwest":0},"winner":"West","tie":null},{"id":"split","title":"Stay Together, or Split Up?","counts":{"Stay Together":15,"Split Up":15},"winner":null,"tie":["Stay Together","Split Up"],"captain":{"roll":3,"winner":"Stay Together","at":"2026-10-02 11:35:04"}}],"outcomes":{"kit_defense":"The Defense Kit comes through without a scratch. Every shield belt still holds a charge.","kit_climbing":"The Climbing Kit is scuffed but whole. Ropes, grapples, hooks. Sick!","kit_medic":"The Field Medic Kit is dented, but all the contents were protected. Thank Ghan for steel cases!","kit_breach":"You lost a couple of charges, but it's fine.","kit_survival":"The Survival Kit was resting over the captain's fish tank for some reason and fell in. The rations are soaked and half-eaten, and the water filter was torn apart by the captain's chemically altered piranhas that he insists are safe. Based on the kit, you'd disagree. When you ask if he'll get the kit from the fish tank, he says, \"I'm not stickin' my hands in there!\""}},"resultsLive":true};
@@ -542,7 +543,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var muted = false;
-    try { muted = localStorage.getItem('thDice:muted') === '1'; } catch (e) {}
+    try { muted = localStorage.getItem('thDice:muted') === '1' || localStorage.getItem('ma-sfx-off') === '1'; } catch (e) {}
 
     var LAB = {}, MATS = {};   // per-die face labels, and materials by label set
 
@@ -672,21 +673,15 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       if (ctx.state === 'suspended') ctx.resume();
       return ctx;
     }
+    // Maurice's sound effects (2026-12-09): his metal dice sound, once per throw, in place of the made-up clacks. A throw's
+    // bounces come in a burst, so a clack plays the sound only after a quiet moment; the light ticks of a die shaken in its card
+    // while the sheet answers play nothing. The page's Sound switch turns every sound on the page on or off.
+    function sfx(n, o) { if (muted) return; try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
+    var rattleAt = 0;
     function clack(vol) {
-      var a = audio(); if (!a) return;
-      var t = a.currentTime, len = Math.floor(a.sampleRate * 0.045), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5);
-      var src = a.createBufferSource(); src.buffer = buf;
-      var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random() * 2200; bp.Q.value = 3;
-      var g = a.createGain(); g.gain.value = vol;
-      src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t);
-      var o = a.createOscillator(), og = a.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(380 + Math.random() * 300, t);
-      o.frequency.exponentialRampToValueAtTime(160, t + 0.07);
-      og.gain.setValueAtTime(vol * 0.7, t);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-      o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 0.1);
+      if (muted || !(vol >= 0.12)) return;
+      var now = Date.now(), quiet = now - rattleAt > 1200; rattleAt = now;
+      if (quiet) sfx('dice', { gap: 0 });
     }
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
@@ -978,7 +973,8 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       },
       stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
-      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
+      sfx: sfx,
+      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} try { if (window.MASfx) MASfx.setOff(muted); else localStorage.setItem('ma-sfx-off', muted ? '1' : '0'); } catch (e) {} }
     };
   })();
   var dieEls = {};
@@ -1214,7 +1210,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     btn.disabled = true; btn.textContent = 'SEALING...'; msg.textContent = '';
     send(payload, function (res) {
       if (res && res.ok) {
-        S.sealed = true; store(STORE, S);
+        S.sealed = true; store(STORE, S); try { Dice.sfx('coin'); } catch (e) {}
         if (res.count) $('rc-count').textContent = fmt(res.count);
         $('rc-result').innerHTML = '<p class="rc-ok"><b>' + (res.status === 'new' ? '+' + res.points + ' POINTS' : 'PLAN UPDATED') + '</b>' +
           (res.status === 'new' ? 'Your plan is with the Captain. The points land on the leaderboard at the next tally.' : 'Your new plan replaces your old one.') + ' You can change your vote until it closes.</p>';
@@ -1227,7 +1223,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     });
   };
 
-  function paintSound() { $('rc-sound').textContent = 'DICE SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
+  function paintSound() { $('rc-sound').textContent = 'SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
   $('rc-sound').onclick = function () { Dice.setMuted(!Dice.muted()); paintSound(); };
   paintSound();
   if (PREVIEW) {

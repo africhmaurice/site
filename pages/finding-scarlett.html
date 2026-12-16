@@ -573,6 +573,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   </section>
 </div>
 
+<script src="https://africhmaurice.github.io/site/assets/sfx.js?v=8"></script>
 <script>
 (function () {
   var DATA = {"_help":"Chapter 12 vote: finding Scarlett (Maurice, 2026-10-25). Olive in the adventure color rotation. A new part of the map: the southern shore, west of where the river meets the sea. Scarlett washes up there. Roll for her supplies, her weapons (advantage: weapons and weapons_2, the higher drawn roll counts), the EMP blast, how safe the spot is; one roll per die is drawn at random from the sealed votes. Built by node scripts/build-crash.mjs shore. Live 2026-10-25 8 PM ET for 24 hours (Maurice: push it, 2026-10-25).","key":"shore_vote","points":100,"opens":"2026-10-26T00:00:00Z","closes":"2026-10-27T00:00:00Z","title":["Finding","Scarlett"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"Meanwhile, on the southern shore, west of where the river spills into the sea, a body washes up on the sand. It’s Scarlett. She’s alive, but that’s about all we know. What made it to shore with her? Did the energy wave reach her? And how safe is the spot where she landed?\n\nRoll for Scarlett’s Supplies, her Weapons (w/Advantage: roll 2, take the higher of the 2), the EMP Blast, and how safe the spot is where she lands.","tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY ROLLS","questions":[{"id":"supplies","kind":"rolls","kicker":"SCARLETT","title":"What washed up with her?","text":"Scarlett went into the water with a pack full of supplies. Roll for how much of it made it to shore.","items":[["supplies","Scarlett’s Supplies"]],"tiers":["","","","",""],"resultText":"One roll was drawn at random from everyone’s rolls."},{"id":"weapons","kind":"rolls","kicker":"SCARLETT · THE GUNSLINGER","title":"Did her weapons make it?","text":"Her twin revolvers, her ammo, and everything else she carries to a fight. Scarlett has advantage: roll both dice, and the higher one counts.","items":[["weapons","Scarlett’s Weapons"],["weapons_2","Weapons (Advantage)"]],"tiers":["","","","",""],"resultText":"One roll was drawn at random from everyone’s rolls for each die. Scarlett gets the higher of her two.","pairs":{"weapons":"weapons_2"}},{"id":"emp","kind":"rolls","kicker":"THE ENERGY WAVE","title":"How hard does the EMP blast hit her?","text":"The energy wave rolled across the whole island. Roll for what it did to Scarlett and anything she was carrying.","items":[["emp","EMP Blast"]],"tiers":["","","","",""],"resultText":"One roll was drawn at random from everyone’s rolls."},{"id":"safe","kind":"rolls","kicker":"THE SOUTHERN SHORE","title":"How safe is the spot where she lands?","text":"Roll for what is waiting for her on this stretch of shore. 1 is the worst thing that could be there, and 20 is the best.","items":[["safe","How Safe Is It?"]],"tiers":["","","","",""],"resultText":"One roll was drawn at random from everyone’s rolls.","chart":["A Levian Nest","One of the Guardians","A Band of Marauding Sky Pirates (Crash-Landed)","A Tribe of Redback Gorillas","A Protective Goma Mother and Her Babies","A Group of Roving Cannibals","A Malfunctioning Mech Bot","Some Hexspiders","A Tunnel Leading Down","2 Hungry Cerunines","Patches of Quicksand","An Empty Beach: No Cover, No Water","An Abandoned Smugglers’ Camp (Investigate?)","A Freshwater Spring and Some Shade","A Hidden Cove with a Dry Cave","A Supply Crate With an EMP Shield","A Freshwater Spring and a Dry, Empty Cave","A Drone Kit Beneath an EMP Shield","A Fully-Charged Hoverbike Beneath an EMP Shield","Two Supply Crates with EMP Shields"]}],"draw":true,"onAdventure":true,"badge":["#607667","#213226","#a2f590"],"results":{"key":"shore_vote","sealed":29,"draws":[{"id":"supplies","name":"Scarlett’s Supplies","roll":4,"by":"@4eyedgoonie","from":29},{"id":"weapons","name":"Scarlett’s Weapons","roll":16,"by":"@topherdauthor","from":29},{"id":"weapons_2","name":"Weapons (Advantage)","roll":8,"by":"@lauren.e.books","from":29},{"id":"emp","name":"EMP Blast","roll":18,"by":"@Spacefoxy9","from":29},{"id":"safe","name":"How Safe Is It?","roll":11,"by":"@earlybirdbooks","from":29}],"picks":[],"outcomes":{},"story":"","storyTitle":"","lede":"Scarlett washed up on the southern shore, alone. Voting is closed! Here are the rolls.","afterNote":"What happens next?","next":["NEXT: LIGHT ON HER FEET","https://www.mauriceafrich.com/light-on-her-feet"]},"resultsLive":true};
@@ -607,7 +608,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var muted = false;
-    try { muted = localStorage.getItem('thDice:muted') === '1'; } catch (e) {}
+    try { muted = localStorage.getItem('thDice:muted') === '1' || localStorage.getItem('ma-sfx-off') === '1'; } catch (e) {}
 
     var LAB = {}, MATS = {};   // per-die face labels, and materials by label set
 
@@ -750,21 +751,15 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       if (ctx.state === 'suspended') ctx.resume();
       return ctx;
     }
+    // Maurice's sound effects (2026-12-09): his metal dice sound, once per throw, in place of the made-up clacks. A throw's
+    // bounces come in a burst, so a clack plays the sound only after a quiet moment; the light ticks of a die shaken in its card
+    // while the sheet answers play nothing. The page's Sound switch turns every sound on the page on or off.
+    function sfx(n, o) { if (muted) return; try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
+    var rattleAt = 0;
     function clack(vol) {
-      var a = audio(); if (!a) return;
-      var t = a.currentTime, len = Math.floor(a.sampleRate * 0.045), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5);
-      var src = a.createBufferSource(); src.buffer = buf;
-      var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random() * 2200; bp.Q.value = 3;
-      var g = a.createGain(); g.gain.value = vol;
-      src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t);
-      var o = a.createOscillator(), og = a.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(380 + Math.random() * 300, t);
-      o.frequency.exponentialRampToValueAtTime(160, t + 0.07);
-      og.gain.setValueAtTime(vol * 0.7, t);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-      o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 0.1);
+      if (muted || !(vol >= 0.12)) return;
+      var now = Date.now(), quiet = now - rattleAt > 1200; rattleAt = now;
+      if (quiet) sfx('dice', { gap: 0 });
     }
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
@@ -1056,7 +1051,8 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       },
       stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
-      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
+      sfx: sfx,
+      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} try { if (window.MASfx) MASfx.setOff(muted); else localStorage.setItem('ma-sfx-off', muted ? '1' : '0'); } catch (e) {} }
     };
   })();
   var dieEls = {};
@@ -1361,7 +1357,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     btn.disabled = true; btn.textContent = 'SEALING...'; msg.textContent = '';
     send(payload, function (res) {
       if (res && res.ok) {
-        S.sealed = true; store(STORE, S);
+        S.sealed = true; store(STORE, S); try { Dice.sfx('coin'); } catch (e) {}
         if (res.count && !DATA.raft) $('rc-count').textContent = fmt(res.count);
         // the raft rolls pay nothing themselves: the pieces already paid 20 each (a fren asked about '0 points', 2026-10-07)
         // the rope rolls (chapter 14) pay nothing themselves either: the strands paid 20 each
@@ -1378,7 +1374,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     });
   };
 
-  function paintSound() { $('rc-sound').textContent = 'DICE SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
+  function paintSound() { $('rc-sound').textContent = 'SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
   $('rc-sound').onclick = function () { Dice.setMuted(!Dice.muted()); paintSound(); };
   paintSound();
   if (PREVIEW) {

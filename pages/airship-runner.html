@@ -1,5 +1,5 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
 <script>
 /* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
    1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
@@ -65,7 +65,7 @@ window.HGRunClock = window.HGRunClock || (function () {
   return { flush: flush, pending: function () { return load().length; } };
 })();
 </script>
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- ============================================================
      AIRSHIP RUNNER - an endless sky runner and weekly high-score race. Lives at /airship-runner.
      Play: the airship flies up a five-lane sky. Swipe or tap left/right (phones), arrow keys or A/D (desktop), or
@@ -135,7 +135,7 @@ window.HGRunClock = window.HGRunClock || (function () {
 #ma-runner .ar-msg.err{color:#ff8a5c}
 #ma-runner .ar-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 #ma-runner .ar-btn{display:inline-block;margin:0;font-family:'Almarai',sans-serif;font-weight:800;font-size:15px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#fffffe;background:#c53200;border:2px solid #fffffe;padding:14px 24px;cursor:pointer;transition:transform .15s ease,background .15s ease}
-#ma-runner .ar-btn:hover,#ma-runner .ar-btn:focus-visible{background:#ff4c0f;transform:scale(1.04);outline:none}
+#ma-runner .ar-btn:hover,#ma-runner .ar-btn:focus-visible{background:#ff4c0f;outline:none}
 #ma-runner .ar-btn.big{font-size:clamp(20px,3vw,26px);padding:16px 48px}
 #ma-runner .ar-btn.ghost{background:transparent;border-color:#f3ead9}
 #ma-runner a.ar-btn{text-decoration:none}
@@ -456,7 +456,7 @@ var ArcadeCard = (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
   // each card's game, as the web app knows it
   var KEYS = { 'Airship Runner': 'airship_runner', 'Thread the Needle': 'thread_needle', 'Hold the Wall!': 'hold_wall', 'Goma Goons': 'goma_goons',
-    'Trench Run': 'trench_run', 'The Sky Gauntlet': 'sky_gauntlet', 'The Levian': 'the_levian', 'Master Stacker': 'master_stacker' };
+    'Trench Run': 'trench_run', 'Sky Gauntlet': 'sky_gauntlet', 'The Levian': 'the_levian', 'Master Stacker': 'master_stacker' };
   var THEMES = {
     violet: { bg: '#482d85', band: '#2d1c53', text: '#fffffe', soft: 'rgba(255,255,254,.72)', stat: '#fffffe', frame: 'rgba(255,255,254,.3)' },
     scarlet: { bg: '#c53200', band: '#912501', text: '#fffffe', soft: 'rgba(255,255,254,.75)', stat: '#fffffe', frame: 'rgba(255,255,254,.3)' },
@@ -477,7 +477,7 @@ var ArcadeCard = (function () {
     '.ac-swatch:hover{transform:scale(1.1)}.ac-swatch[aria-pressed="true"]{outline:3px solid #a2f590;outline-offset:3px}' +
     '.ac-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}' +
     '.ac-btns button{margin:0;min-width:200px;font-family:"Almarai",sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;padding:12px 20px;cursor:pointer;transition:background .15s ease,transform .15s ease}' +
-    '.ac-btns button:hover,.ac-btns button:focus-visible{background:#ff4c0f;transform:scale(1.04);outline:none}' +
+    '.ac-btns button:hover,.ac-btns button:focus-visible{background:#ff4c0f;outline:none}' +
     '.ac-how{font-family:"Almarai",sans-serif;font-size:clamp(14px,1.8vw,16px);line-height:1.6;margin:0;max-width:480px;color:#f3ead9}.ac-how a{color:#a2f590}' +
     '.ac-streak{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 16px;margin:0;font-family:"Almarai",sans-serif;font-weight:800;letter-spacing:.08em;color:#fffffe}' +
     '.ac-streak[hidden]{display:none}.ac-streak b{font-size:clamp(20px,3vw,26px);color:#a2f590}.ac-streak span{font-size:14px;color:rgba(243,234,217,.72)}' +
@@ -808,7 +808,7 @@ var ArcadeCard = (function () {
     });
     if(ok('xp')){var xw=laneW*.95;SPR.xp=sprite(xw,xw*PIC.xp.naturalHeight/PIC.xp.naturalWidth,function(x,w,h){x.drawImage(PIC.xp,0,0,w,h);});}
     else SPR.xp=sprite(laneW*.36,laneW*.36,function(x,w,h){
-      x.fillStyle='rgba(137,251,203,.22)';x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();
+      var ga=0.55,glw=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);glw.addColorStop(0,'rgba(137,251,203,'+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba(137,251,203,'+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba(137,251,203,0)');x.fillStyle=glw;x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();
       x.fillStyle='#89fbcb';x.beginPath();x.moveTo(w/2,h*.1);x.lineTo(w*.86,h/2);x.lineTo(w/2,h*.9);x.lineTo(w*.14,h/2);x.closePath();x.fill();
       x.fillStyle='#fffffe';x.beginPath();x.moveTo(w/2,h*.24);x.lineTo(w*.66,h/2);x.lineTo(w/2,h*.5);x.lineTo(w*.36,h/2);x.closePath();x.fill();
     });
@@ -816,7 +816,7 @@ var ArcadeCard = (function () {
       x.font='800 '+Math.round(h*.34)+'px Almarai, sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
       x.lineWidth=Math.max(3,h*.09);x.strokeStyle='#0b170f';x.strokeText('+25',w/2,h*.54);x.fillStyle='#fffffe';x.fillText('+25',w/2,h*.54);});}
     else SPR.prize=sprite(laneW*.56,laneW*.56,function(x,w,h){
-      x.fillStyle='rgba(162,245,144,.2)';x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();
+      var ga=0.5,glw=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);glw.addColorStop(0,'rgba(162,245,144,'+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba(162,245,144,'+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba(162,245,144,0)');x.fillStyle=glw;x.beginPath();x.arc(w/2,h/2,w/2,0,7);x.fill();
       var bw=w*.62,bh=h*.46,bx=(w-bw)/2,by=h*.3;
       x.fillStyle='#2c6021';x.fillRect(bx,by,bw,bh);x.fillStyle='#1b3b15';x.fillRect(bx,by,bw,bh*.32);
       x.fillStyle='#a2f590';x.fillRect(bx+bw*.14,by,bw*.1,bh);x.fillRect(bx+bw*.76,by,bw*.1,bh);x.fillRect(bx,by+bh*.3,bw,bh*.08);
@@ -875,7 +875,7 @@ var ArcadeCard = (function () {
     S.t+=dt;var sp=scroll(S.t);
     S.score=Math.floor(distAt(S.t))+S.xp*R.xpBonus;
     var lv=levelAt(S.t);
-    if(lv>S.level){S.level=lv;showBanner('Level '+lv);}
+    if(lv>S.level){S.level=lv;showBanner('Level '+lv);sfx('heal',{vol:.6});}
     S.travel+=sp*dt;
     var gap=sp*Math.max(.5,1.15-.07*S.level);
     if(S.travel>=S.nextRow){spawnRow();S.nextRow=S.travel+gap;}
@@ -889,9 +889,9 @@ var ArcadeCard = (function () {
       if(Math.abs(e.x-S.x)<laneW*.2+e.hw&&Math.abs(e.y-shipY)<SPR.ship.h*.36+e.hh){
         if(bad[e.kind])return crash();
         S.ents.splice(i,1);
-        if(e.kind==='xp'){S.xp++;toast('+100','');}
+        if(e.kind==='xp'){S.xp++;toast('+100','');sfx('coin');}
         else if(e.kind==='prize'){
-          if(prizesToday()+S.prizes<R.prizesPerDay){S.prizes++;toast('+25 HUNT POINTS','gold');}else toast('Prize limit reached for today','hot');
+          if(prizesToday()+S.prizes<R.prizesPerDay){S.prizes++;toast('+25 HUNT POINTS','gold');sfx('coin');}else toast('Prize limit reached for today','hot');
         }
       }
     }
@@ -930,7 +930,7 @@ var ArcadeCard = (function () {
     // engine flame at the stern
     var fl=calm?1:.75+.25*Math.sin(prop*3),gy=sp.h*.5,gr=sp.w*.09*fl;
     var fp=flame(0);if(fp){var ew=sp.w*.24,eh=ew*fp.naturalHeight/fp.naturalWidth;cx.drawImage(fp,-ew/2,gy-sp.h*.08,ew,eh);cx.restore();return;}
-    cx.fillStyle='rgba(255,76,15,.35)';cx.beginPath();cx.arc(0,gy,gr*1.8,0,7);cx.fill();
+    var ga=0.77,glw=cx.createRadialGradient(0,gy,0,0,gy,gr*2.16);glw.addColorStop(0,'rgba(255,76,15,'+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba(255,76,15,'+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba(255,76,15,0)');cx.fillStyle=glw;cx.beginPath();cx.arc(0,gy,gr*2.16,0,7);cx.fill();
     cx.fillStyle='#ff4c0f';cx.beginPath();cx.arc(0,gy,gr,0,7);cx.fill();
     cx.fillStyle='#ffd9b0';cx.beginPath();cx.arc(0,gy,gr*.45,0,7);cx.fill();
     cx.restore();
@@ -956,7 +956,7 @@ var ArcadeCard = (function () {
       // rubies glow Scarlet and prize chests warm gold, breathing every 2.4 s and swelling about 7% (Maurice, 10/12); steady glow in calm mode
       var br=calm?.5:.5+.5*Math.sin(e.ph*Math.PI*2/2.4),sc=calm?1.03:1+.07*br,gc=e.kind==='xp'?'255,76,15':'255,214,120';
       cx.save();cx.translate(e.x,e.y+bob);cx.scale(sc,sc);
-      cx.fillStyle='rgba('+gc+','+(.10+.12*br)+')';cx.beginPath();cx.arc(0,0,s.w*.62,0,Math.PI*2);cx.fill();
+      /* the glow fades to see-through at its edge (Maurice 2026-12-14) */var ga=(.10+.12*br)*2.2,glw=cx.createRadialGradient(0,0,0,0,0,s.w*.75);glw.addColorStop(0,'rgba('+gc+','+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba('+gc+','+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba('+gc+',0)');cx.fillStyle=glw;cx.beginPath();cx.arc(0,0,s.w*.75,0,Math.PI*2);cx.fill();
       cx.shadowColor='rgba('+gc+','+(.5+.45*br)+')';cx.shadowBlur=10+16*br;
       cx.drawImage(s,-s.w/2,-s.h/2,s.w,s.h);cx.restore();
     }
@@ -987,7 +987,9 @@ var ArcadeCard = (function () {
   function toast(text,kind){toastEl.textContent=text;toastEl.className='ar-toast on'+(kind?' '+kind:'');clearTimeout(toastT);toastT=setTimeout(function(){toastEl.className='ar-toast';},1300);}
 
   /* ---- controls ---- */
-  function move(d){if(mode!=='run')return;var n=Math.max(0,Math.min(4,S.lane+d));if(n!==S.lane){S.lane=n;S.lanes++;}}
+  // sound effects (Maurice, 2026-12-09): assets/sfx.js, loaded by game-frame.js
+  function sfx(n,o){try{if(window.MASfx)MASfx.play(n,o);}catch(e){}}
+  function move(d){if(mode!=='run')return;var n=Math.max(0,Math.min(4,S.lane+d));if(n!==S.lane){S.lane=n;S.lanes++;sfx('slide',{vol:.38});}}   // a lane change: the part of his dark magic spell he marked (Maurice 2026-12-14; it was his cartoon fast swish at double speed, 12/13), past its quiet build-up, so it lands with the move (12/15: 'there's a slight delay in the movement sound'). It is lower pitched than the swish, so it plays a touch louder (.38, was .34) to carry on phone speakers
   document.addEventListener('keydown',function(e){
     var tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;
     // paused: P or Esc resumes
@@ -1035,12 +1037,12 @@ var ArcadeCard = (function () {
   document.addEventListener('visibilitychange',function(){if(document.hidden)pause();});
   window.addEventListener('blur',function(){pause();});
   function crash(){
-    mode='crash';S.dead=0;S.shake=calm?0:1;ctl();
+    mode='crash';S.dead=0;S.shake=calm?0:1;ctl();sfx('explode');
     if(!calm)for(var i=0;i<18;i++){var a=Math.random()*6.3,v=60+Math.random()*160;S.fx.push({x:S.x,y:shipY,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.6+Math.random()*.5,c:i%2?'rgba(255,76,15,':'rgba(243,234,217,'});}
     paintHud();
   }
   function over(){
-    mode='over';draw();paintHud();
+    mode='over';draw();paintHud();sfx('lose');
     $('.ar-fscore').textContent=fmt(S.score);
     $('.ar-stats').textContent='LEVEL '+S.level+'  ·  TIME '+clock(S.t)+'  ·  RUBIES '+S.xp+(S.prizes?'  ·  PRIZES '+S.prizes:'');
     overOv.hidden=false;

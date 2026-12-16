@@ -1,5 +1,5 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
 <script>
 /* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
    1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
@@ -65,9 +65,10 @@ window.HGRunClock = window.HGRunClock || (function () {
   return { flush: flush, pending: function () { return load().length; } };
 })();
 </script>
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- ============================================================
-     THE SKY GAUNTLET (named by Maurice 10/12; replaces The Captain's Cabin, Maurice 10/12).
+     SKY GAUNTLET (named "The Sky Gauntlet" by Maurice 10/12, replacing The Captain's Cabin; renamed just "Sky Gauntlet",
+     Maurice 2026-12-13).
      An arcade shooter. Maurice's red airship slides along the bottom and its cannons fire on their own,
      on every device (Maurice: "even on desktop, the gun is always firing"). Purple rival ships fly in and never sit still: each one
      keeps looping around its own spot (Maurice 10/16), swoop down at you, and drop cannonballs.
@@ -100,6 +101,7 @@ window.HGRunClock = window.HGRunClock || (function () {
                            it passes, and it clears the cannonballs it touches.
      (+2 lives, life2, is defined but no ship drops it since the 10/21 tune.)
      Waves get harder: more rows, faster swoops, more cannonballs, faster cannonballs, and tougher colored rivals (see TIERS).
+     From wave 31 on the side ships arrive over 12 s, so the wait between Destroyers stays at a minute or so (2026-12-16).
      Three lives.
      Controls: arrows or A/D, or move the mouse / slide a finger over the sky. P or Esc pauses. Pauses itself when
      the tab is hidden or the window loses focus. Reduced motion: still sky, no flashing.
@@ -167,6 +169,7 @@ window.HGRunClock = window.HGRunClock || (function () {
 #ma-gauntlet .sgk-easy b{color:#89fbcb}
 /* checkpoints (Maurice, 2026-10-21): optional starts after each Destroyer, with the group's average stats */
 #ma-gauntlet .sg-cps{display:grid;gap:10px;width:100%;max-width:400px;margin-top:6px;padding-top:14px;border-top:1px solid rgba(243,234,217,.25)}
+#ma-gauntlet .sg-cps[hidden]{display:none}   /* nothing to start after yet: no line under the buttons (QA 2026-12-15) */
 #ma-gauntlet .sg-cps-h{margin:0;font-weight:800;font-size:12px;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:#89fbcb}
 #ma-gauntlet .sg-cp{display:grid;gap:4px;width:100%;margin:0;padding:10px 14px;border:1px solid rgba(243,234,217,.5);background:rgba(11,23,15,.6);color:#f3ead9;font:inherit;text-align:left;cursor:pointer}
 #ma-gauntlet .sg-cp:hover,#ma-gauntlet .sg-cp:focus-visible{border-color:#89fbcb}
@@ -176,7 +179,7 @@ window.HGRunClock = window.HGRunClock || (function () {
 #ma-gauntlet .sg-ov h2{margin:0;font-family:'Cracked Imperia',Impact,sans-serif;font-weight:400;font-size:clamp(30px,4.6vw,44px);line-height:1.2;letter-spacing:.04em;color:#fffffe}
 #ma-gauntlet .sg-ov p{margin:0;max-width:400px;font-size:clamp(14px,1.7vw,17px);line-height:1.5;color:#f3ead9}
 #ma-gauntlet .sg-btn{margin:0;padding:12px 24px;border:2px solid #0b170f;background:#c53200;color:#fffffe;font:700 15px/1.2 'Almarai',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .15s ease,transform .15s ease}
-#ma-gauntlet .sg-btn:hover{background:#ff4c0f;transform:scale(1.04)}
+#ma-gauntlet .sg-btn:hover{background:#ff4c0f}
 #ma-gauntlet a.sg-next{display:inline-block;text-decoration:none!important;color:#fffffe!important}
 #ma-gauntlet .sg-btn.ghost{background:none;border:1px solid rgba(243,234,217,.5);color:#f3ead9}
 #ma-gauntlet .sg-btn.ghost:hover{border-color:#89fbcb;color:#89fbcb;background:none}
@@ -229,7 +232,7 @@ window.HGRunClock = window.HGRunClock || (function () {
 #ma-gauntlet .sg-weekly{margin:0;max-width:560px;padding:12px 20px;border:2px solid #ff4c0f;font-weight:800;font-size:clamp(13px,1.4vw,15px);line-height:1.5;letter-spacing:.08em;text-transform:uppercase;color:#fffffe}
 </style>
 
-<section id="ma-gauntlet" aria-label="The Sky Gauntlet">
+<section id="ma-gauntlet" aria-label="Sky Gauntlet">
 <!-- ARCADE-TABS:BEGIN (pasted by tools/arcade.mjs from treasure-hunt-leaderboard/games/_tabs.html; do not edit here) -->
 <div class="ma-arcade" style="width:min(100%,760px);margin:0 auto;position:relative;z-index:2">
 <style>.hg-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:760px;margin:0 auto 38px;position:relative;z-index:2}.hg-tabs a{grid-column:span 2}.hg-tabs a:last-child:nth-child(3n+1){grid-column:1/-1}.hg-tabs a:last-child:nth-child(3n+2),.hg-tabs a:nth-last-child(2):nth-child(3n+1){grid-column:span 3}.hg-tabs a{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}.hg-tabs a{font-family:'Almarai',sans-serif;font-weight:700;font-size:clamp(13px,1.2vw,16px);letter-spacing:.08em;text-decoration:none;border:2px solid #fffffe;padding:11px 24px;color:#fffffe;background:rgba(11,23,15,.4);transition:background .15s ease,color .15s ease}.hg-tabs a:hover{background:rgba(255,255,255,.14);color:#fffffe}.hg-tabs a[hidden]{display:none!important}.hg-tabs a.on,.hg-tabs a.on:hover{background:#fffffe;color:#111}@media (max-width:560px){.hg-tabs{gap:6px}.hg-tabs a{padding:9px 6px;font-size:11px;letter-spacing:.03em}}</style>
@@ -367,8 +370,8 @@ window.TrenchXP = window.TrenchXP || (function () {
 </div>
 <!-- ARCADE-TABS:END -->
   <div class="sg-wrap">
-    <h1>The Sky Gauntlet</h1>
-    <div class="sg-maint" role="status"><b>Under maintenance</b><p>I’m tuning the Sky Gauntlet. It’ll be back soon!</p></div>
+    <h1>Sky Gauntlet</h1>
+    <div class="sg-maint" role="status"><b>Under maintenance</b><p>I’m tuning Sky Gauntlet. It’ll be back soon!</p></div>
     <p class="sg-sub" data-normal>Your cannons never stop firing. Slide left and right, shoot down the rival fleet, and catch what the rival ships drop.</p>
     <p class="sg-sub" data-easy hidden>Easy Mode: no extra ships, the fleet never gets tougher, and more Crests and lives fall.</p>
     <p class="sg-weekly" data-normal>Weekly leaderboard: the top score at 11:59 PM ET every Friday wins 5,000 Discord XP. Then the board resets for a new week. Every day you play also earns 100 XP in the Trench Community Discord (once a day for each game) and keeps your streak going.</p>
@@ -387,7 +390,7 @@ window.TrenchXP = window.TrenchXP || (function () {
             <button class="sg-pausebtn" type="button" disabled>Pause</button>
           </div>
           <div class="sg-stage">
-            <canvas class="sg-cv" role="img" aria-label="The Sky Gauntlet game"></canvas>
+            <canvas class="sg-cv" role="img" aria-label="Sky Gauntlet game"></canvas>
             <div class="sg-ov sg-start on">
               <h2>Ready for battle?</h2>
               <p class="sg-tip-keys">Arrows, A and D, or the mouse to move. Your cannons fire on their own. P pauses.</p>
@@ -626,7 +629,12 @@ window.TrenchXP = window.TrenchXP || (function () {
   var TIERS=[['purple',1,null],['teal',2,'#3adb97'],['green',3,'#57bb41'],['parchment',4,'#f3ead9'],['ink',5,'#0b170f'],['gold',10,'#f1d48a']];
   function mixFor(w){var m={teal:w>=5?.3:w>=4?.2:w>=3?.1:0,green:w>=10?.1:0,parchment:w>=15?.1:0,ink:w>=20?.1:0,gold:w>=25?.1:0};return m;}
   function pickTier(w){var m=mixFor(w),r=Math.random();for(var i=TIERS.length-1;i>=1;i--){var k=TIERS[i][0];if(r<m[k])return TIERS[i];r-=m[k];}return TIERS[0];}
+  // sound effects (Maurice, 2026-12-09): assets/sfx.js, loaded by game-frame.js
+  function sfx(n,o){try{if(window.MASfx)MASfx.play(n,o);}catch(e){}}
+  var REWARD=.75;   /* Maurice, 2026-12-15: 'turn the reward sound effects down by 25% in Sky Gauntlet': everything caught, and the chime for a cleared wave */
+  var bossMusic=false;
   function startWave(){
+    if(S.wave>0&&S.t>0)sfx('heal',{vol:.6*REWARD});   /* a wave cleared (not the first wave of a run, or of a run started at a later wave) */
     S.wave++;var c=waveCfg(S.wave);S.foes=[];
     var gapX=W/(c.cols+1),i=0;
     for(var r=0;r<c.rows;r++)for(var k=0;k<c.cols;k++){
@@ -636,7 +644,10 @@ window.TrenchXP = window.TrenchXP || (function () {
       i++;
     }
     /* the new fleet (Maurice 10/16): besides the looping rivals, ships come in from every side during the wave */
-    S.queue=[];var n=S.wave,t0=1.8,span=6+n*.6;
+    /* the side ships arrive over 6 s plus .6 s a wave. After wave 30 that window kept growing while the ships didn't, so the sky
+       emptied out and the wait between Destroyers went from under 2 minutes to over 3 (Maurice, 2026-12-16). From wave 31 on it
+       holds at wave 10's 12 s. Destroyer waves keep their own window, and the darts left when one goes down hurry in (kill()). */
+    S.queue=[];var n=S.wave,t0=1.8,span=n>PACE_FROM&&n%5!==0?PACE:6+n*.6;
     function q(kind,count){for(var j=0;j<count;j++)S.queue.push({kind:kind,at:t0+Math.random()*span});}
     if(n%5===0){q('dart',2+Math.floor(n/2));S.queue.push({kind:'flagship',at:1});}
     else{q('gunboat',Math.min(4,1+Math.floor(n/2)));if(n>=2)q('dart',Math.min(9,1+n));if(n>=3)q('layer',Math.min(3,Math.floor((n)/3)));if(n>=4&&n%2===0)q('freighter',1);}
@@ -711,6 +722,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   }
   function hitPlayer(){
     if(S.inv>0||state!=='play')return;
+    if((S.rs&&S.rs.up)||S.shields>0)sfx('shieldhit',{vol:.6,gap:0});else if(S.hull>1)sfx('thud',{vol:.7,gap:0});else sfx('explode',{vol:.85,gap:0});
     if(S.rs&&S.rs.up){S.rs.up=false;S.rs.t=RECHARGE;S.inv=1;boom(S.x,PY,70);return;}   /* the recharging shield goes first */
     if(S.shields>0){S.shields--;S.inv=1;boom(S.x,PY,70);return;}
     if(S.hull>1){S.hull--;S.inv=1.2;boom(S.x,PY,90);S.pops.push({x:S.x,y:PY-46,txt:'Hull '+S.hull+'/'+hullMax(),t:.9});hud();return;}
@@ -721,10 +733,13 @@ window.TrenchXP = window.TrenchXP || (function () {
   function boom(x,y,size){S.fx.push({x:x,y:y,s:size,t:0});}
   function kill(f){
     var pts=f.kind?KIND[f.kind].pts:(f.mode==='dive'?200:100)*f.max;S.score+=pts;S.kills++;hud();
+    if(f.kind==='flagship')sfx('explode',{gap:0});else sfx('smallboom',{vol:.55,gap:70});
     if(f.kind==='flagship'){S.boss=null;boom(f.x,f.y,260);
       /* the Destroyer's row of 10, spread across the sky, falling 4x as fast as other drops (Maurice, 2026-10-21: twice as fast, then twice again) */
       var row=easy()?EASY.bossRow:BOSSROW;row.forEach(function(k,i){S.drops.push({x:W*(i+.5)/row.length,y:f.y,kind:k,v:DROPV*(easy()?EASY.bossV:4)});});
-      S.banner='Destroyer down!';S.bannerT=1.6;}
+      S.banner='Destroyer down!';S.bannerT=1.6;
+      /* past wave 30, the darts still on their way hurry in, so a trickle of them never holds up the next wave (2026-12-16) */
+      if(S.wave>PACE_FROM)S.queue.forEach(function(x,i){x.at=Math.min(x.at,S.qt+HURRY*(i+1));});}
     /* fixed kill drops: each ship type keeps its own count for the run (Maurice, 2026-10-21) */
     var key=f.kind||(f.tier&&f.tier!=='purple'?'rivalColor':'rival'),n=S.cnt[key]=(S.cnt[key]||0)+1,give=[];
     ((easy()&&key==='freighter')?EASY.freighter:(KILLDROPS[key]||[])).forEach(function(r){if(n%r[0]===0)give=give.concat(r.slice(1));});
@@ -746,6 +761,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   var HUNT_OVER=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date())>'2026-11-10';
   var TIMED={ruby:28,crest:60,brass:42,torch:44,bolt:55,crate:60,life:120,shield:66,pierce:67,scythe:83,recharge:86,trench:156,atomic:187};
   var BOSSROW=['life','crest','crate','ruby','bolt','ruby','bolt','shield','crest','torch'];   /* 10/21 tune: 2 crests, 1 life */
+  var PACE_FROM=30,PACE=12,HURRY=.4;   /* after this wave: seconds for a wave's side ships to arrive, and between a fallen Destroyer's last darts (2026-12-16) */
   var DROPV=120,EXTRASHIPS=.1,EXTRASHIPS_LATE=.1;   /* extra side ships: 10% of the wave, every wave (10/21 tune) */
   /* every wave's ships are harder than the wave before (Maurice, 2026-10-21): faster, attacking more often, firing faster
      shots, and taking more hits. +5% a wave the whole way (10/21 tune; it adds up, it doesn't compound):
@@ -757,6 +773,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   /* catching something */
   function collect(k,x,y){
     var D=DROPS[k];
+    var SND={ruby:['coin'],crate:['metal'],crest:['key'],brass:['chime3'],torch:['swish',{rate:.8}],bolt:['zap'],pierce:['pierce'],scythe:['slash'],atomic:['explode'],shield:['shieldup'],recharge:['shieldup',{rate:1.25}],life:['heal'],life2:['heal'],trench:['rare'],wave:['tkwave']},sd=SND[k]||['chime2'];sfx(sd[0],Object.assign({gap:0,vol:(sd[0]==='heal'?.6:.8)*REWARD},sd[1]||{}));
     if(k==='brass')S.lanes=Math.min(MAXLANES,(S.temp.brass>0?S.lanes:1)+1);
     S.pops.push({x:x,y:y-20,txt:k==='brass'?S.lanes+' missile lanes':D.name,t:1.1});
     if(D.secs)S.temp[k]=D.secs;
@@ -787,7 +804,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     if(S.wind)S.x+=S.windV*dt;
     S.x=Math.max(28,Math.min(W-28,S.x));S.y=Math.max(H*.32,Math.min(H-36,S.y));PY=S.y;
     /* Twin Torches: two small white slashes fly out to the sides every half second */
-    if(S.temp.torch>0&&state==='play'){S.sideT-=dt;if(S.sideT<=0){S.sideT=.5;S.side.push({x:S.x,y:PY-20,vx:-300,vy:-380},{x:S.x,y:PY-20,vx:300,vy:-380});}}
+    if(S.temp.torch>0&&state==='play'){S.sideT-=dt;if(S.sideT<=0){S.sideT=.5;sfx('swish',{vol:.3,gap:0,rate:.9+Math.random()*.2});S.side.push({x:S.x,y:PY-20,vx:-300,vy:-380},{x:S.x,y:PY-20,vx:300,vy:-380});}}
     for(var si=S.side.length-1;si>=0;si--){var sd=S.side[si];sd.x+=sd.vx*dt;sd.y+=sd.vy*dt;
       /* they bounce off the sides and keep climbing until they hit a ship or leave the top (Maurice, 10/13) */
       if(sd.x<10){sd.x=10;sd.vx=Math.abs(sd.vx);}else if(sd.x>W-10){sd.x=W-10;sd.vx=-Math.abs(sd.vx);}
@@ -819,7 +836,8 @@ window.TrenchXP = window.TrenchXP || (function () {
       if(Math.abs(aw.x-S.x)<16&&Math.abs(aw.y-S.y)<20){S.arrows.splice(ar,1);hitPlayer();break;}}   /* a hit clears every arrow, so stop here (2026-10-20) */
     /* storms (Maurice: weather is an enemy): lightning lanes from wave 6, wind gusts from wave 8 */
     if(state==='play'&&S.wave>=6){S.stormT-=dt;if(S.stormT<=0&&!S.storm){S.stormT=Math.max(3.5,9-S.wave*.15);S.storm={x:40+Math.random()*(W-80),w:64,t:0};}}
-    if(S.storm){S.storm.t+=dt;if(S.storm.t>1.1&&S.storm.t<1.4&&!S.storm.hit&&Math.abs(S.x-S.storm.x)<S.storm.w/2+10){S.storm.hit=1;hitPlayer();}if(S.storm.t>1.5)S.storm=null;}
+    if(!!S.boss!==bossMusic){bossMusic=!!S.boss;try{if(window.MASfx&&MASfx.musicSwap)MASfx.musicSwap(bossMusic?'sky-gauntlet-boss':'sky-gauntlet');}catch(e){}}   /* boss music with every boss (Maurice, 2026-12-10) */
+    if(S.storm){S.storm.t+=dt;if(S.storm.t>1.1&&!S.storm.snd){S.storm.snd=1;sfx('thunder',{vol:.85,gap:0});}if(S.storm.t>1.1&&S.storm.t<1.4&&!S.storm.hit&&Math.abs(S.x-S.storm.x)<S.storm.w/2+10){S.storm.hit=1;hitPlayer();}if(S.storm.t>1.5)S.storm=null;}
     if(state==='play'&&S.wave>=8){if(S.wind>0){S.wind-=dt;if(S.wind<=0)S.windV=0;}else{S.windT-=dt;if(S.windT<=0){S.windT=7+Math.random()*6;S.wind=2.4;S.windV=(Math.random()<.5?-1:1)*(110+S.wave*2);}}}
     /* the looping rivals */
     var c=waveCfg(S.wave),inForm=0;
@@ -1084,7 +1102,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   }
   function paintStreak(){var el=$('.sg-streak');if(!el||!STREAK)return;el.textContent=STREAK+'-day streak';el.hidden=false;}
   function gameOver(){
-    state='over';stop();pauseBtn.disabled=true;
+    state='over';stop();pauseBtn.disabled=true;sfx('lose');
     if(S.score>best){best=S.score;lsSet(bestKey(),String(best));}
     $('.sg-final').textContent='Score '+fmt(S.score)+' on wave '+S.wave+'. Best '+fmt(best)+'.';lookStreak();
     showOv(ovOver);draw();
@@ -1176,7 +1194,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     S.drops.forEach(function(d){
       var b=RM()?.5:.5+.5*Math.sin(S.t*2.6+d.x*.01),sz=(RM()?1.03:1+.07*b),glow=DROPS[d.kind].glow;
       ctx.save();ctx.translate(d.x,d.y);ctx.scale(sz,sz);
-      ctx.fillStyle='rgba('+glow+','+(.12+.12*b)+')';ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.fill();
+      /* the glow fades to see-through at its edge (Maurice 2026-12-14) */var ga=(.12+.12*b)*2.2,glw=ctx.createRadialGradient(0,0,0,0,0,29);glw.addColorStop(0,'rgba('+glow+','+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba('+glow+','+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba('+glow+',0)');ctx.fillStyle=glw;ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fill();
       ctx.shadowColor='rgba('+glow+','+(.55+.4*b)+')';ctx.shadowBlur=12+14*b;
       icon(d.kind,0,0);
       ctx.restore();

@@ -52,7 +52,7 @@
     '/airship-runner': ['Airship Runner', 'Five lanes, one airship. Dodge everything and survive as long as you can.'],
     '/thread-the-needle': ['Thread the Needle', "One tap, one puff of lift. Don't touch the rocks."],
     '/trench-run': ['Trench Run', 'Fly up the trench, grab the coins, and stay out of the searchlights.'],
-    '/sky-gauntlet': ['The Sky Gauntlet', 'Your cannons never stop firing. Shoot down the rival fleet.'],
+    '/sky-gauntlet': ['Sky Gauntlet', 'Your cannons never stop firing. Shoot down the rival fleet.'],
     '/the-levian-30527': ['The Levian', 'Swim, eat, and grow the longest Levian of the week.'],
     '/master-stacker-32368': ['Master Stacker', 'Crates fall from the open sky. Land each one in the right place.'],
     '/hold-the-wall-13212': ['Hold the Wall!', 'Send out fighters, work the cannon, and hold the wall.'],

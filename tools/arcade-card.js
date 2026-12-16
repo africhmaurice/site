@@ -12,7 +12,7 @@ var ArcadeCard = (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
   // each card's game, as the web app knows it
   var KEYS = { 'Airship Runner': 'airship_runner', 'Thread the Needle': 'thread_needle', 'Hold the Wall!': 'hold_wall', 'Goma Goons': 'goma_goons',
-    'Trench Run': 'trench_run', 'The Sky Gauntlet': 'sky_gauntlet', 'The Levian': 'the_levian', 'Master Stacker': 'master_stacker' };
+    'Trench Run': 'trench_run', 'Sky Gauntlet': 'sky_gauntlet', 'The Levian': 'the_levian', 'Master Stacker': 'master_stacker' };
   var THEMES = {
     violet: { bg: '#482d85', band: '#2d1c53', text: '#fffffe', soft: 'rgba(255,255,254,.72)', stat: '#fffffe', frame: 'rgba(255,255,254,.3)' },
     scarlet: { bg: '#c53200', band: '#912501', text: '#fffffe', soft: 'rgba(255,255,254,.75)', stat: '#fffffe', frame: 'rgba(255,255,254,.3)' },

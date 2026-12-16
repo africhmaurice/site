@@ -1,6 +1,6 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- Generated copy of squarespace-game-crest-quest.html from the treasure-hunt-leaderboard project. Edit it there, then run npm run publish. -->
 <!-- ============================================================
      Crest Quest - a daily game for the Cello's Gate Treasure Hunt.
@@ -50,7 +50,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-how{text-align:center;font-size:clamp(15px,1.8vw,18px);line-height:1.5;color:#213226;max-width:560px;margin:0 auto 22px}
 .hg-toast{min-height:28px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.05em;color:#c53200;margin:14px 0 0}
 .hg-btn{display:inline-block;font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-decoration:none;color:#fffffe;background:#c53200;border:2px solid #111;padding:12px 24px;cursor:pointer;transition:transform .15s ease,background .15s ease}
-.hg-btn:hover{background:#ff4c0f;transform:scale(1.04)}
+.hg-btn:hover{background:#ff4c0f}
 .hg-btn.ghost{background:#fffffe;color:#111}
 .hg-btn.ghost:hover{background:#a2f590}
 .hg-btn[disabled]{opacity:.55;cursor:default;transform:none}
@@ -65,7 +65,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-result.win .hg-answer{color:#a2f590}
 .hg-claim{display:inline-block;margin-top:22px;font-family:'Almarai',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;padding:14px 30px;cursor:pointer;transition:transform .15s ease,background .15s ease}
 .hg-go{text-decoration:none;color:#fffffe !important}
-.hg-claim:hover{background:#ff4c0f;transform:scale(1.04)}
+.hg-claim:hover{background:#ff4c0f}
 .hg-claim[disabled]{opacity:.7;cursor:wait;transform:none}
 .hg-quiet{font-size:clamp(14px,1.7vw,16px) !important;margin-top:16px !important;opacity:.92}
 .hg-quiet a{color:inherit;text-decoration:underline;cursor:pointer}
@@ -756,7 +756,7 @@ var HGShare = (function () {
     '.hg-badge{display:block;width:100%;max-width:560px;aspect-ratio:2/1;background:#0b170f;border:2px solid rgba(162,245,144,.35)}' +
     '.hg-share-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}' +
     '.hg-share-btns button{margin:0;min-width:220px;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:12px 20px;cursor:pointer;transition:transform .15s ease,background .15s ease}' +
-    '.hg-share-btns button:hover{background:#ff4c0f;transform:scale(1.04)}' +
+    '.hg-share-btns button:hover{background:#ff4c0f}' +
     '.hg-swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;border:0}' +
     '.hg-swatches legend{width:100%;padding:0;margin:0 0 10px;font-family:"Almarai",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;color:#fffffe;text-align:center}' +
     '.hg-swatch{width:34px;height:34px;border:2px solid rgba(255,255,254,.55);border-radius:0;padding:0;cursor:pointer;transition:transform .12s ease}' +
@@ -928,7 +928,7 @@ var HGBoard = (function () {
     '.dbd-cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:clamp(48px,8vw,80px) 24px 24px;background:#0b170f;border:3px solid #111;text-align:center}' +
     '.dbd-cover h2{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.03em;color:#a2f590}' +
     '.dbd-cover button{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:16px 48px;cursor:pointer;transition:transform .15s ease,background .15s ease}' +
-    '.dbd-cover button:hover{background:#ff4c0f;transform:scale(1.04)}' +
+    '.dbd-cover button:hover{background:#ff4c0f}' +
     '.dbd-cover p{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;line-height:1.5;color:#fffffe;max-width:340px}' +
     '.dbd-line{text-align:center;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(14px,1.7vw,16px);line-height:1.5;color:#213226;max-width:560px;margin:20px auto 0}' +
     '.dbd-note{font-size:clamp(14px,1.7vw,16px) !important;line-height:1.5 !important;margin:16px auto 0 !important}' +
@@ -1312,6 +1312,9 @@ HGServe.when(HG_GAME, function () {
   if (!st.cells) st.cells = Array(N * N).fill('');
   st.hist = st.hist || []; st.secs = st.secs || 0;
   var board = document.getElementById('cq-board'), cells = [];
+  // sound effects (Maurice, 2026-12-09): a crest set down clear of every other crest plays a coin, a solved board heals;
+  // every tap plays his muted glockenspiel note (Maurice 2026-12-14: 'when you tap, add the musical instrument sound')
+  function sfx(n, o) { try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
   board.style.gridTemplateColumns = 'repeat(' + N + ',1fr)';
   for (var i = 0; i < N * N; i++) {
     var r = Math.floor(i / N), c = i % N, b = document.createElement('button');
@@ -1324,10 +1327,12 @@ HGServe.when(HG_GAME, function () {
   }
   function tap(i) {
     if (st.done) return;
+    sfx('glock', { vol: 0.45, gap: 0 });
     st.hist.push(i + ':' + st.cells[i]);
     st.cells[i] = { '': 'x', x: 'c', c: '' }[st.cells[i]];
     if (st.cells[i] === 'c') { cells[i].classList.remove('pop'); void cells[i].offsetWidth; cells[i].classList.add('pop'); }
     paint(); check();
+    if (!st.done && st.cells[i] === 'c' && !clashes()[i]) sfx('coin', { vol: 0.5, gap: 60 });
   }
   // Auto X (Maurice, 2026-10-11): on by default, a player can turn it off. Every empty square a crest rules out
   // (same row, column, or color, or touching it) shows an X. It is worked out from the crests each time, so undo,
@@ -1358,7 +1363,7 @@ HGServe.when(HG_GAME, function () {
     var cs = crests();
     if (cs.length !== N) return;
     if (Object.keys(clashes()).length) { HG.toast('TWO CRESTS ARE CLASHING.'); return; }
-    st.done = 'win'; g.save(); finish();
+    st.done = 'win'; g.save(); sfx('heal'); finish();
   }
   function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function finish() {

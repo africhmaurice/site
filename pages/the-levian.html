@@ -1,5 +1,5 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
 <script>
 /* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
    1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
@@ -65,7 +65,7 @@ window.HGRunClock = window.HGRunClock || (function () {
   return { flush: flush, pending: function () { return load().length; } };
 })();
 </script>
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- ============================================================
      THE LEVIAN. Lives at /the-levian.
      A snake game: you are the Levian, a sea serpent swimming through the sea of sky. Eat rubies to grow (each ruby
@@ -92,12 +92,26 @@ window.HGRunClock = window.HGRunClock || (function () {
      the board says it is offline and the game plays on.
      Controls: arrow keys or WASD; swipe on the board; on phones, the four arrow buttons under the board.
      Space or P pauses; leaving the tab pauses too.
-     Art: the serpent is Maurice's drawing (Downloads/Levian Snake.png), cut into three pieces, all drawn facing up:
-       site/assets/games/145-head.webp (horned head; 1.819 body widths wide with the horns, 2.628 long, neck about 1 wide),
-       145-body.webp (one scaly segment per cell; 1 wide, 1.144 long), and 145-tail.webp (tapered tip; 1 wide, 1.560 long).
-       Each piece turns to the swim direction; the head's snout sits just past the front cell and the horns overhang the
-       cells beside it; the tail's base meets the next segment and its tip points away. Turns draw the body square
-       filling the corner cell (no corner piece yet). Pieces that cross a board edge are drawn on both sides of the wrap.
+     Art: six Levians to pick from (Maurice, 2026-12-13: "add the 6 new levians as all the levian options for the game" and
+       "allow the player to pick their character before they start playing"), named by him top left to bottom right of his
+       drawing (Downloads/6 New Levians.png): Chute, Socks, Bella, Hagas, Tolo, Fred. The start screen shows the six in a
+       row (145-pick-<name>.webp), the one picked named under them; a tap picks one, Start (or a swipe or an arrow key)
+       swims, and the pick is kept in this browser (localStorage thLevian:pick; Chute the first time). On a phone's board
+       (under 400 px) the start line steps aside so the frame's Full screen, How to play, and sound buttons fit under Start
+       (the arrow pad under the board is there), and under 300 px the heading does too. Play again keeps the
+       same Levian; Restart goes back to the picker. Each is cut on his own black lines into three pieces, all drawn facing
+       up: site/assets/games/145-<name>-head.webp (head, fins or whiskers, and the neck line), 145-<name>-body.webp (one
+       section per cell; the same for all six: 1 wide, 2.027 long, its top and bottom lines 1.995 apart, which is one
+       cell), and 145-<name>-tail.webp (starting on that line); each one's head and tail sizes are in LVS. Tolo's swirls
+       and Fred's whiskers lie over the first section in his drawing, so they ride with the head (the section under them
+       is filled from the scales one row lower). The one before (Downloads/New Levian, 3 sections.png, 2026-12-11) is
+       still in 145-head-v2/body-v2/tail-v2.webp, unused.
+       Neighbors overlap by exactly one line, so every joint is one of his lines, as in his drawing. Each piece turns to
+       the swim direction; the head's neck line sits on the edge of the first section's cell (the snout and horns reach
+       about a quarter cell past the head's cell), and the fins hang beside the first section. A turn draws the back half
+       of a section on the way in and the front half on the way out, mitered corner to corner like a picture frame, with
+       a black line on the miter. Pieces that cross a board edge are drawn on both sides of the wrap. (The first serpent,
+       Downloads/Levian Snake.png, is still in 145-head/body/tail.webp, unused.)
        The food is the ruby (80-ruby.webp, Maurice 10/26: "have the levian eat rubies"). Still a placeholder, for Maurice
        to draw: the background tile (the sea of sky), and an optional corner segment for turns.
      SHARE CARD (10/27, copied from Airship Runner's): the tangled screen has "Save my card" and "Copy my score". Save draws a
@@ -108,11 +122,12 @@ window.HGRunClock = window.HGRunClock || (function () {
        copies of the art (crossOrigin) so the PNG can be saved; nothing about the game or the board changes.
        Approved 10/27 (same words as Airship Runner's card): "Save my card", "Copy my score", "Saved!", "Copied!",
        "RUBIES <n>  ·  BEST THIS WEEK <n>", "WEEK ENDING <date>", "SEGMENTS".
-     Test hook: ?test=1 exposes window.__levian (state, setLength, putFood, run) for the test harness.
+     Test hook: ?test=1 exposes window.__levian (state, setLength, putFood, run, turns, pick, levian) for the test harness.
+     Picker words (2026-12-13): heading "Pick your Levian"; the six names are his.
      WORDS: approved by Maurice 10/27 ("push Levian live!"), including the weekly 500-point line:
        heading "The Levian"; line "Swim, eat, and grow. The
        longest Levian of the week tops the board."; counters "Segments", "Best"; buttons "Start", "Pause", "Resume",
-       "Restart", "Play again"; start line "Arrow keys, WASD, or swipe to swim.";
+       "Restart", "Play again"; start line "Arrow keys, WASD, or swipe to swim." (wider boards only);
        lose line "The Levian tangled itself."; "Segments: <n>";
        board words: weekly line (500 points, approved 10/27) "Weekly leaderboard: the top score at 11:59 PM ET
        every Friday wins 500 points. Then the board resets for a new week."; "Best this week", "Kept on this device.",
@@ -147,6 +162,26 @@ window.HGRunClock = window.HGRunClock || (function () {
 #ma-levian .lv-ov p{margin:0;font-weight:700;font-size:17px;line-height:1.5;max-width:380px}
 #ma-levian .lv-ov p.big{font-family:'Cracked Imperia',Impact,sans-serif;font-weight:400;font-size:clamp(24px,4vw,36px);line-height:1.25;letter-spacing:.04em;text-transform:uppercase;color:#89fbcb}
 #ma-levian .lv-ov p.big.bad{color:#ff4c0f}
+/* the Levian picker on the start screen (Maurice, 2026-12-13: "allow the player to pick their character before they start
+   playing"): his six Levians in a row on the sea's teal (their black fins show on it), the one picked named under them;
+   sized from the board (--bw) so it fits every board, from a 320 px phone's to the desktop's */
+#ma-levian .lv-start{gap:max(12px,calc(12px / var(--gsz,1)));padding:20px;justify-content:safe center;overflow:auto}
+#ma-levian .lv-ov p.lv-pickh{font-size:clamp(22px,calc(var(--bw) * .075),34px)}
+#ma-levian .lv-picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:500px}
+#ma-levian .lv-pick{margin:0;padding:5px 0;border:2px solid rgba(243,234,217,.3);background:#123f4a;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ma-levian .lv-pick img{display:block;height:calc(var(--bw) * .2);width:auto;max-width:100%;object-fit:contain;pointer-events:none}
+#ma-levian .lv-pick:hover,#ma-levian .lv-pick:focus-visible{border-color:#89fbcb;outline:none}
+#ma-levian .lv-pick[aria-pressed="true"]{border-color:#89fbcb;background:#1a5e41;box-shadow:inset 0 0 0 1px #89fbcb}
+#ma-levian .lv-ov p.lv-pname{font-weight:800;font-size:16px;line-height:1.25;letter-spacing:.14em;text-transform:uppercase;color:#89fbcb}
+#ma-levian .lv-ov p.lv-hint{font-size:15px}
+#ma-levian .lv-stage.lv-sm .lv-pickh{display:none}   /* a board under 300 px (a 320 px phone): the row and the name say it */
+/* a phone's board (under 400 px): the start line steps aside (it names keys a phone has none of; the arrow pad under the board
+   and How to play show how to swim), so the frame's Full screen, How to play, and sound buttons fit on the card under Start */
+#ma-levian .lv-stage.lv-ph .lv-hint{display:none}
+#ma-levian .lv-stage.lv-ph .lv-go{padding:12px 28px}
+#ma-levian .lv-stage.lv-ph .lv-ov p.lv-pickh{font-size:20px}
+#ma-levian .lv-stage.lv-ph .lv-pick img{height:calc(var(--bw) * .17)}
+#ma-levian .lv-start .gs-cardbtns{margin-top:0}   /* the card's own 12 px gap spaces it from Start */
 #ma-levian .lv-msg{margin:0;min-height:1.5em;font-weight:700;font-size:16px;line-height:1.5}
 #ma-levian .lv-pad{display:none;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:8px;justify-content:center}
 #ma-levian .lv-pad button{margin:0;padding:0;border:2px solid #f3ead9;background:rgba(15,92,77,.55);color:#fffffe;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center}
@@ -338,7 +373,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     <div class="lv-bar"><span>Segments <b class="lv-len">4</b></span><span>Best <b class="lv-best">0</b></span><button class="lv-btn lv-pause" type="button">Pause</button><button class="lv-btn lv-restart" type="button">Restart</button></div>
     <div class="lv-stage">
       <canvas class="lv-cv" aria-label="The Levian board"></canvas>
-      <div class="lv-ov lv-start"><p>Arrow keys, WASD, or swipe to swim.</p><button class="lv-btn go lv-go" type="button">Start</button></div>
+      <div class="lv-ov lv-start"><p class="big lv-pickh" id="lv-pickh">Pick your Levian</p><div class="lv-picks" role="group" aria-labelledby="lv-pickh"></div><p class="lv-pname" aria-live="polite"></p><p class="lv-hint">Arrow keys, WASD, or swipe to swim.</p><button class="lv-btn go lv-go" type="button">Start</button></div>
       <div class="lv-ov lv-paused" hidden><button class="lv-btn go lv-resume" type="button">Resume</button></div>
       <div class="lv-ov lv-dead" hidden><p class="big bad">The Levian tangled itself.</p><p class="lv-deadlen"></p><p class="lv-streak" hidden></p><p class="lvb-dmsg" role="status"></p><button class="lv-btn go lv-again" type="button">Play again</button>
         <div class="lv-row"><button class="lv-btn lv-save" type="button">Save my card</button><button class="lv-btn lv-copy" type="button">Copy my score</button></div></div>
@@ -365,7 +400,7 @@ window.TrenchXP = window.TrenchXP || (function () {
       <div class="lvb-panel">
         <h2 class="lvb-ph">How to play</h2>
         <ul class="lvb-how">
-          <li>Eat rubies to grow. Each ruby adds 2 segments.</li>
+          <li>Eat the food to grow. Each bite adds 2 segments.</li>
           <li>The edges wrap, so the only danger is your own body.</li>
           <li>Play as often as you like. Your longest Levian this week goes on the weekly board.</li>
         </ul>
@@ -508,11 +543,17 @@ window.TrenchXP = window.TrenchXP || (function () {
   var lenEl=d.querySelector('.lv-len'),msg=d.querySelector('.lv-msg');
   var ov={start:d.querySelector('.lv-start'),paused:d.querySelector('.lv-paused'),dead:d.querySelector('.lv-dead')};
   var rubyImg=new Image();rubyImg.onload=function(){if(body)draw();};rubyImg.src='https://africhmaurice.github.io/site/assets/games/80-ruby.webp';
-  var body,dir,queue,grow,food,state,timer,wait=0,cell,px;   // body[0] is the head; state: ready, run, pause, dead
+  // real food to eat (Maurice, 2026-12-10: 'can we replace the gems with actual food? ... vary them up'): his Adobe Stock food icons,
+  // 98 foods on one sheet (assets/games/80-foods.png, 80 px squares, 12 across); each new bite is a different one from the last few
+  var FOODS=98,foodImg=new Image(),foodRecent=[];foodImg.onload=function(){if(body)draw();};foodImg.src='https://africhmaurice.github.io/site/assets/games/80-foods.png?v=1';
+  function pickFood(){var k,n=0;do{k=Math.floor(Math.random()*FOODS);n++;}while(foodRecent.indexOf(k)>=0&&n<20);foodRecent.push(k);if(foodRecent.length>12)foodRecent.shift();return k;}
+  var body,dir,queue,grow,foods=[],fclock=0,nextFood=0,state,timer,wait=0,cell,px;
+  // several foods at once, one cell each, no ring: a new one every 3 seconds, each gone after 5 (Maurice, 2026-12-10)
+  var FOOD_EVERY=3000,FOOD_LIFE=5000;   // body[0] is the head; state: ready, run, pause, dead
 
   function size(){
     var vw=document.documentElement.clientWidth||window.innerWidth||360,bw=Math.max(G*10,Math.min(560,vw-40));bw=Math.floor(bw/G)*G+4;
-    d.style.setProperty('--bw',bw+'px');px=Math.max(1,window.devicePixelRatio||1);
+    d.style.setProperty('--bw',bw+'px');stage.classList.toggle('lv-sm',bw<300);stage.classList.toggle('lv-ph',bw<400);px=Math.max(1,window.devicePixelRatio||1);
     cell=(bw-4)/G;cv.width=Math.round((bw-4)*px);cv.height=Math.round((bw-4)*px);draw();
   }
   function key(x,y){return y*G+x;}
@@ -521,11 +562,11 @@ window.TrenchXP = window.TrenchXP || (function () {
     var o=occupied(),free=[];for(var y=0;y<G;y++)for(var x=0;x<G;x++){var k=key(x,y);if(!o[k]&&!(extra&&extra[k]))free.push([x,y]);}
     return free.length?free[Math.floor(Math.random()*free.length)]:null;
   }
-  function placeFood(){food=freeCell({});}
+  function placeFood(){var ex={};foods.forEach(function(f){ex[key(f[0],f[1])]=1;});var f=freeCell(ex);if(f){f[2]=pickFood();f[3]=fclock;foods.push(f);}}
   function reset(){
     clearTimeout(timer);
     var y=Math.floor(G/2);body=[];for(var i=0;i<START;i++)body.push([6-i,y]);
-    dir='right';queue=[];grow=0;food=null;placeFood();state='ready';msg.textContent='';RUN=null;
+    dir='right';queue=[];grow=0;foods=[];fclock=0;nextFood=FOOD_EVERY;placeFood();state='ready';msg.textContent='';RUN=null;
     show('start');hud();draw();
   }
   function show(name){Object.keys(ov).forEach(function(k){ov[k].hidden=k!==name;});}
@@ -553,12 +594,16 @@ window.TrenchXP = window.TrenchXP || (function () {
     var tailFree=grow===0;
     for(var i=0;i<body.length-(tailFree?1:0);i++)if(body[i][0]===nx&&body[i][1]===ny){die();return;}
     body.unshift([nx,ny]);
-    if(food&&nx===food[0]&&ny===food[1]){grow+=GROW;if(RUN)RUN.rubies++;placeFood();}
+    fclock+=wait;
+    for(var fi=foods.length-1;fi>=0;fi--)if(foods[fi][0]===nx&&foods[fi][1]===ny){foods.splice(fi,1);grow+=GROW;if(RUN)RUN.rubies++;sfx('crunch',{rate:.95+Math.random()*.12});}
+    foods=foods.filter(function(f){return fclock-f[3]<FOOD_LIFE;});
+    if(fclock>=nextFood||!foods.length){placeFood();nextFood=fclock+FOOD_EVERY;}
     if(grow>0)grow--;else body.pop();
     hud();draw();
     later();
   }
-  function die(){state='dead';clearTimeout(timer);draw();d.querySelector('.lv-deadlen').textContent='Segments: '+body.length;show('dead');
+  function sfx(n,o){try{if(window.MASfx)MASfx.play(n,o);}catch(e){}}   // sound effects (Maurice, 2026-12-09): assets/sfx.js
+  function die(){state='dead';clearTimeout(timer);sfx('lose');draw();d.querySelector('.lv-deadlen').textContent='Segments: '+body.length;show('dead');
     noteWeekBest(body.length);hud();if(RUN){RUN.score=body.length;endRun(RUN,body.length);}}
 
   // ---- drawing: the sea of sky is still a placeholder; the food is a ruby; the serpent is Maurice's art ----
@@ -571,55 +616,72 @@ window.TrenchXP = window.TrenchXP || (function () {
     for(var gi=1;gi<G;gi++){var gp=Math.round(gi*c)+.5;cx.moveTo(gp,0);cx.lineTo(gp,W);cx.moveTo(0,gp);cx.lineTo(W,gp);}cx.stroke();
     cx.strokeStyle='rgba(137,251,203,.10)';cx.lineWidth=Math.max(1,px);
     for(var r=1;r<G;r+=3){cx.beginPath();for(var x=0;x<=W;x+=c/2){var yy=r*c+Math.sin(x/(c*1.6)+r)*c*.18;if(x===0)cx.moveTo(x,yy);else cx.lineTo(x,yy);}cx.stroke();}
-    if(food){var fx=(food[0]+.5)*c,fy=(food[1]+.5)*c;   // a ruby (Maurice 10/26: the Levian eats rubies)
-      // bigger and brighter (Maurice's players, 2026-11-15: 'Levian rubies were small and hard for me to see'): a soft light under it, a
-      // cream ring around it, and the ruby two cells across
-      cx.save();var gl=cx.createRadialGradient(fx,fy,0,fx,fy,c*1.3);gl.addColorStop(0,'rgba(255,236,200,.7)');gl.addColorStop(1,'rgba(255,236,200,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(fx,fy,c*1.3,0,Math.PI*2);cx.fill();
-      cx.strokeStyle='rgba(255,255,254,.9)';cx.lineWidth=Math.max(1.5,c*.08);cx.beginPath();cx.arc(fx,fy,c*1.02,0,Math.PI*2);cx.stroke();cx.restore();
-      if(rubyImg.complete&&rubyImg.naturalWidth){var rw=c*2.1,rh=rw*rubyImg.naturalHeight/rubyImg.naturalWidth;cx.save();cx.shadowColor='rgba(255,255,254,.85)';cx.shadowBlur=c*.35;cx.drawImage(rubyImg,fx-rw/2,fy-rh/2,rw,rh);cx.restore();}
-      else{cx.fillStyle='#c1330a';cx.beginPath();cx.moveTo(fx,fy-c*.3);cx.lineTo(fx+c*.3,fy);cx.lineTo(fx,fy+c*.3);cx.lineTo(fx-c*.3,fy);cx.closePath();cx.fill();}}
+    foods.forEach(function(food){var fx=(food[0]+.5)*c,fy=(food[1]+.5)*c,age=fclock-food[3];
+      cx.save();if(age>FOOD_LIFE-1000)cx.globalAlpha=Math.floor(age/200)%2?.35:1;   // blinks in its last second
+      if(foodImg.complete&&foodImg.naturalWidth&&food[2]!=null){var fw=c,fk=food[2];cx.drawImage(foodImg,(fk%12)*80,Math.floor(fk/12)*80,80,80,fx-fw/2,fy-fw/2,fw,fw);}
+      else{cx.fillStyle='#c1330a';cx.beginPath();cx.moveTo(fx,fy-c*.3);cx.lineTo(fx+c*.3,fy);cx.lineTo(fx,fy+c*.3);cx.lineTo(fx-c*.3,fy);cx.closePath();cx.fill();}
+      cx.restore();});
     drawSerpent(c,W);
   }
 
-  // ---- the serpent: Maurice's head, body segment, and tail (all drawn facing up) ----
-  // Sizes are in body widths: the body segment is 1.144 long; the head is 1.819 wide (horns) and 2.628 long, its neck
-  // about as wide as a segment; the tail is 1 wide and 1.560 long.
+  // ---- the serpent: Maurice's head, body section, and tail (all drawn facing up) ----
+  // His six Levians (Maurice, 2026-12-13: "add the 6 new levians as all the levian options for the game", named "from top
+  // left to bottom right, Chute, Socks, Bella, Hagas, Tolo, Fred"), cut on his own black lines. Sizes are in body widths:
+  // a section is 2.027 long, its top and bottom lines 1.995 apart (PITCH), so one section fills one cell and neighbors
+  // overlap by exactly one line (LINE); all six share the section's measures. Each head carries the same neck line, its
+  // center NECK below the head's top; each tail starts on that line (TAILC).
   function img(n){var i=new Image();i.onload=draw;i.src='https://africhmaurice.github.io/site/assets/games/145-'+n+'.webp';return i;}
-  var ART={head:img('head'),body:img('body'),tail:img('tail')};
-  var BW=.92,SEG=1.144,HEAD=[1.819,2.628],TAIL=1.56,SNOUT=.22;   // BW: body width in cells; SNOUT: how far the snout passes the head cell
+  var LVS={chute:{name:'Chute',HEAD:[2.5114,3.7519],NECK:2.2017,TAIL:[2.4621,2.4205]},socks:{name:'Socks',HEAD:[2.5114,3.7519],NECK:2.2017,TAIL:[2.4621,2.1932]},
+    bella:{name:'Bella',HEAD:[3.0985,3.7652],NECK:2.215,TAIL:[2.4621,2.4205]},hagas:{name:'Hagas',HEAD:[2.3561,3.7652],NECK:2.2017,TAIL:[2.5,2.4205]},
+    tolo:{name:'Tolo',HEAD:[2.3939,3.7102],NECK:2.16,TAIL:[2.4621,2.4205]},fred:{name:'Fred',HEAD:[2.3561,3.7519],NECK:2.2017,TAIL:[2.4621,2.4242]}};
+  var LVORDER=['chute','socks','bella','hagas','tolo','fred'],PICK='thLevian:pick',ARTS={},LVK,ART,HEAD,NECK,TAIL;
+  var SEG=2.0265,PITCH=1.9948,BW=1/PITCH,TAILC=.0185,LINE=.0369;   // BW: body width in cells
+  // the picked one's pieces load when it's picked (the last pick's with the page), so a phone fetches one Levian, not six
+  function useLevian(k){if(!LVS[k])k='chute';LVK=k;var L=LVS[k];HEAD=L.HEAD;NECK=L.NECK;TAIL=L.TAIL;
+    ART=ARTS[k]||(ARTS[k]={head:img(k+'-head'),body:img(k+'-body'),tail:img(k+'-tail')});paintPicks();draw();}
   function ready(i){return i.complete&&i.naturalWidth>0;}
   function step(a,b){var x=a[0]-b[0],y=a[1]-b[1];if(x>1)x=-1;if(x<-1)x=1;if(y>1)y=-1;if(y<-1)y=1;return[x,y];}   // from b to a, across a wrapped edge too
   function ang(v){return Math.atan2(v[0],-v[1]);}
   // draws a piece centered at (x,y), turned by a, and again on the far side of any board edge it pokes well past
   // (a sliver of overlap past the edge is left off, so it does not show as a stray line on the far side)
-  function piece(im,x,y,a,w,h,W){
+  // clip: a polygon [x,y, x,y, ...] in the piece's own turned frame that it is cut to; miter: draws the black line of a turn
+  function piece(im,x,y,a,w,h,W,clip,miter){
     var co=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a)),rx=co*w/2+si*h/2,ry=si*w/2+co*h/2,m=W/G*.12;
     [-W,0,W].forEach(function(ox){if(x+ox+rx<m||x+ox-rx>W-m)return;
       [-W,0,W].forEach(function(oy){if(y+oy+ry<m||y+oy-ry>W-m)return;
         cx.setTransform(1,0,0,1,x+ox,y+oy);cx.rotate(a);
+        if(clip){cx.save();cx.beginPath();cx.moveTo(clip[0],clip[1]);for(var k=2;k<clip.length;k+=2)cx.lineTo(clip[k],clip[k+1]);cx.closePath();cx.clip();}
         if(ready(im))cx.drawImage(im,-w/2,-h/2,w,h);else{cx.fillStyle='#268e62';cx.fillRect(-w/2,-h/2,w,h);}
+        if(clip)cx.restore();
+        if(miter){var e=w*.4924;cx.strokeStyle='#000';cx.lineWidth=Math.max(1,LINE*w);cx.beginPath();cx.moveTo(-e,miter*e);cx.lineTo(e,-miter*e);cx.stroke();}
       });});
     cx.setTransform(1,0,0,1,0,0);
   }
   function drawSerpent(c,W){
     var n=body.length,bw=BW*c,i,s,v;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
-    var tv=n>1?step(body[n-2],body[n-1]):DIR[dir],tb=TAIL*bw/2-c/2-c*.03;   // the tail's base meets the next segment; its tip points away
-    s=body[n-1];piece(ART.tail,(s[0]+.5)*c-tv[0]*tb,(s[1]+.5)*c-tv[1]*tb,ang(tv),bw,TAIL*bw,W);
+    // the tail: its top line on the edge it shares with the last section, its fins trailing away
+    var tv=n>1?step(body[n-2],body[n-1]):DIR[dir],to=c/2+TAILC*bw-TAIL[1]*bw/2;
+    s=body[n-1];piece(ART.tail,(s[0]+.5)*c+tv[0]*to,(s[1]+.5)*c+tv[1]*to,ang(tv),TAIL[0]*bw,TAIL[1]*bw,W);
+    var len=SEG*bw,w=bw/2+1,lh=len/2+1;
     for(i=n-2;i>=1;i--){
-      s=body[i];var vin=step(s,body[i+1]),vout=step(body[i-1],s),bend=vin[0]!==vout[0]||vin[1]!==vout[1];
-      // straight: a segment a touch longer than its cell so the ends overlap; bend: a square that fills the cell
-      var len=Math.max(SEG*bw,c*1.04),wid=bend?len:bw;
-      piece(ART.body,(s[0]+.5)*c,(s[1]+.5)*c,ang(vin),wid,len,W);
+      s=body[i];var vin=step(s,body[i+1]),vout=step(body[i-1],s),x=(s[0]+.5)*c,y=(s[1]+.5)*c;
+      if(vin[0]===vout[0]&&vin[1]===vout[1]){piece(ART.body,x,y,ang(vin),bw,len,W);continue;}
+      // a turn: the back half of a section on the way in and the front half on the way out, mitered corner to corner
+      // like a picture frame (the first half reaches a pixel past the miter, so no seam shows), with his black line on it
+      var t=vin[0]*vout[1]-vin[1]*vout[0];   // 1 turning right, -1 turning left
+      piece(ART.body,x,y,ang(vin),bw,len,W,[-w,lh,w,lh,w,t*w-1,-w,-t*w-1]);
+      piece(ART.body,x,y,ang(vout),bw,len,W,[-w,-lh,w,-lh,w,-t*w,-w,t*w],t);
     }
     var h=body[0];v=n>1?step(h,body[1]):DIR[dir];
-    var hw=HEAD[0]*bw,hl=HEAD[1]*bw,off=c/2+SNOUT*c-hl/2;  // the snout sits just past the front of the head cell
-    piece(ART.head,(h[0]+.5)*c+v[0]*off,(h[1]+.5)*c+v[1]*off,ang(v),hw,hl,W);
+    var off=NECK*bw-c/2-HEAD[1]*bw/2;   // the neck line on the edge it shares with the first section, as in his drawing
+    piece(ART.head,(h[0]+.5)*c+v[0]*off,(h[1]+.5)*c+v[1]*off,ang(v),HEAD[0]*bw,HEAD[1]*bw,W);
   }
 
   // ---- input ----
   var KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',W:'up',s:'down',S:'down',a:'left',A:'left',d:'right',D:'right'};
   document.addEventListener('keydown',function(e){
     if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    if(e.target&&e.target.closest&&e.target.closest('.lv-pick')&&(e.key===' '||e.key==='Enter'))return;   // Space or Enter on a Levian picks it
     var r=d.getBoundingClientRect();if(r.bottom<0||r.top>window.innerHeight)return;   // only while the game is on screen
     if(KEYS[e.key]){e.preventDefault();turn(KEYS[e.key]);return;}
     if(e.key===' '||e.key==='p'||e.key==='P'){if(state==='run'){e.preventDefault();pause();}else if(state==='pause'||state==='ready'){e.preventDefault();start();}}
@@ -636,6 +698,14 @@ window.TrenchXP = window.TrenchXP || (function () {
     b.addEventListener('pointerdown',function(e){e.preventDefault();turn(b.dataset.d);});
   });
   d.querySelector('.lv-go').onclick=start;
+  // the picker (Maurice, 2026-12-13): a tap picks one (kept on this device); Start, a swipe, or an arrow key swims
+  var picks=d.querySelector('.lv-picks'),pname=d.querySelector('.lv-pname');
+  LVORDER.forEach(function(k){var b=document.createElement('button'),im=document.createElement('img');b.type='button';b.className='lv-pick';b.dataset.lv=k;
+    b.title=LVS[k].name;b.setAttribute('aria-label',LVS[k].name);im.alt='';im.width=169;im.height=360;im.decoding='async';
+    im.src='https://africhmaurice.github.io/site/assets/games/145-pick-'+k+'.webp';b.appendChild(im);
+    b.addEventListener('click',function(){if(state!=='ready'||k===LVK)return;useLevian(k);storeJ(PICK,k);sfx('softclick',{vol:.5});});picks.appendChild(b);});
+  function paintPicks(){Array.prototype.forEach.call(picks.children,function(b){b.setAttribute('aria-pressed',String(b.dataset.lv===LVK));});pname.textContent=LVS[LVK].name;}
+  useLevian(loadJ(PICK,'chute'));
   d.querySelector('.lv-resume').onclick=start;
   d.querySelector('.lv-again').onclick=function(){reset();start();};
   d.querySelector('.lv-restart').onclick=function(){reset();};
@@ -649,8 +719,8 @@ window.TrenchXP = window.TrenchXP || (function () {
   var SITE='mauriceafrich.com/the-levian-30527';
   // the card's own copies of his art, loaded crossOrigin so the finished canvas can be saved
   // (loaded on the first Save, so the game itself never fetches them)
-  var CARDART={},cardArtP=null;
-  function loadCardArt(){if(!cardArtP)cardArtP=Promise.all(['head','body','tail'].map(function(n){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=i.onerror=res;setTimeout(res,5000);i.src='https://africhmaurice.github.io/site/assets/games/145-'+n+'.webp';CARDART[n]=i;});}));return cardArtP;}
+  var CARDART={},cardArtP={};   // per Levian: the one picked
+  function loadCardArt(){var k=LVK,A=CARDART[k]||(CARDART[k]={});if(!cardArtP[k])cardArtP[k]=Promise.all(['head','body','tail'].map(function(n){return new Promise(function(res){var i=new Image();i.crossOrigin='anonymous';i.onload=i.onerror=res;setTimeout(res,5000);i.src='https://africhmaurice.github.io/site/assets/games/145-'+k+'-'+n+'.webp';A[n]=i;});}));return cardArtP[k];}
   // start fetching it as soon as the tangled screen shows, so a phone's share sheet opens straight from the tap
   new MutationObserver(function(){if(!ov.dead.hidden){loadCardArt();lookStreak();}}).observe(ov.dead,{attributes:true,attributeFilter:['hidden']});
   // Streaks (Maurice, 2026-11-09): days in a row this player has played, counted back through every day they've played;
@@ -677,15 +747,17 @@ window.TrenchXP = window.TrenchXP || (function () {
     x.fillStyle='#607667';x.font='800 22px Almarai, sans-serif';x.fillText("CELLO'S GATE",80,122);
     if(STREAK){x.textAlign='right';x.fillStyle='#3adb97';x.font='800 30px Almarai, sans-serif';fit(x,STREAK+'-DAY STREAK',1120,124,340);x.textAlign='left';}
     x.fillStyle='#fffffe';x.font='84px "Cracked Imperia", cursive';fit(x,'THE LEVIAN',80,236,620);
-    x.font='700 26px Almarai, sans-serif';fit(x,'RUBIES '+fmtN(rubies())+'  ·  BEST THIS WEEK '+fmtN(Math.max(weekBest(),segs())),80,300,620);
+    x.font='700 26px Almarai, sans-serif';fit(x,'BITES '+fmtN(rubies())+'  ·  BEST THIS WEEK '+fmtN(Math.max(weekBest(),segs())),80,300,620);
     x.fillStyle='#607667';x.fillText('WEEK ENDING '+new Date(weekId()+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric'}).toUpperCase(),80,342);
-    // a small Levian swimming right: tail, four segments, head (all his pieces are drawn facing up, so each turns a quarter)
-    if(art&&ready(CARDART.head)&&ready(CARDART.body)&&ready(CARDART.tail)){
-      var bw=46,cy=440,put=function(im,cx,w,h){x.save();x.translate(cx,cy);x.rotate(Math.PI/2);x.drawImage(im,-w/2,-h/2,w,h);x.restore();};
-      var tl=TAIL*bw,sl=SEG*bw,hl=HEAD[1]*bw,hw=HEAD[0]*bw,px0=80+tl;
-      put(CARDART.tail,80+tl/2,bw,tl);
-      for(var i=0;i<4;i++)put(CARDART.body,px0+sl*.94*(i+.5),bw,sl);
-      put(CARDART.head,px0+sl*.94*4+hl/2-bw*.35,hw,hl);
+    // a small Levian swimming right: tail, four sections, head (all his pieces are drawn facing up, so each turns a quarter),
+    // joined on his black lines as in the game
+    var CA=CARDART[LVK]||{};
+    if(art&&CA.head&&ready(CA.head)&&ready(CA.body)&&ready(CA.tail)){
+      var bw=46,cy=440,p=PITCH*bw,put=function(im,cx,w,h){x.save();x.translate(cx,cy);x.rotate(Math.PI/2);x.drawImage(im,-w/2,-h/2,w,h);x.restore();};
+      var b0=80+(TAIL[1]-TAILC)*bw;   // the tail's top line; the tail's fins start at x 80
+      put(CA.tail,80+TAIL[1]*bw/2,TAIL[0]*bw,TAIL[1]*bw);
+      for(var i=0;i<4;i++)put(CA.body,b0+p*(i+.5),bw,SEG*bw);
+      put(CA.head,b0+4*p+NECK*bw-HEAD[1]*bw/2,HEAD[0]*bw,HEAD[1]*bw);
     }
     x.textAlign='center';x.fillStyle='#fffffe';x.font='800 26px Almarai, sans-serif';x.fillText('SEGMENTS',930,196);
     x.fillStyle='#3adb97';x.font='800 150px Almarai, sans-serif';fit(x,fmtN(segs()),930,360,380);
@@ -709,13 +781,14 @@ window.TrenchXP = window.TrenchXP || (function () {
   });
 
   if(/^(|localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]test=1(&|$)/.test(location.search))window.__levian={
-    state:function(){return{len:body.length,head:body[0].slice(),dir:dir,food:food&&food.slice(),state:state,body:body.map(function(s){return s.slice();})};},
+    state:function(){return{len:body.length,head:body[0].slice(),dir:dir,food:foods[0]&&foods[0].slice(),foods:foods.map(function(f){return f.slice();}),clock:fclock,state:state,body:body.map(function(s){return s.slice();})};},
     // lays the Levian out in rows from the bottom (tail first), head on the top row swimming along it
     setLength:function(n){var b=[];for(var i=0;i<n;i++){var row=Math.floor(i/G),col=i%G;b.push([row%2?G-1-col:col,G-1-row]);}
       b.reverse();body=b;var row=Math.floor((n-1)/G);dir=row%2?'left':'right';queue=[];grow=0;placeFood();hud();draw();},
-    putFood:function(x,y){food=[x,y];draw();},
+    putFood:function(x,y){foods=[[x,y,0,fclock]];draw();},
     run:function(){return RUN&&{ticket:RUN.ticket,rubies:RUN.rubies,ms:RUN.ms,chest:RUN.chest,offline:RUN.offline};},
-    turns:function(a){queue=a.slice();}
+    turns:function(a){queue=a.slice();},
+    pick:function(k){useLevian(k);storeJ(PICK,k);},levian:function(){return LVK;}
   };
 })();
 </script>

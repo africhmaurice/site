@@ -617,6 +617,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   </section>
 </div>
 
+<script src="https://africhmaurice.github.io/site/assets/sfx.js?v=8"></script>
 <script>
 (function () {
   var DATA = {"_help":"Chapter 25 (Maurice 2026-11-27): Scarlett is dead and buried; the crew beat Paraxis. Two rolls: loot the First Guardian’s body (how well the looting goes, what they find) and investigate the Sword Platform. One roll per die drawn at random from the sealed votes (Maurice and qa-test left out). Red in the color rotation after green. 0 points, 1,000 Trench XP via advXp_. Name, wording, and dates are my DRAFT; opens on his push, 24 hours.","key":"loot_vote","points":0,"opens":"2026-11-29T21:45:00Z","closes":"2026-11-30T22:00:00Z","title":["What the","Guardian Left"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"Scarlett is buried on the Sword Platform, and Paraxis, the First Guardian, lies dead beside the blade.\n\nRoll to loot the First Guardian’s body and see what the crew finds, then roll to investigate the Sword Platform. One roll for each gets drawn at random from everyone’s rolls.","reward":{"big":"1,000 XP","note":"Add your Discord username when you seal, and the XP lands in the Trench Discord.","who":"Fill this in once, so your roll is saved under your name."},"tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY ROLLS","draw":true,"onAdventure":true,"badge":["#c53200","#912501","#f3d9c9"],"hoursNote":"24 hours","questions":[{"kind":"rolls","tiers":["","","","",""],"id":"loot","kicker":"THE FIRST GUARDIAN","title":"Loot the Guardian","text":"Paraxis guarded this place for a very long time. Roll for how well the looting goes and what the crew finds on its body.","items":[["loot","Loot the First Guardian"]],"resultText":"One roll was drawn at random from everyone’s rolls."},{"kind":"rolls","tiers":["","","","",""],"id":"platform","kicker":"THE SWORD PLATFORM","title":"Investigate the platform","text":"With the guardian gone, the crew can finally take a close look at the platform and the sword. Roll for what they find.","items":[["platform","Investigate the Sword Platform"]],"resultText":"One roll was drawn at random from everyone’s rolls."}],"resultsLive":true,"results":{"key":"loot_vote","sealed":18,"draws":[{"id":"loot","name":"Loot the First Guardian","roll":14,"by":"@jay.Rodriguez.621","from":18},{"id":"platform","name":"Investigate the Sword Platform","roll":5,"by":"@lauren.e.books","from":18}],"picks":[],"outcomes":{},"story":"The looting roll came up a 14. Paraxis was burned beyond recognition in the fight and subsequent fiery blast of his mechsuit, so the crew learns nothing about the man inside. He did carry a revolver and a vibroblade, both of which still work.\n\nBut he also carried a map of the island in a sealed, protective compartment. It marks the control centers that project the shielding and camouflage over De’gaté, and the crew has to find every one of them to bring it down. It also marks the locations of five crashed airships on the island (which the crew may need to visit to find the airship part that the captain requested).\n\nThere are medpacks as well, one for each of them, so Rune, Hale, and Sparrow each have one again.\n\nThe platform roll came up a 5, so the crew steps onto the platform without a thought. The moment all three of them reach the center, ten electric pylons burst out of the ground around the platform and start to hum.","storyTitle":"The Sword Platform Fights Back","lede":"The rolls are in! 18 frens rolled for what the First Guardian left behind.","afterNote":"Battle commences!","next":["NEXT: FIGHT THE PYLONS","https://www.mauriceafrich.com/the-sword-platform"]}};
@@ -651,7 +652,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var muted = false;
-    try { muted = localStorage.getItem('thDice:muted') === '1'; } catch (e) {}
+    try { muted = localStorage.getItem('thDice:muted') === '1' || localStorage.getItem('ma-sfx-off') === '1'; } catch (e) {}
 
     var LAB = {}, MATS = {};   // per-die face labels, and materials by label set
 
@@ -794,21 +795,15 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       if (ctx.state === 'suspended') ctx.resume();
       return ctx;
     }
+    // Maurice's sound effects (2026-12-09): his metal dice sound, once per throw, in place of the made-up clacks. A throw's
+    // bounces come in a burst, so a clack plays the sound only after a quiet moment; the light ticks of a die shaken in its card
+    // while the sheet answers play nothing. The page's Sound switch turns every sound on the page on or off.
+    function sfx(n, o) { if (muted) return; try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
+    var rattleAt = 0;
     function clack(vol) {
-      var a = audio(); if (!a) return;
-      var t = a.currentTime, len = Math.floor(a.sampleRate * 0.045), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5);
-      var src = a.createBufferSource(); src.buffer = buf;
-      var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random() * 2200; bp.Q.value = 3;
-      var g = a.createGain(); g.gain.value = vol;
-      src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t);
-      var o = a.createOscillator(), og = a.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(380 + Math.random() * 300, t);
-      o.frequency.exponentialRampToValueAtTime(160, t + 0.07);
-      og.gain.setValueAtTime(vol * 0.7, t);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-      o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 0.1);
+      if (muted || !(vol >= 0.12)) return;
+      var now = Date.now(), quiet = now - rattleAt > 1200; rattleAt = now;
+      if (quiet) sfx('dice', { gap: 0 });
     }
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
@@ -1100,7 +1095,8 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       },
       stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
-      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
+      sfx: sfx,
+      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} try { if (window.MASfx) MASfx.setOff(muted); else localStorage.setItem('ma-sfx-off', muted ? '1' : '0'); } catch (e) {} }
     };
   })();
   var dieEls = {};
@@ -1519,7 +1515,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     btn.disabled = true; btn.textContent = 'SEALING...'; msg.textContent = '';
     send(payload, function (res) {
       if (res && res.ok) {
-        S.sealed = true; store(STORE, S);
+        S.sealed = true; store(STORE, S); try { Dice.sfx('coin'); } catch (e) {}
         if (res.count && !DATA.raft) $('rc-count').textContent = fmt(res.count);
         // the raft rolls pay nothing themselves: the pieces already paid 20 each (a fren asked about '0 points', 2026-10-07)
         // the rope rolls (chapter 14) pay nothing themselves either: the strands paid 20 each
@@ -1540,7 +1536,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     });
   };
 
-  function paintSound() { $('rc-sound').textContent = 'DICE SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
+  function paintSound() { $('rc-sound').textContent = 'SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
   $('rc-sound').onclick = function () { Dice.setMuted(!Dice.muted()); paintSound(); };
   paintSound();
   if (PREVIEW) {

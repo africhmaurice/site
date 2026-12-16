@@ -610,6 +610,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   </section>
 </div>
 
+<script src="https://africhmaurice.github.io/site/assets/sfx.js?v=8"></script>
 <script>
 (function () {
   var DATA = {"_help":"The Captain’s Request, chapter 18 vote (Maurice 2026-11-03): after the search. Hearing and perception for the crew, Hale with advantage; how they proceed; one secret d100.","key":"request_vote","points":100,"opens":"2026-11-04T03:20:00Z","closes":"2026-11-05T04:45:00Z","title":["The Captain’s","Request"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"The EMP and the island’s aerial defense systems are down, and there are no guards in the building. The Captain’s transmission says the Second Wind’s propulsion engines are fried, and he needs an electromagnetic coil conductor to get her flying again.\n\nRoll hearing and perception for each of the crew, with advantage for Hale, choose how they want to proceed, and roll one secret die.","tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY VOTE","draw":true,"onAdventure":true,"badge":["#607667","#213226","#d4e4d9"],"hoursNote":"25 hours","questions":[{"kind":"rolls","tiers":["","","","",""],"id":"hearing","kicker":"THE CREW","title":"Hearing and perception","text":"Roll for each of the crew. Hale has advantage: roll both dice, and the higher one counts.","items":[["hear_rune","Rune Overclock · Techtailor"],["hear_sparrow","Sparrow Zipmeister · Intangible"],["hear_hale","Hale · Crest Knight"],["hear_hale_2","Hale (Advantage)"]],"pairs":{"hear_hale":"hear_hale_2"},"resultText":"One roll was drawn at random from everyone’s rolls for each die. Hale gets the higher of his two."},{"id":"proceed","kind":"pick","kicker":"THE CREW","title":"How do they want to proceed?","text":"Majority rules.","options":[["Head to the sword",""],["Head north to the cave",""],["Head back to the captain",""],["Head south to the cave",""],["Continue searching for Scarlett",""]]},{"kind":"rolls","tiers":["","","","",""],"id":"secret","kicker":"SECRET ROLL","title":"The secret roll","text":"Roll the D100. What it’s for stays a secret.","sides":100,"items":[["secret_d100","Secret Roll"]],"resultText":"One roll was drawn at random from everyone’s rolls."}],"results":{"key":"request_vote","sealed":18,"draws":[{"id":"hear_rune","name":"Rune Overclock · Techtailor","roll":15,"by":"@jordanbivs","from":18},{"id":"hear_sparrow","name":"Sparrow Zipmeister · Intangible","roll":3,"by":"@chris.varen","from":18},{"id":"hear_hale","name":"Hale · Crest Knight","roll":18,"by":"@topherdauthor","from":18},{"id":"hear_hale_2","name":"Hale (Advantage)","roll":14,"by":"@tylers_bookshelf","from":18},{"id":"secret_d100","name":"Secret Roll","roll":35,"by":"@jay.Rodriguez.621","from":18}],"picks":[{"id":"proceed","name":"How do they want to proceed?","counts":{"Head to the sword":6,"Head north to the cave":3,"Head back to the captain":2,"Head south to the cave":0,"Continue searching for Scarlett":7},"winner":"Continue searching for Scarlett","tie":null}],"outcomes":{},"story":"The frens chose to keep searching for Scarlett, so Rune, Sparrow, and Hale head south.","storyTitle":"What Happens","lede":"The rolls are in! 18 frens rolled for what the crew hears, and voted on how they proceed.","afterNote":"What happens next?","next":["NEXT: SAVING SCARLETT","https://www.mauriceafrich.com/saving-scarlett"]},"resultsLive":true};
@@ -644,7 +645,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var muted = false;
-    try { muted = localStorage.getItem('thDice:muted') === '1'; } catch (e) {}
+    try { muted = localStorage.getItem('thDice:muted') === '1' || localStorage.getItem('ma-sfx-off') === '1'; } catch (e) {}
 
     var LAB = {}, MATS = {};   // per-die face labels, and materials by label set
 
@@ -787,21 +788,15 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       if (ctx.state === 'suspended') ctx.resume();
       return ctx;
     }
+    // Maurice's sound effects (2026-12-09): his metal dice sound, once per throw, in place of the made-up clacks. A throw's
+    // bounces come in a burst, so a clack plays the sound only after a quiet moment; the light ticks of a die shaken in its card
+    // while the sheet answers play nothing. The page's Sound switch turns every sound on the page on or off.
+    function sfx(n, o) { if (muted) return; try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
+    var rattleAt = 0;
     function clack(vol) {
-      var a = audio(); if (!a) return;
-      var t = a.currentTime, len = Math.floor(a.sampleRate * 0.045), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 5);
-      var src = a.createBufferSource(); src.buffer = buf;
-      var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400 + Math.random() * 2200; bp.Q.value = 3;
-      var g = a.createGain(); g.gain.value = vol;
-      src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(t);
-      var o = a.createOscillator(), og = a.createGain();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(380 + Math.random() * 300, t);
-      o.frequency.exponentialRampToValueAtTime(160, t + 0.07);
-      og.gain.setValueAtTime(vol * 0.7, t);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-      o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 0.1);
+      if (muted || !(vol >= 0.12)) return;
+      var now = Date.now(), quiet = now - rattleAt > 1200; rattleAt = now;
+      if (quiet) sfx('dice', { gap: 0 });
     }
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
@@ -1093,7 +1088,8 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       },
       stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
-      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
+      sfx: sfx,
+      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} try { if (window.MASfx) MASfx.setOff(muted); else localStorage.setItem('ma-sfx-off', muted ? '1' : '0'); } catch (e) {} }
     };
   })();
   var dieEls = {};
@@ -1441,7 +1437,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     btn.disabled = true; btn.textContent = 'SEALING...'; msg.textContent = '';
     send(payload, function (res) {
       if (res && res.ok) {
-        S.sealed = true; store(STORE, S);
+        S.sealed = true; store(STORE, S); try { Dice.sfx('coin'); } catch (e) {}
         if (res.count && !DATA.raft) $('rc-count').textContent = fmt(res.count);
         // the raft rolls pay nothing themselves: the pieces already paid 20 each (a fren asked about '0 points', 2026-10-07)
         // the rope rolls (chapter 14) pay nothing themselves either: the strands paid 20 each
@@ -1458,7 +1454,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     });
   };
 
-  function paintSound() { $('rc-sound').textContent = 'DICE SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
+  function paintSound() { $('rc-sound').textContent = 'SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('rc-sound').setAttribute('aria-pressed', !Dice.muted()); }
   $('rc-sound').onclick = function () { Dice.setMuted(!Dice.muted()); paintSound(); };
   paintSound();
   if (PREVIEW) {

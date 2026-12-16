@@ -324,6 +324,7 @@
     <p class="msg" id="px-bank4-msg"></p>
   </section>
 </div></div>
+<script src="https://africhmaurice.github.io/site/assets/sfx.js?v=8"></script>
 <script>
 (function () {
   var DATA = {"key":"paraxis_vote","opens":"2026-11-14T04:10:00Z","closes":"2026-11-15T22:00:00Z","lede":"The first guardian stands between the crew and the stone. Every fren fights Paraxis once: flip the crest coin, take the crew's turns, and see who is still standing at the end.","storyKick":"LAST TIME","storyTitle":"At the Sword","story":"The frens sent the crew to the sword, and the walk was an easy one. No beasts, no traps, no surprises. Just a quiet path down the valley to a platform with a sword carved into its face. And as they approach, something rises up from the center of the platform.\n\nA mech, huge and whirring with mechanical brilliance, and with that mech, a man. He looks down at the crew as if they're late for an appointment.\n\nMeet Paraxis. The first of three guardians.","coin":{"crest":"https://africhmaurice.github.io/site/assets/paraxis/crest-coin-crest.webp","swords":"https://africhmaurice.github.io/site/assets/paraxis/crest-coin-swords.webp"},"audio":{"label":"LISTEN: GARY FURLONG AS PARAXIS","src":"https://africhmaurice.github.io/site/assets/audio/guardians-2-paraxis.m4a"},"icons":{"rune":"https://africhmaurice.github.io/site/assets/paraxis/icon-rune.webp","sparrow":"https://africhmaurice.github.io/site/assets/paraxis/icon-sparrow.webp","hale":"https://africhmaurice.github.io/site/assets/paraxis/icon-hale.webp","scarlett":"https://africhmaurice.github.io/site/assets/paraxis/icon-scarlett.webp"}};
@@ -354,7 +355,7 @@
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var muted = false;
-    try { muted = localStorage.getItem('thDice:muted') === '1'; } catch (e) {}
+    try { muted = localStorage.getItem('thDice:muted') === '1' || localStorage.getItem('ma-sfx-off') === '1'; } catch (e) {}
 
     function load() {
       if (T) return Promise.resolve(T);
@@ -498,32 +499,15 @@
       ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { removeEventListener(ev, arm, true); });
     }
     ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { addEventListener(ev, arm, true); });
+    // Maurice's sound effects (2026-12-09): his metal dice sound, once per throw, in place of the made-up clacks. A throw's
+    // bounces come in a burst, so a clack plays the sound only after a quiet moment; the light ticks of a die shaken in its card
+    // while the sheet answers play nothing. The page's Sound switch turns every sound on the page on or off.
+    function sfx(n, o) { if (muted) return; try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
+    var rattleAt = 0;
     function clack(vol) {
-      var a = audio(); if (!a) return;
-      try {
-        var t = a.currentTime + 0.004, lvl = 0.2 * Math.max(0.35, Math.min(1, (vol == null ? 0.3 : vol) / 0.5));
-        var dur = 0.03 + Math.random() * 0.025, len = Math.ceil(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
-        for (var i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
-        var out = a.createGain(); out.gain.value = lvl; out.connect(a.destination);
-        var src = a.createBufferSource(); src.buffer = buf; src.playbackRate.value = 0.9 + Math.random() * 0.2;
-        var hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800 + Math.random() * 800;
-        var cg = a.createGain(); cg.gain.value = 0.5;
-        src.connect(hp); hp.connect(cg); cg.connect(out);
-        var bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100 + Math.random() * 700; bp.Q.value = 9;
-        var bg = a.createGain(); bg.gain.value = 3;
-        src.connect(bp); bp.connect(bg); bg.connect(out);
-        var w = a.createOscillator(), wg = a.createGain(), wf = 700 + Math.random() * 300;
-        w.type = 'triangle'; w.frequency.setValueAtTime(wf, t); w.frequency.exponentialRampToValueAtTime(wf * 0.85, t + 0.05);
-        wg.gain.setValueAtTime(0.0001, t); wg.gain.exponentialRampToValueAtTime(0.22, t + 0.003); wg.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-        w.connect(wg); wg.connect(out); w.start(t); w.stop(t + 0.06);
-        var o = a.createOscillator(), og = a.createGain(), f = 2400 + Math.random() * 900;
-        o.type = 'sine';
-        o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.8, t + 0.03);
-        og.gain.setValueAtTime(0.0001, t); og.gain.exponentialRampToValueAtTime(0.18, t + 0.002); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
-        o.connect(og); og.connect(out); o.start(t); o.stop(t + 0.05);
-        src.start(t); src.stop(t + dur + 0.01);
-        setTimeout(function () { try { out.disconnect(); } catch (e) {} }, 300);
-      } catch (e) {}
+      if (muted || !(vol >= 0.12)) return;
+      var now = Date.now(), quiet = now - rattleAt > 1200; rattleAt = now;
+      if (quiet) sfx('dice', { gap: 0 });
     }
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
@@ -820,7 +804,8 @@
       clack: function (v) { clack(v); },
       stop: function (id) { dropThrow(id); var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(idle()); draw(d); },
       muted: function () { return muted; },
-      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} }
+      sfx: sfx,
+      setMuted: function (m) { muted = !!m; try { localStorage.setItem('thDice:muted', muted ? '1' : '0'); } catch (e) {} try { if (window.MASfx) MASfx.setOff(muted); else localStorage.setItem('ma-sfx-off', muted ? '1' : '0'); } catch (e) {} }
     };
   })();
 
@@ -1212,9 +1197,9 @@
         if (e.t === 'coin') return fast ? null : flip(e.coin);
         if (e.t === 'atk') {
           var line = NAMES[e.who] + ' rolls ' + e.roll + (e.crit ? '. A natural 20! ' + NAMES[e.who] + ' hits twice, for ' + e.dmg + '.' : e.hit ? ' and hits Paraxis for ' + e.dmg + '.' : e.fumble ? '. A 1! ' + NAMES[e.who] + ' takes a hit' + (e.hp <= 0 ? ' and is down.' : ' and has ' + e.hp + ' left.') : '. A miss.');
-          return (fast || landed ? Promise.resolve() : cardDie(e.who, e.roll)).then(function () { markRes(e.who, e.crit ? 'HIT TWICE' : e.hit ? 'HIT' : 'MISS', e.hit ? 'hit' : 'miss'); view.px = e.px; if (e.fumble) { view.hp[e.who] = e.hp; if (!fast) shake(e.who); } say(line); log(line, e.hit ? 'good' : e.fumble ? 'bad' : ''); paint(); return fast ? null : wait(650); });
+          return (fast || landed ? Promise.resolve() : cardDie(e.who, e.roll)).then(function () { if (!fast && e.hit) try { Dice.sfx('slash'); } catch (er) {} markRes(e.who, e.crit ? 'HIT TWICE' : e.hit ? 'HIT' : 'MISS', e.hit ? 'hit' : 'miss'); view.px = e.px; if (e.fumble) { view.hp[e.who] = e.hp; if (!fast) shake(e.who); } say(line); log(line, e.hit ? 'good' : e.fumble ? 'bad' : ''); paint(); return fast ? null : wait(650); });
         }
-        if (e.t === 'heal') { markRes(e.who, 'MEDPACK', 'heal'); view.hp[e.target] = e.hp; view.packs = e.packs; var hl = NAMES[e.who] + ' uses a medpack on ' + (e.target === e.who ? (e.who === 1 || e.who === 3 ? 'herself' : 'himself') : NAMES[e.target]) + (e.from <= 0 ? ' and brings ' + NAMES[e.target] + ' back.' : '.') ; say(hl); log(hl, 'good'); paint(); return fast ? null : wait(700); }
+        if (e.t === 'heal') { if (!fast) try { Dice.sfx('heal'); } catch (er) {} markRes(e.who, 'MEDPACK', 'heal'); view.hp[e.target] = e.hp; view.packs = e.packs; var hl = NAMES[e.who] + ' uses a medpack on ' + (e.target === e.who ? (e.who === 1 || e.who === 3 ? 'herself' : 'himself') : NAMES[e.target]) + (e.from <= 0 ? ' and brings ' + NAMES[e.target] + ' back.' : '.') ; say(hl); log(hl, 'good'); paint(); return fast ? null : wait(700); }
         if (e.t === 'pxturn') { pxRes(null); busy = true; say('Paraxis attacks!'); if (!fast) paint(); return fast ? null : wait(700); }
         if (e.t === 'px') {
           var pl = 'Paraxis swings at ' + NAMES[e.who] + ' and rolls ' + e.roll + '. ' + (e.hit ? (e.crit ? 'A natural 20! He hits twice. ' : 'A hit! ') + NAMES[e.who] + (e.hp <= 0 ? ' is down.' : ' has ' + e.hp + ' left.') : 'He needed ' + e.need + '. A miss.') + (e.fumble ? ' A 1! Paraxis takes a hit himself.' : '');
@@ -1224,7 +1209,7 @@
             d4chain = d4chain.then(function () { say(i ? NAMES[e.d4[i - 1] - 1] + ' is down. Paraxis rolls the twelve-sided die again…' : 'Paraxis rolls the twelve-sided die to pick his target…'); return rollD4(d4Battle, v); }).then(function () { return wait(350); });
           });
           // the crew member he is swinging at gets a stroke around their card until the swing is done (Maurice, 2026-11-13)
-          return d4chain.then(function () { if (!fast) aim(e.who); return fast ? null : (say('Paraxis swings at ' + NAMES[e.who] + '…'), die(e.roll)); }).then(function () { pxRes(e); view.hp[e.who] = e.hp; if (e.fumble) view.px = e.px; if (e.hit && !fast) shake(e.who); say(pl); log(pl, e.hit ? 'bad' : e.fumble ? 'good' : ''); paint(); return fast ? null : wait(700); }).then(function () { aim(-1); });
+          return d4chain.then(function () { if (!fast) aim(e.who); return fast ? null : (say('Paraxis swings at ' + NAMES[e.who] + '…'), die(e.roll)); }).then(function () { if (!fast && e.hit) try { Dice.sfx('slash'); } catch (er) {} pxRes(e); view.hp[e.who] = e.hp; if (e.fumble) view.px = e.px; if (e.hit && !fast) shake(e.who); say(pl); log(pl, e.hit ? 'bad' : e.fumble ? 'good' : ''); paint(); return fast ? null : wait(700); }).then(function () { aim(-1); });
         }
         if (e.t === 'round') { view.round = e.round; log('Round ' + e.round + '.'); return null; }
       });
@@ -1457,11 +1442,13 @@
       if (!res || !res.ok) { [0, 1, 2, 3].forEach(function (i) { Dice.stop('c' + i); }); busy = false; say(({ closed: 'The fight is over.', network: 'The ship is slow. Try that again in a moment.' })[res && res.error] || 'Something went wrong. Try that again.'); paint(); actions(); return; }
       var target = res.state;
       if (res.status === 'stale') [0, 1, 2, 3].forEach(function (i) { Dice.stop('c' + i); });
-      return play(res.events, res.status === 'stale').then(function () { view = target; busy = false; paint(); actions(); });
+      return play(res.events, res.status === 'stale').then(function () { view = target; busy = false; paint(); endLive = true; actions(); });
     });
   }
+  var endLive = false;
   function finish() {
     var win = view.over === 'win', dead = NAMES.filter(function (n, i) { return view.hp[i] <= 0; });
+    if (endLive) { endLive = false; try { Dice.sfx(win ? 'heal' : 'lose'); } catch (e) {} }
     $('px-acts').innerHTML = ''; say(win ? 'Paraxis falls!' : 'The crew is down.');
     var end = $('px-end'); end.hidden = false; end.className = 'end ' + view.over;
     end.innerHTML = '<p class="kick" style="color:#fd7547">' + (win ? 'VICTORY' : 'DEFEAT') + '</p><h2>' + (win ? 'You Beat Paraxis' : 'Paraxis Wins') + '</h2>' +

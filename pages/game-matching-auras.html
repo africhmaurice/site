@@ -1,6 +1,6 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- Generated copy of squarespace-game-matching-auras.html from the treasure-hunt-leaderboard project. Edit it there, then run npm run publish. -->
 <!-- ============================================================
      Matching Auras - a daily game for the Cello's Gate Treasure Hunt.
@@ -50,7 +50,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-how{text-align:center;font-size:clamp(15px,1.8vw,18px);line-height:1.5;color:#213226;max-width:560px;margin:0 auto 22px}
 .hg-toast{min-height:28px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.05em;color:#c53200;margin:14px 0 0}
 .hg-btn{display:inline-block;font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-decoration:none;color:#fffffe;background:#c53200;border:2px solid #111;padding:12px 24px;cursor:pointer;transition:transform .15s ease,background .15s ease}
-.hg-btn:hover{background:#ff4c0f;transform:scale(1.04)}
+.hg-btn:hover{background:#ff4c0f}
 .hg-btn.ghost{background:#fffffe;color:#111}
 .hg-btn.ghost:hover{background:#a2f590}
 .hg-btn[disabled]{opacity:.55;cursor:default;transform:none}
@@ -65,7 +65,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-result.win .hg-answer{color:#a2f590}
 .hg-claim{display:inline-block;margin-top:22px;font-family:'Almarai',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;padding:14px 30px;cursor:pointer;transition:transform .15s ease,background .15s ease}
 .hg-go{text-decoration:none;color:#fffffe !important}
-.hg-claim:hover{background:#ff4c0f;transform:scale(1.04)}
+.hg-claim:hover{background:#ff4c0f}
 .hg-claim[disabled]{opacity:.7;cursor:wait;transform:none}
 .hg-quiet{font-size:clamp(14px,1.7vw,16px) !important;margin-top:16px !important;opacity:.92}
 .hg-quiet a{color:inherit;text-decoration:underline;cursor:pointer}
@@ -81,8 +81,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-more{text-align:center;margin:26px 0 0;font-weight:700;font-size:15px;letter-spacing:.06em}
 .hg-more a{color:#c53200}
 .ma-colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,560px);margin:0 auto}
-.ma-color{display:flex;flex-direction:column;gap:12px;padding:14px;border:3px solid #111;background:#fffffe;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;text-align:left;font:inherit}
-.ma-color:hover{transform:scale(1.02)}
+.ma-color{display:flex;flex-direction:column;gap:12px;padding:14px;border:3px solid #111;background:#fffffe;cursor:pointer;transition:box-shadow .12s ease;text-align:left;font:inherit}
 .ma-color.ready{box-shadow:0 0 0 3px #3adb97}
 .ma-swatch{height:64px;border:2px solid #111;display:flex;align-items:flex-end;padding:8px 10px}
 .ma-swatch span{font-weight:800;font-size:15px;letter-spacing:.1em;text-transform:uppercase}
@@ -92,16 +91,23 @@ html,body{margin:0 !important;padding:0 !important}
 .ma-slot.wrong{animation:ma-shake .4s ease}
 @keyframes ma-shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .ma-words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:min(100%,560px);margin:22px auto 0}
-.ma-word{font-family:'Almarai',sans-serif;font-weight:700;font-size:15px;letter-spacing:.05em;padding:11px 16px;border:2px solid #111;background:#fffffe;color:#111;cursor:pointer;transition:transform .12s ease,background .12s ease}
-.ma-word:hover{transform:scale(1.05)}
+.ma-word{font-family:'Almarai',sans-serif;font-weight:700;font-size:15px;letter-spacing:.05em;padding:11px 16px;border:2px solid #111;background:#fffffe;color:#111;cursor:pointer;transition:background .12s ease}
 .ma-word.on{background:#482d85;color:#fffffe;border-color:#482d85}
 .ma-word.used{display:none}
-.ma-word.out{opacity:.38;text-decoration:line-through;cursor:default;transform:none}
+.ma-word.out{opacity:.38;text-decoration:line-through;cursor:default}
+/* under the pointer, a bolder edge, and the words hold still (Maurice, 2026-12-15: "on hover, the words blur": they grew, and a browser
+   grows letters by stretching a picture of them). It is 2 screen pixels wide however far the frame shrinks the game to fit (--gsz), and
+   laps 1px over the border, so no hairline shows between them. With a mouse only, so a tap on a phone never leaves the edge behind */
+@media (hover:hover){.ma-word:hover,.ma-color:hover{outline:calc(3.2px / var(--gsz,1)) solid #111;outline-offset:calc(-1px / var(--gsz,1))}.ma-word.on:hover{outline-color:#482d85}.ma-word.out:hover{outline:0}
+  .ma-color.ready:hover{outline:0;box-shadow:0 0 0 5px #3adb97}}
 .ma-tools{display:flex;justify-content:center;gap:12px;margin:22px 0 0;flex-wrap:wrap}
 .ma-tries{text-align:center;font-weight:700;letter-spacing:.08em;font-size:14px;color:#607667;margin:14px 0 0}
 .ma-hint{text-align:center;font-size:14px;line-height:1.5;color:#607667;margin:14px auto 0;max-width:520px}
 .ma-hint a{color:#482d85;font-weight:700}
 @media (max-width:480px){.ma-colors{gap:8px}.ma-color{padding:10px;gap:10px}.ma-swatch{height:48px}.ma-word{font-size:14px;padding:10px 12px}}
+/* the four colors in one row (the frame's wide-screen card): a slimmer frame around each swatch, so the longest names keep 11px
+   or more on screen (Maurice, 2026-12-13: "burgundy doesn't fit"; QA: Tangerine needed 83 px at 12.9px, the swatch had 76) */
+@media (min-width:700px){.ma-color{padding:10px}.ma-swatch{padding:8px 6px}}
 
 @media (max-width:900px),(hover:none){.hg-section{background-attachment:scroll}}
 @media (max-width:900px){
@@ -762,7 +768,7 @@ var HGShare = (function () {
     '.hg-badge{display:block;width:100%;max-width:560px;aspect-ratio:2/1;background:#0b170f;border:2px solid rgba(162,245,144,.35)}' +
     '.hg-share-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}' +
     '.hg-share-btns button{margin:0;min-width:220px;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:12px 20px;cursor:pointer;transition:transform .15s ease,background .15s ease}' +
-    '.hg-share-btns button:hover{background:#ff4c0f;transform:scale(1.04)}' +
+    '.hg-share-btns button:hover{background:#ff4c0f}' +
     '.hg-swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;border:0}' +
     '.hg-swatches legend{width:100%;padding:0;margin:0 0 10px;font-family:"Almarai",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;color:#fffffe;text-align:center}' +
     '.hg-swatch{width:34px;height:34px;border:2px solid rgba(255,255,254,.55);border-radius:0;padding:0;cursor:pointer;transition:transform .12s ease}' +
@@ -934,7 +940,7 @@ var HGBoard = (function () {
     '.dbd-cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:clamp(48px,8vw,80px) 24px 24px;background:#0b170f;border:3px solid #111;text-align:center}' +
     '.dbd-cover h2{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.03em;color:#a2f590}' +
     '.dbd-cover button{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:16px 48px;cursor:pointer;transition:transform .15s ease,background .15s ease}' +
-    '.dbd-cover button:hover{background:#ff4c0f;transform:scale(1.04)}' +
+    '.dbd-cover button:hover{background:#ff4c0f}' +
     '.dbd-cover p{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;line-height:1.5;color:#fffffe;max-width:340px}' +
     '.dbd-line{text-align:center;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(14px,1.7vw,16px);line-height:1.5;color:#213226;max-width:560px;margin:20px auto 0}' +
     '.dbd-note{font-size:clamp(14px,1.7vw,16px) !important;line-height:1.5 !important;margin:16px auto 0 !important}' +
@@ -1315,6 +1321,8 @@ HGServe.when(HG_GAME, function () {
   // P.colors: [{ name, hex, tc }], P.words: eight emotions in today's order, P.match: the right emotion for each color
   if (!st.slots) st.slots = [null, null, null, null];
   st.locked = st.locked || [false, false, false, false]; st.tries = st.tries || 0;
+  // sound effects (Maurice, 2026-12-09): a check that locks in a new match plays a coin, all four heal, out of checks loses
+  function sfx(n, o) { try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
   var MAX = 5;   // five checks, then the reading is over (Maurice, 2026-10-04)
   var pick = null, colorsEl = document.getElementById('ma-colors'), wordsEl = document.getElementById('ma-words');
   var colorBtns = P.colors.map(function (c, i) {
@@ -1323,6 +1331,25 @@ HGServe.when(HG_GAME, function () {
     b.onclick = function () { place(i); };
     colorsEl.appendChild(b); return b;
   });
+  // a long color name fits its swatch at every width (Maurice, 2026-12-13: "burgundy doesn't fit"; the longest in the puzzles
+  // are Tangerine, Midnight, Charcoal, and Burgundy): its letters close up a little, then its size steps down until it fits,
+  // never under 11px as it shows on screen (the frame scales the card by --gsz and says so with ma-zoom) or under the size the
+  // card gives its words; a 1 px margin covers the rounding in offsetWidth
+  function fitNames() {
+    colorBtns.forEach(function (b) {
+      var sw = b.firstChild, sp = sw && sw.firstChild; if (!sp) return;
+      sp.style.removeProperty('font-size'); sp.style.removeProperty('letter-spacing');
+      var cs = getComputedStyle(sw), room = sw.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1;
+      if (room <= 0 || sp.offsetWidth <= room) return;
+      sp.style.setProperty('letter-spacing', '.04em', 'important');
+      var z = parseFloat(cs.getPropertyValue('--gsz')) || 1, fs = parseFloat(getComputedStyle(sp).fontSize), floor = Math.min(fs, 11 / z);
+      while (sp.offsetWidth > room && fs > floor) { fs = Math.max(floor, fs - 0.5); sp.style.setProperty('font-size', fs.toFixed(2) + 'px', 'important'); }
+      if (sp.offsetWidth > room) sp.style.setProperty('letter-spacing', '0', 'important');
+    });
+  }
+  fitNames(); setTimeout(fitNames, 400); window.addEventListener('resize', fitNames); window.addEventListener('ma-zoom', fitNames);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+  if (window.ResizeObserver) new ResizeObserver(function () { fitNames(); }).observe(colorsEl);
   var wordBtns = P.words.map(function (w, i) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'ma-word'; b.textContent = w;
     b.onclick = function () { if (st.done || b.classList.contains('out')) return; pick = pick === i ? null : i; paint(); };
@@ -1354,13 +1381,14 @@ HGServe.when(HG_GAME, function () {
   document.getElementById('ma-check').onclick = function () {
     if (st.done || st.slots.some(function (s) { return s === null; })) return;
     st.tries++;
-    var right = 0;
+    var right = 0, fresh = 0;
     st.slots.forEach(function (s, ci) {
-      if (P.words[s] === P.match[ci]) { st.locked[ci] = true; right++; }
+      if (P.words[s] === P.match[ci]) { if (!st.locked[ci]) fresh++; st.locked[ci] = true; right++; }
       else { var slot = colorBtns[ci].querySelector('.ma-slot'); slot.classList.remove('wrong'); void slot.offsetWidth; slot.classList.add('wrong'); }
     });
-    if (right === 4) { st.done = 'win'; paint(); finish(); return; }
-    if (st.tries >= MAX) { st.done = 'lose'; paint(); lost(); return; }
+    if (right === 4) { st.done = 'win'; paint(); sfx('heal'); finish(); return; }
+    if (st.tries >= MAX) { st.done = 'lose'; paint(); sfx('lose'); lost(); return; }
+    if (fresh) sfx('coin', { vol: 0.5, gap: 60 });
     HG.toast(right + ' OF 4 MATCH. THE OTHERS GO BACK.');
     setTimeout(function () { st.slots = st.slots.map(function (s, ci) { return st.locked[ci] ? s : null; }); paint(); }, 650);
     paint();

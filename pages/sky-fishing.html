@@ -1,5 +1,5 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
 <script>
 /* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
    1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
@@ -65,7 +65,7 @@ window.HGRunClock = window.HGRunClock || (function () {
   return { flush: flush, pending: function () { return load().length; } };
 })();
 </script>
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- ============================================================
      GOMA GOONS (was Sky Duel, then Mortar Mayhem / Mortar Madness; renamed 11/2) - a turn-based artillery game.
      Lives at /sky-fishing (page address kept so the Act Three riddle card link still works;
@@ -547,7 +547,7 @@ var ArcadeCard = (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
   // each card's game, as the web app knows it
   var KEYS = { 'Airship Runner': 'airship_runner', 'Thread the Needle': 'thread_needle', 'Hold the Wall!': 'hold_wall', 'Goma Goons': 'goma_goons',
-    'Trench Run': 'trench_run', 'The Sky Gauntlet': 'sky_gauntlet', 'The Levian': 'the_levian', 'Master Stacker': 'master_stacker' };
+    'Trench Run': 'trench_run', 'Sky Gauntlet': 'sky_gauntlet', 'The Levian': 'the_levian', 'Master Stacker': 'master_stacker' };
   var THEMES = {
     violet: { bg: '#482d85', band: '#2d1c53', text: '#fffffe', soft: 'rgba(255,255,254,.72)', stat: '#fffffe', frame: 'rgba(255,255,254,.3)' },
     scarlet: { bg: '#c53200', band: '#912501', text: '#fffffe', soft: 'rgba(255,255,254,.75)', stat: '#fffffe', frame: 'rgba(255,255,254,.3)' },
@@ -568,7 +568,7 @@ var ArcadeCard = (function () {
     '.ac-swatch:hover{transform:scale(1.1)}.ac-swatch[aria-pressed="true"]{outline:3px solid #a2f590;outline-offset:3px}' +
     '.ac-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}' +
     '.ac-btns button{margin:0;min-width:200px;font-family:"Almarai",sans-serif;font-weight:800;font-size:15px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;padding:12px 20px;cursor:pointer;transition:background .15s ease,transform .15s ease}' +
-    '.ac-btns button:hover,.ac-btns button:focus-visible{background:#ff4c0f;transform:scale(1.04);outline:none}' +
+    '.ac-btns button:hover,.ac-btns button:focus-visible{background:#ff4c0f;outline:none}' +
     '.ac-how{font-family:"Almarai",sans-serif;font-size:clamp(14px,1.8vw,16px);line-height:1.6;margin:0;max-width:480px;color:#f3ead9}.ac-how a{color:#a2f590}' +
     '.ac-streak{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 16px;margin:0;font-family:"Almarai",sans-serif;font-weight:800;letter-spacing:.08em;color:#fffffe}' +
     '.ac-streak[hidden]{display:none}.ac-streak b{font-size:clamp(20px,3vw,26px);color:#a2f590}.ac-streak span{font-size:14px;color:rgba(243,234,217,.72)}' +
@@ -1050,9 +1050,9 @@ var ArcadeCard = (function () {
     fx.push({k:'txt',t:0,x:Math.max(30,Math.min(W-30,c.x)),y:Math.min(H-20,c.y)-24,label:'OUT',c:'#fffffe'});ko(c);hud();
   }
   // a knockout: the shooter's bonus, and in Free-for-All your place when you go down
-  function ko(c){
+  function ko(c){sfx('ko',{vol:.7,gap:120});
     // Extra Life: your goon comes straight back on safe ground
-    if(c.team===0&&inv.life>0){inv.life--;var sx=safeX(c.x);c.alive=true;c.hp=Math.min(c.max,60);c.x=sx;c.y=surfaceY(sx);c.vx=c.vy=0;c.ground=true;c.hit=0;
+    if(c.team===0&&inv.life>0){inv.life--;sfx('heal',{gap:0});var sx=safeX(c.x);c.alive=true;c.hp=Math.min(c.max,60);c.x=sx;c.y=surfaceY(sx);c.vx=c.vy=0;c.ground=true;c.hit=0;
       fx.push({k:'txt',t:0,x:Math.max(40,Math.min(W-40,c.x)),y:c.y-40,label:'EXTRA LIFE',c:'#89fbcb'});say('Extra life: your goon is back.');hud();return;}
     if(c.lastBy===0&&c.team!==0){myKos++;var b=mode==='ffa'?100:25;score+=b;coins+=KO_COINS;fx.push({k:'txt',t:0,x:Math.max(40,Math.min(W-40,c.x)),y:c.y-40,label:'KO +'+b,c:'#ffd166'});}
     if(c.team===0&&mode==='ffa'&&!living(0).length&&!place)place=1+crew.reduce(function(a,o){return a+(o.alive&&o.team!==0?1:0);},0);
@@ -1082,6 +1082,7 @@ var ArcadeCard = (function () {
     pickups=pickups.filter(function(p){return !p.gone;});
   }
   function grab(c,p){p.gone=true;var me=c.team===0,lab;
+    if(me)sfx(p.k==='heal'||p.k==='life'?'heal':'coin');
     if(p.k==='coin'){if(me){score+=p.v;coins+=COIN_GOLD;}lab=me?'+'+COIN_GOLD+' COINS':'COIN';}
     else if(p.k==='gem'){if(me)score+=50;lab='+50 GEM';}
     else if(p.k==='turn'){extraTurn[c.team]=true;lab='EXTRA TURN';}
@@ -1108,7 +1109,7 @@ var ArcadeCard = (function () {
     if(mine&&up.double&&!up.spray&&tu!=='spray'){var a2=active.ang+.05,v3=shotVel(a2,active.pow,w);proj.push({w:w,x:m.x,y:m.y,vx:v3.vx,vy:v3.vy,t:0,owner:active,fuse:0,rest:false,rot:1,rm:rm*.8,dm:dm*.6,shard:true});}
     if((mine&&up.spray)||tu==='spray')[-1,1].forEach(function(k){var a=active.ang+k*.07,v2=shotVel(a,active.pow,w);proj.push({w:w,x:m.x,y:m.y,vx:v2.vx,vy:v2.vy,t:0,owner:active,fuse:0,rest:false,rot:k,rm:rm*.8,dm:dm*.6,shard:true});});
     if(team===0){shots++;lvShots++;cur={hit:false,direct:false};}else cur=null;
-    camHold=false;fx.push({k:'smoke',t:0,x:m.x,y:m.y});shotTeam=team;phase='fly';walkDir=0;renderWeapons();padState();
+    sfx('cannon',{vol:.75,gap:0});setTimeout(function(){sfx('flywoosh',{vol:.55,gap:0});},110);camHold=false;fx.push({k:'smoke',t:0,x:m.x,y:m.y});shotTeam=team;phase='fly';walkDir=0;renderWeapons();padState();
   }
   function normalAt(x,y){var nx=0,ny=0;for(var a=0;a<16;a++){var an=a*Math.PI/8;if(solidAt(x+Math.cos(an)*4,y+Math.sin(an)*4)){nx-=Math.cos(an);ny-=Math.sin(an);}}
     var l=Math.sqrt(nx*nx+ny*ny);return l?{x:nx/l,y:ny/l}:{x:0,y:-1};}
@@ -1151,8 +1152,10 @@ var ArcadeCard = (function () {
     if(y>H){say('Off the map.');return;}
     blast(x,y,w.R*(p?p.rm:1),Math.round(w.dmg*(p?p.dm:1)));carve(x,y+7*AS,6*AS);carve(x,y+13*AS,5*AS);
   }
+  // sound effects (Maurice, 2026-12-09): assets/sfx.js
+  function sfx(n,o){try{if(window.MASfx)MASfx.play(n,o);}catch(e){}}
   function blast(x,y,R,dmg){R*=AS;dmg*=DMGX;   // v11: attacks 3x bigger, 2x damage
-    carve(x,y,R);fx.push({k:'boom',t:0,x:x,y:y,R:R});
+    carve(x,y,R);fx.push({k:'boom',t:0,x:x,y:y,R:R});sfx('thud',{gap:80});
     crew.forEach(function(c){if(!c.alive)return;var dx=c.x-x,bx=Math.max(0,Math.abs(dx)-GS*.32),by=Math.max(0,y-c.y,(c.y-GS*.95)-y),dist=Math.sqrt(bx*bx+by*by),reach=R+5;   // v11: measured to the goon's body, not its middle, so a hit on a big goon counts in full
       if(dist<reach){var k=1-dist/reach;if(dmg>0)hurt(c,Math.max(1,Math.round(dmg*Math.min(1,k*1.25))),shotTeam);
         var dir=Math.abs(dx)>2?(dx>0?1:-1):(Math.random()<.5?-1:1);c.vx+=dir*90*k;c.vy-=80+90*k;c.ground=false;}});
@@ -1256,7 +1259,7 @@ var ArcadeCard = (function () {
   function applySave(o){level=o.level;score=o.score|0;coins=o.coins|0;up=o.up||{};inv=o.inv||{twice:0,turn:0,life:0,heal:0};crewState=o.crewState.map(function(m){return {hp:m.hp,max:m.max};});runFrom=o.runFrom||1;shots=o.shots|0;hits=o.hits|0;playT=+o.playT||0;streak=0;finalScore=null;lastBonus=null;place=0;}
   function newRun(){playT=0;myKos=0;level=1;score=0;runFrom=1;finalScore=null;coins=0;up={blast:0,dmg:0,ammo:0,bomb:0,heal:0,crew:0};inv={twice:0,turn:0,life:0,heal:0};crewState=freshCrew(3);shots=hits=streak=lvShots=lvHits=0;place=0;lastBonus=null;}
   function levelWon(){
-    var L=level,bonus=WIN_BONUS*L,acc=lvShots?lvHits/lvShots:0,ab=Math.round(acc*200),earn=100+25*L;score+=bonus+ab;coins+=earn;phase='panel';
+    sfx('heal',{gap:0});var L=level,bonus=WIN_BONUS*L,acc=lvShots?lvHits/lvShots:0,ab=Math.round(acc*200),earn=100+25*L;score+=bonus+ab;coins+=earn;phase='panel';
     // stars: 1 for the win, 2 with at least two goons standing, 3 with every goon you started with still standing; 100 per star x level
     var alive=living(0).length,stars=alive>=lvStart0?3:alive>=2?2:1,sp=100*stars*L;score+=sp;
     if(stars>(starBest[L]||0)){starBest[L]=stars;try{localStorage.setItem(STAR_KEY,JSON.stringify(starBest));}catch(e){}}
@@ -1269,12 +1272,12 @@ var ArcadeCard = (function () {
   }
   function saveBest(){if(score>bests[mode]){bests[mode]=score;try{localStorage.setItem(mode==='ffa'?'ma-mortar-ffa-best':'ma-skyduel-best',String(score));}catch(e){}}}
   function runOver(){
-    phase='panel';finalScore=score;saveBest();clearSave();hud();
+    phase='panel';finalScore=score;saveBest();clearSave();hud();sfx('lose',{gap:0});
     if(gRun&&window.GBoard)GBoard.end(gRun,{score:score,secs:Math.round(playT*10)/10,level:level,fullRun:runFrom===1?1:0});gRun=null;
     openPanel('Your crew is down','Final score: '+score+'. You reached level '+level+'. Best: '+bests.campaign+'.','New run','Retry level '+level,'start');say('');
   }
   function ffaOver(won){
-    var acc=shots?hits/shots:0,ab=Math.round(acc*300);score+=ab+(won?500:0);if(won)place=1;phase='panel';finalScore=score;saveBest();hud();
+    var acc=shots?hits/shots:0,ab=Math.round(acc*300);score+=ab+(won?500:0);if(won)place=1;phase='panel';sfx(won?'heal':'lose',{gap:0});finalScore=score;saveBest();hud();
     if(gRun&&window.GBoard)GBoard.end(gRun,{score:score,secs:Math.round(playT*10)/10,place:place||1,kos:Math.min(11,myKos)});gRun=null;
     openPanel(won?'Last goon standing':'Knocked out',(won?'+500 last-standing bonus. ':'You placed '+place+' of '+FFA_N+'. ')+'Accuracy '+Math.round(acc*100)+'% (+'+ab+'). Final score: '+score+'. Best: '+bests.ffa+'.','Play again',null,'start');say('');
   }
@@ -1292,7 +1295,7 @@ var ArcadeCard = (function () {
       b.innerHTML='<span></span><small></small><b></b>'+(UPIC[u.k]?'<i class="ui"><img src="'+ART+UPIC[u.k]+'" alt=""></i>':'');b.children[0].textContent=u.name+(u.held||u.k==='heal'?' ×1':'')+(u.held&&inv[u.k]?' (you have '+inv[u.k]+')':'');b.children[1].textContent=lk?'Needs '+UPS.filter(function(x){return x.k===u.need;})[0].name:(u.k==='heal'&&mode==='ffa'?'+40 health to your goon':u.what);b.children[2].textContent=mx?(u.held?'Full':'Maxed'):c+' coins';
       b.disabled=mx||lk||coins<c;b.addEventListener('click',function(){buy(u.k);});upsEl.appendChild(b);});}
   function buy(k){var u=UPS.filter(function(x){return x.k===k;})[0];if(!u||!upShown(u)||upMaxed(u)||upLocked(u))return false;var c=upCost(u);if(coins<c)return false;
-    coins-=c;up[k]=(up[k]||0)+1;
+    coins-=c;up[k]=(up[k]||0)+1;sfx('heal',{gap:300,vol:.5});
     if(u.held)inv[k]++;   // stocked for the item bar
     if(k==='bomb'&&mode==='ffa'&&ammo[0])ammo[0][4]=(ammo[0][4]||0)+2;
     if(k==='crew')crewState.push({hp:HP_CREW,max:HP_CREW});
@@ -1371,7 +1374,7 @@ var ArcadeCard = (function () {
   }
   hold(bL,-1);hold(bR,1);
   function walkFor(dir,px){var moved=0;while(moved<px&&walkLeft>0){if(!walkStep(active,dir,1))break;moved++;walkLeft--;}pickStep();padState();if(walkLeft<=0)say('Out of moves this turn.');}
-  function jump(){if(!canAct()||jumped||!active.ground)return;jumped=true;active.vy=-212;active.vx=active.face*120;active.ground=false;padState();}
+  function jump(){if(!canAct()||jumped||!active.ground)return;jumped=true;sfx('jump');active.vy=-212;active.vx=active.face*120;active.ground=false;padState();}
   var shopOv=$('.sd-shopov'),shopIn=$('.sd-shopin'),shopOpen=false,shopHome=null;
   function openShop(){if(mode!=='ffa'||!canAct()||shopOpen)return;shopOpen=true;paused=true;shopHome=shopEl.nextSibling;shopIn.appendChild(shopEl);shopEl.hidden=false;renderShop();shopOv.hidden=false;padState();
     try{shopOv.querySelector('.sd-up:not([disabled])').focus({preventScroll:true});}catch(e){}}
@@ -1387,7 +1390,7 @@ var ArcadeCard = (function () {
   function useItem(k){if(!itemReady(k))return;inv[k]--;
     if(k==='twice'){twiceArmed=true;say('Fire Twice: after this shot, you fire again.');}
     if(k==='turn'){extraTurn[0]=true;say('Extra Turn: you go again after this one.');}
-    if(k==='heal'){crew.forEach(function(c){if(c.team===0&&c.alive){c.hp=Math.min(c.max,c.hp+40);fx.push({k:'txt',t:0,x:Math.max(40,Math.min(W-40,c.x)),y:c.y-40,label:'+40',c:'#89fbcb'});}});}
+    if(k==='heal'){sfx('heal');crew.forEach(function(c){if(c.team===0&&c.alive){c.hp=Math.min(c.max,c.hp+40);fx.push({k:'txt',t:0,x:Math.max(40,Math.min(W-40,c.x)),y:c.y-40,label:'+40',c:'#89fbcb'});}});}
     renderItems();hud();}
   function renderItems(){if(!itemsEl)return;Array.prototype.forEach.call(itemsEl.children,function(b){var k=b.dataset.k,n=inv[k]||0,it=ITEMS.filter(function(x){return x[0]===k;})[0];
     b.hidden=!n;b.disabled=k==='life'||!itemReady(k);b.classList.toggle('on',(k==='twice'&&(twiceArmed||twiceNow))||(k==='turn'&&!!extraTurn[0]));
@@ -1505,14 +1508,14 @@ if(panelKind==='start'&&mode==='campaign'&&resumeSave){clearSave();newRun();gRun
     if(w.k==='ball')drawStone(p,6);
     else if(w.k==='shard')drawStone(p,4.5);
     else if(w.k==='atomic'){if(ok(IM.atomic)){cx.save();cx.translate(p.x,p.y);cx.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);cx.drawImage(IM.atomic,-6,-10,12,20);cx.restore();}else{cx.fillStyle='#c1330a';cx.beginPath();cx.arc(p.x,p.y,5,0,7);cx.fill();}}
-    else if(w.k==='flare'){cx.fillStyle='rgba(255,76,15,.35)';cx.beginPath();cx.arc(p.x,p.y,6+Math.sin(clock*30)*1.5,0,7);cx.fill();cx.fillStyle='#ff4c0f';cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill();}
+    else if(w.k==='flare'){var glr=(6+Math.sin(clock*30)*1.5)*1.2;var ga=0.77,glw=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,glr);glw.addColorStop(0,'rgba(255,76,15,'+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba(255,76,15,'+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba(255,76,15,0)');cx.fillStyle=glw;cx.beginPath();cx.arc(p.x,p.y,glr,0,7);cx.fill();cx.fillStyle='#ff4c0f';cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill();}
     else if(w.k==='bomblet'){cx.fillStyle='#1d1d1d';cx.beginPath();cx.arc(p.x,p.y,3.2,0,7);cx.fill();}
     else if(w.k==='chunk'){drawStone(p,3.5);}
     else if(w.k==='bomb'){cx.fillStyle='#2a2a2a';cx.beginPath();cx.arc(p.x,p.y,3.5,0,7);cx.fill();cx.strokeStyle=GCOL[p.owner.goma];cx.lineWidth=1.2;cx.beginPath();cx.arc(p.x,p.y,3.5,0,7);cx.stroke();
       cx.fillStyle=Math.floor(clock*14)%2?'#ffd166':'#ff4c0f';cx.beginPath();cx.arc(p.x+1.6,p.y-3.8,1.1,0,7);cx.fill();}
     else if(w.k==='mine'){var fr=p.fuse<1?Math.floor(clock*12)%3:Math.floor(clock*5)%3,im=IM.mine[fr],sz=14;if(ok(im))cx.drawImage(im,p.x-sz/2,p.y-sz/2,sz,sz);else{cx.fillStyle='#c1330a';cx.beginPath();cx.arc(p.x,p.y,3,0,7);cx.fill();}}
     else if(w.k==='rock'){cx.save();cx.translate(p.x,p.y);cx.rotate(p.rot);if(ok(IM.rock))cx.drawImage(IM.rock,-6,-6.5,12,13);else{cx.fillStyle='#555';cx.fillRect(-5,-5,10,10);}cx.restore();}
-    else{cx.fillStyle='rgba(255,209,102,.35)';cx.beginPath();cx.arc(p.x,p.y,5,0,7);cx.fill();cx.fillStyle='#ffd166';cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill();}
+    else{var ga=0.77,glw=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,6);glw.addColorStop(0,'rgba(255,209,102,'+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba(255,209,102,'+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba(255,209,102,0)');cx.fillStyle=glw;cx.beginPath();cx.arc(p.x,p.y,6,0,7);cx.fill();cx.fillStyle='#ffd166';cx.beginPath();cx.arc(p.x,p.y,2,0,7);cx.fill();}
   }
   function pickImg(p){switch(p.k){case 'gem':return IM.ruby;case 'turn':return IM.boost;case 'life':return IM.skull;case 'big':return IM.rock;case 'token':return IM.chest;
     case 'heal':return IM.repair;case 'ammo':return IM.crate;case 'boost':return IM.bigr;case 'wpn':return [IM.bolt2,IM.bolt2,IM.atomic,IM.shipR][p.w||1];case 'up':return [IM.tri,IM.gren,IM.flame][p.u>=0?p.u:0];}return null;}
@@ -1538,7 +1541,7 @@ if(panelKind==='start'&&mode==='campaign'&&resumeSave){clearSave();newRun();gRun
   function drawFx(f){
     if(f.k==='nuke'){var nz=f.R*3.2*(.6+Math.min(1,f.t*2)*.4);cx.globalAlpha=Math.max(0,1-f.t/1.4);if(ok(IM.nuke))cx.drawImage(IM.nuke,f.x-nz/2,f.y-nz*.85,nz,nz);else{cx.fillStyle='#ff4c0f';cx.beginPath();cx.arc(f.x,f.y-nz*.3,nz*.4,0,7);cx.fill();}cx.globalAlpha=1;return;}
     if(f.k==='ship'){var sx=f.x-220+f.t*280,sw=70;if(ok(IM.ship)){var sh=sw*IM.ship.naturalHeight/IM.ship.naturalWidth;cx.save();cx.translate(sx,f.y);cx.scale(-1,1);cx.drawImage(IM.ship,-sw/2,-sh/2,sw,sh);cx.restore();}else{cx.fillStyle='#c1330a';cx.fillRect(sx-30,f.y-8,60,16);}return;}
-    if(f.k==='fire'){var fy=f.y+f.d,fl=Math.sin(clock*40)*1.5;cx.fillStyle='rgba(255,140,0,.55)';cx.beginPath();cx.arc(f.x,fy,7+fl,0,7);cx.fill();cx.fillStyle='#ffd166';cx.beginPath();cx.arc(f.x,fy,3.5,0,7);cx.fill();return;}
+    if(f.k==='fire'){var fy=f.y+f.d,fl=Math.sin(clock*40)*1.5;var glr=(7+fl)*1.2;var ga=1,glw=cx.createRadialGradient(f.x,fy,0,f.x,fy,glr);glw.addColorStop(0,'rgba(255,140,0,'+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba(255,140,0,'+(ga*.45).toFixed(3)+')');glw.addColorStop(1,'rgba(255,140,0,0)');cx.fillStyle=glw;cx.beginPath();cx.arc(f.x,fy,glr,0,7);cx.fill();cx.fillStyle='#ffd166';cx.beginPath();cx.arc(f.x,fy,3.5,0,7);cx.fill();return;}
     if(f.k==='boom'){var bi=IM.burst[Math.min(2,Math.floor(f.t/.15))],sz=f.R*2.4;
       if(ok(bi)){cx.globalAlpha=Math.max(0,1-f.t*1.2);cx.drawImage(bi,f.x-sz/2,f.y-sz/2,sz,sz);cx.globalAlpha=1;}
       else{cx.fillStyle='rgba(255,76,15,'+Math.max(0,1-f.t*2)+')';cx.beginPath();cx.arc(f.x,f.y,f.R*(.5+f.t),0,7);cx.fill();}return;}

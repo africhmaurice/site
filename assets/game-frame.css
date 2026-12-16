@@ -414,8 +414,15 @@ html.gs-page [data-ma-page] .gs-cols .sd-ksec{break-inside:avoid;margin-bottom:1
 /* Trench Run on phones: the score row lifted over the maze reads at full size in two rows, Pause/Resume fixed at the right
    (QA 2026-11-14: it was shrunk to 8px and the button moved between Pause and Resume) */
 @media (max-width:699px){
-  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted{display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr);align-items:center;column-gap:20px!important;row-gap:8px!important;font-size:14px!important;letter-spacing:.06em!important;padding:0 8px!important;zoom:normal!important}
-  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted .ch-pausebtn{grid-column:3;grid-row:1 / span 2;justify-self:end;font-size:14px!important;padding:10px 14px!important}
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted{display:grid!important;grid-template-columns:max-content max-content minmax(0,1fr);align-items:center;column-gap:clamp(12px,calc((100vw - 300px) * .2),20px)!important;row-gap:8px!important;font-size:clamp(12px,3.45vw,14px)!important;letter-spacing:.06em!important;padding:0 clamp(4px,calc((100vw - 320px) * .2 + 4px),8px)!important;zoom:normal!important}
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted .ch-pausebtn{grid-column:3;grid-row:1 / span 2;justify-self:end;font-size:clamp(12px,3.45vw,14px)!important;padding:11px clamp(6px,calc((100vw - 290px) * .14),14px)!important}
+}
+/* the smallest phones: a six-digit score, three lives, and Pause still keep 12px between them (QA 2026-12-15) */
+@media (max-width:345px){
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted,html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted .ch-pausebtn{letter-spacing:.02em!important}
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted b{margin-left:4px!important;letter-spacing:.02em!important}
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted .ch-lives{gap:4px!important;margin-left:5px!important}
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted .ch-lives i{width:8px!important;height:8px!important}
 }
 /* phones, daily puzzles before START: the start card is only as tall as its own words (the page held it at the board's full
    height, so the card was scaled down to about half the screen's width; QA 2026-11-14); the board comes back with START */
@@ -602,7 +609,7 @@ html.gs-page [data-ma-page] .gs-game .dbd-cover:has(.dbd-who){padding:28px 24px 
    board gets the room */
 @media (max-width:699px){
   html.gs-page [data-ma-page] #ma-chase .gs-game{padding:12px 16px 84px!important;gap:0!important}   /* (12px on screen over the banner and under the board: set below and by game-frame.js) */
-  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted{margin-bottom:0!important}
+  html.gs-page [data-ma-page] #ma-chase .ch-hud.gs-lifted{margin-bottom:10px!important}   /* (it sat flush on the board's edge; QA 2026-12-15) */
   html.gs-page [data-ma-page] #ma-chase .gs-game > .ch-pad.gs-dropped{flex:none;grid-template-columns:repeat(3,44px)!important;grid-template-rows:repeat(3,44px)!important;gap:6px!important;margin:12px auto 0!important;zoom:normal!important}
   html.gs-page [data-ma-page] #ma-chase .ch-pad.gs-dropped button{width:44px!important;height:44px!important}
 }
@@ -712,6 +719,8 @@ html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel :is(.sd-btn,.sd-pad button,.s
    however far the game is scaled (QA 2026-11-14: Trench Run's score row 9.1-10.3px on desktop, SET SAIL 9.3px on a phone;
    Airship Runner's SCORE/LEVEL/TIME 10.5px; Thread the Needle's start line 10.5px) */
 html.gs-page [data-ma-page] #ma-chase#ma-chase :is(.ch-ov p,.ch-btn){font-size:max(14px,min(calc(11.6px / var(--gsz,1)),20px))!important}
+/* tablets: the score row, the board, and the arrows 12px apart (they touched; QA 2026-12-15) */
+@media (min-width:700px) and (max-width:980px){html.gs-page [data-ma-page] #ma-chase .ch-main > .ch-hud{margin-bottom:calc(12px / var(--gsz,1))!important}html.gs-page [data-ma-page] #ma-chase .ch-main > .ch-pad{margin-top:calc(14px / var(--gsz,1))!important}}
 @media (min-width:700px){html.gs-page [data-ma-page] #ma-chase#ma-chase :is(.ch-hud,.ch-hud *,.ch-pausebtn){font-size:max(12px,min(calc(11.6px / var(--gsz,1)),16px))!important}}
 html.gs-page [data-ma-page] #ma-runner#ma-runner .ar-cell span{font-size:max(11px,min(calc(11.6px / var(--gsz,1)),16px))!important}
 @media (max-width:699px){html.gs-page [data-ma-page] #ma-runner#ma-runner .ar-cell span{font-size:max(13.5px,min(calc(11.6px / var(--gsz,1)),16px))!important}}
@@ -760,6 +769,12 @@ html.gs-page [data-ma-page] .gs-game :is(.ac-card,.hg-share,#hg-result.win,#hg-r
   html.gs-page [data-ma-page="game-shelf-sort"] .gs-game .ss-book.ss-wide{grid-column:span 2}
   html.gs-page [data-ma-page="game-shelf-sort"] .gs-game .ss-grid:not(:has(.ss-wide)) .ss-book:last-child:nth-child(3n+1){grid-column:2}
   html.gs-page [data-ma-page="game-shelf-sort"] .gs-game .ss-board{gap:12px!important}
+  /* a picked book on a phone stays in its own row: the spines are 46px tall, their words fill them, and the rows are 6px apart, so it only
+     tips, with a slimmer outline, and fits the gap (lifted 9px and tipped 3 degrees, it covered the bottom of the words on the book above
+     it: QA 2026-12-11; Maurice, 2026-12-10: 'some of the books when you click them, the words disappear'). A double-width book tips half
+     as far, since its far end would rise twice as high */
+  html.gs-page [data-ma-page="game-shelf-sort"] .gs-game .ss-book.on{transform:rotate(-1deg);outline-width:2px;outline-offset:1px;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+  html.gs-page [data-ma-page="game-shelf-sort"] .gs-game .ss-book.ss-wide.on{transform:rotate(-.5deg)}
   /* the boxes on their own screen: on the card's white, two by two, square; a found shelf's name wraps instead of shrinking and its
      four spines run the width of the box, so they read at full size (they were drawn 160px wide and scaled to 8.6px) */
   html.gs-page [data-ma-page="game-shelf-sort"] .gs-part .ss-case{background:rgba(255,255,254,.95)!important;border:3px solid #111;padding:12px;box-sizing:border-box;gap:8px!important;width:min(100%,420px)!important;margin:0 auto!important}
@@ -819,6 +834,17 @@ html.gs-page [data-ma-page] .gs-game .gs-wrap.gs-wrap,html.gs-page [data-ma-page
   html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .sd-mode{flex:0 1 auto;min-width:0;padding:10px 12px!important;letter-spacing:.06em!important;white-space:nowrap}
   html.gs-page [data-ma-page] .gs-pre .sd-panel{gap:10px!important}
 }
+/* ...and held upright, its words stay 11px or more as it is drawn smaller on a short phone, as the goons' names do (they read at 8 to
+   10px; QA 2026-12-15). Held sideways a small phone has no height to spare for that, so there they shrink with the card, as before. */
+@media (max-width:699px) and (orientation:portrait){
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .sd-mode{font-size:max(14px,calc(11.2px / var(--gz,1)))!important}
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .sd-panel h3{font-size:max(14px,calc(11.2px / var(--gz,1)))!important}
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .sd-panel h2{font-size:max(26px,calc(12px / var(--gz,1)))!important}
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .gs-cardbtns > .gs-fsbtn{font-size:max(12px,calc(11.2px / var(--gz,1)))!important}
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .sd-go{font-size:max(17px,calc(11.2px / var(--gz,1)))!important}
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .gs-cardbtns > .gs-sfxbtn{min-width:calc(26px / var(--gz,1))!important;min-height:calc(24px / var(--gz,1))}   /* (never too small to tap) */
+  html.gs-page [data-ma-page] #ma-skyduel#ma-skyduel .gs-pre .sd-btns{max-width:100%}   /* (its buttons never push past the card, so the row knows when to take two lines) */
+}
 /* Trench Run on phones: the start card's line and SET SAIL drawn at 11.5px or more with the maze scaled to half (they were held to
    20px, 10px as drawn on a 360 screen) */
 html.gs-page [data-ma-page] #ma-chase#ma-chase :is(.ch-ov p,.ch-btn){font-size:max(14px,min(calc(12px / var(--gsz,1)),28px))!important}
@@ -843,6 +869,9 @@ html.gs-page [data-ma-page] #ma-chase#ma-chase :is(.ch-ov p,.ch-btn){font-size:m
 }
 /* the result panel on phones: room between the export card, the score line, and the XP box (the line sat 6px under the card) */
 html.gs-page [data-ma-page] .gs-cardp .gs-cols > * + *{margin-top:20px!important}
+/* the intro keeps the same 16px between its parts when it runs in columns (phones): its words sat 5px above the red box (2026-12-15) */
+html.gs-page [data-ma-page] .gs-about .gs-cols > * + *{margin-top:16px!important}
+@media (max-height:600px) and (max-width:699px){html.gs-page [data-ma-page] .gs-about .gs-cols > * + *{margin-top:12px!important}}   /* the smallest phones: 12px, so no intro needs one more swipe */
 /* ...and when its export card is scaled down to fit a phone's screen (game-frame.js), each box keeps the width it was measured at,
    centered on its screen, so the scale holds the card whole instead of the card growing with the wider column */
 @media (max-width:699px){html.gs-page [data-ma-page] .gs-cardp[style*="zoom"] .gs-cols > *{max-width:calc(var(--gsvw,100vw) - 32px)!important;margin-left:auto!important;margin-right:auto!important}}
@@ -1039,6 +1068,9 @@ html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sgb-ph + .sg-how{margin-to
 /* The Levian on phones: its one-line score row keeps 12px or more between Segments, Best, Pause, and Restart (game-frame.js
    scales the pieces together to fit, never under 11px; pass 8: Segments and Best were 8.3px apart) */
 @media (max-width:699px){html.gs-page [data-ma-page] #ma-levian#ma-levian .lv-bar{column-gap:12px!important}}
+/* The Levian on a screen under 360 (QA 2026-12-11): tighter letters and button sides, so its score row needs less shrinking to fit
+   (the 12px between its pieces stays) */
+@media (max-width:359px){html.gs-page [data-ma-page] #ma-levian#ma-levian .lv-bar{letter-spacing:.02em!important}html.gs-page [data-ma-page] #ma-levian#ma-levian .lv-bar .lv-btn{padding:8px 6px!important;letter-spacing:.03em!important}}
 /* Hold the Wall!'s Best this week and its board: 12px or more between their lines (pass 8: 'Board closes in' was 10.5px over 'The
    board is resting.', the big 0 10px over 'No games yet this week.'; 9-9.5px in a browser that draws text at 16px) */
 html.gs-page [data-ma-page] #ma-holdwall#ma-holdwall .gs-part section.panel:not(.ctl){gap:max(14px,calc(14px / var(--gz,1)))!important}
@@ -1150,10 +1182,20 @@ html.gs-page [data-ma-page] .gs-fsbtn{display:inline-flex;align-items:center;jus
   background:transparent!important;color:inherit!important;border:2px solid currentColor!important;border-radius:0!important;line-height:1.2!important;cursor:pointer;white-space:nowrap;text-decoration:none;box-shadow:none!important}
 html.gs-page [data-ma-page] .gs-fsbtn:hover,html.gs-page [data-ma-page] .gs-fsbtn:focus-visible{background:rgba(162,245,144,.16)!important}
 /* the small one at the bottom left of the game's screen (the Scroll Bar's segments start 12px past it) */
-html.gs-page [data-ma-page] .gs-fsgo{position:absolute;left:max(16px,2vw);bottom:max(4px,calc(max(14px,2.4svh) - 14px));z-index:6;width:44px;height:44px;padding:11px;border:0;background:none;color:#a2f590;cursor:pointer;
+html.gs-page [data-ma-page] .gs-fsgo{position:absolute;left:max(16px,2vw);bottom:max(4px,calc(max(14px,2.4svh) - 14px));z-index:6;width:44px;height:44px;padding:9px;border:2px solid #a2f590;background:#0b170f;color:#a2f590;cursor:pointer;box-sizing:border-box;border-radius:0;
   display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
 html.gs-page [data-ma-page] .gs-fsgo svg{width:22px;height:22px;display:block}
 html.gs-page [data-ma-page] .gs-fsgo.on{opacity:1;visibility:visible}
+/* the arcade games: just the two-arrows icon, in the bottom right corner of the game's own screen (2026-12-10); the bottom-left
+   button is for the daily puzzles only, and the icon steps aside in full screen, where the X takes over */
+html.gs-has-fsin [data-ma-page] .gs-fsgo{display:none!important}
+html.gs-page [data-ma-page] .gs-fsin{position:absolute;right:8px;bottom:8px;z-index:5;width:40px;height:40px;padding:8px;margin:0;border:0;border-radius:0;background:none;
+  color:#fffffe;cursor:pointer;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 2px rgba(0,0,0,.9)) drop-shadow(0 1px 3px rgba(0,0,0,.7));opacity:.85}
+html.gs-page [data-ma-page] .gs-fsin svg{width:24px;height:24px;display:block;pointer-events:none}
+html.gs-page [data-ma-page] .gs-fsin:hover{opacity:1}
+html.gs-page [data-ma-page] .gs-fsin:focus-visible{outline:2px solid #a2f590;outline-offset:-2px;opacity:1}
+html.gs-fs .gs-fsin{display:none!important}
+html.gs-page [data-ma-page] .gs-fsgo:hover{background:#1d3a24}
 html.gs-page [data-ma-page] .gs-fsgo:focus-visible{outline:2px solid #a2f590;outline-offset:-2px}
 @media (max-width:699px){html.gs-page [data-ma-page] .gs-prog{left:72px!important}}
 /* in full screen: the game's screen fills the screen (game-frame.js sets its box), the X at its top right */
@@ -1212,10 +1254,57 @@ html.gs-page [data-ma-page] .thw-typebtn{display:none}
 html.gs-page [data-ma-page] .gs-cardbtns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:12px auto 0;max-width:100%;box-sizing:border-box}
 html.gs-page [data-ma-page] .gs-cardbtns > .gs-fsbtn{margin:0!important;flex:0 1 auto;min-width:0}
 html.gs-page [data-ma-page] #ma-holdwall .over .gs-cardbtns{margin-top:0}
+/* the Sound on / off icon beside them (sound effects, 2026-12-09): as tall as they are, square-ish, the icon centered */
+html.gs-page [data-ma-page] .gs-cardbtns > .gs-sfxbtn{display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;align-self:stretch;padding-left:12px!important;padding-right:12px!important;line-height:0}
+html.gs-page [data-ma-page] .gs-cardbtns > .gs-sfxbtn svg{width:max(18px,calc(15px / var(--gsz,1)));height:max(18px,calc(15px / var(--gsz,1)));flex:none}   /* 15px or more on screen, however small the card is drawn */
+/* ...and neither icon ever sits alone on a line (game-frame.js cardRows): the four go two by two, each word button with an icon beside
+   it. Hold the Wall!'s card has no How to play, so its two icons sit side by side under Full screen. */
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:stretch}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2 > .gs-fsbtn{grid-area:1/1}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2 > .gs-howbtn{grid-area:2/1}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2 > .gs-sfxbtn{grid-area:1/2}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2 > .gs-musbtn{grid-area:2/2}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2:not(:has(.gs-howbtn)) > .gs-fsbtn{grid-area:1/1/2/3}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2:not(:has(.gs-howbtn)) > .gs-sfxbtn{grid-area:2/1}
+html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2:not(:has(.gs-howbtn)) > .gs-musbtn{grid-area:2/2}
+/* a start card with less height than it needs (game-frame.js cardRows): gs-snug brings its title and buttons down a size, so the title is
+   never cut off (Sky Gauntlet's on a short laptop) and nothing lands on the words around the card (Hold the Wall!'s on a tablet);
+   gs-bare, when it's still short, also takes the title's line */
+html.gs-page [data-ma-page] .gs-snug > .gs-cardbtns{gap:calc(6px / var(--gsz,1));margin-top:0}
+html.gs-page [data-ma-page] .gs-snug > .gs-cardbtns > .gs-fsbtn{min-height:calc(34px / var(--gsz,1));padding:calc(3px / var(--gsz,1)) calc(10px / var(--gsz,1))!important;font-size:calc(11.6px / var(--gsz,1))!important;letter-spacing:.06em!important}
+html.gs-page [data-ma-page] .gs-snug > .gs-cardbtns > .gs-sfxbtn{padding-left:calc(7px / var(--gsz,1))!important;padding-right:calc(7px / var(--gsz,1))!important}
+html.gs-page [data-ma-page] .gs-bare > .gs-cardbtns{flex-wrap:nowrap;gap:calc(4px / var(--gsz,1))}
+html.gs-page [data-ma-page] .gs-bare > .gs-cardbtns > .gs-fsbtn{padding-left:calc(5px / var(--gsz,1))!important;padding-right:calc(5px / var(--gsz,1))!important}
+html.gs-page [data-ma-page] .gs-bare > .gs-cardbtns > .gs-sfxbtn{padding-left:calc(4px / var(--gsz,1))!important;padding-right:calc(4px / var(--gsz,1))!important}
+html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sg-ov{justify-content:safe center}
+html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sg-ov.gs-snug{padding:calc(14px / var(--gsz,1))}
+html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sg-ov.gs-snug h2{font-size:calc(25px / var(--gsz,1))}
+html.gs-page [data-ma-page] #ma-holdwall#ma-holdwall .over.gs-snug{gap:calc(9px / var(--gsz,1))!important;padding:calc(6px / var(--gsz,1)) calc(10px / var(--gsz,1))}
+html.gs-page [data-ma-page] #ma-holdwall#ma-holdwall .over.gs-bare{gap:calc(5px / var(--gsz,1))!important;padding:calc(2px / var(--gsz,1)) calc(4px / var(--gsz,1))}
+html.gs-page [data-ma-page] #ma-holdwall#ma-holdwall .over.gs-bare h2{display:none}
+@media (min-width:700px){html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sg-ov.gs-lean p,html.gs-page [data-ma-page] #ms-stack#ms-stack .ms-cover.gs-lean .ms-ctl{display:none}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2.gs-2line{grid-template-columns:min-content min-content;gap:calc(4px / var(--gsz,1))}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2.gs-2line > .gs-fsbtn:not(.gs-sfxbtn){width:auto;min-width:0;min-height:0;padding:calc(2px / var(--gsz,1)) calc(3.4px / var(--gsz,1))!important;white-space:normal!important;line-height:1.1!important;letter-spacing:.02em!important}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2.gs-2line > .gs-sfxbtn{min-width:min-content;min-height:0;padding:calc(2px / var(--gsz,1)) calc(4px / var(--gsz,1))!important}
+}
 @media (max-width:699px){
   html.gs-page [data-ma-page] .gs-cardbtns{gap:8px;flex-wrap:nowrap}
   html.gs-page [data-ma-page] .gs-cardbtns > .gs-fsbtn{min-height:calc(40px / var(--gsz,1));padding:calc(6px / var(--gsz,1)) calc(12px / var(--gsz,1))!important;font-size:max(12px,calc(12px / var(--gsz,1)))!important;letter-spacing:.06em!important}
   html.gs-page [data-ma-page] #ma-holdwall .over:has(.gs-cardbtns){gap:8px!important;padding:8px 12px!important;justify-content:center}
+  html.gs-page [data-ma-page] .gs-cardbtns > .gs-sfxbtn{padding-left:calc(6px / var(--gsz,1))!important;padding-right:calc(6px / var(--gsz,1))!important}
+  /* no room for the words on one line beside the icons (game-frame.js cardRows): two lines each, or two by two */
+  html.gs-page [data-ma-page] .gs-cardbtns:is(.gs-2line,.gs-2x2){gap:calc(6px / var(--gsz,1))}
+  html.gs-page [data-ma-page] .gs-cardbtns:is(.gs-2line,.gs-2x2) > .gs-fsbtn{padding:calc(4px / var(--gsz,1)) calc(6px / var(--gsz,1))!important;line-height:1.15!important}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-slim{gap:calc(4px / var(--gsz,1))}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-slim > .gs-fsbtn{padding-left:calc(3.4px / var(--gsz,1))!important;padding-right:calc(3.4px / var(--gsz,1))!important;letter-spacing:.02em!important}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-slim > .gs-sfxbtn{padding-left:calc(4.6px / var(--gsz,1))!important;padding-right:calc(4.6px / var(--gsz,1))!important}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2 > .gs-fsbtn{min-height:calc(36px / var(--gsz,1))}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2 > .gs-sfxbtn{min-width:min-content}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2.gs-2line{grid-template-columns:min-content min-content}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2x2.gs-2line > .gs-fsbtn:not(.gs-sfxbtn){width:auto;min-width:0}
+  html.gs-page [data-ma-page] .gs-cardbtns.gs-2line > .gs-fsbtn:not(.gs-sfxbtn){flex:none;width:min-content;min-width:min-content;white-space:normal!important}
+  html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sg-ov.gs-lean p:not(.sg-tip-touch),
+  html.gs-page [data-ma-page] #ms-stack#ms-stack .ms-cover.gs-lean .ms-ctl{display:none}
 }
 /* How to play over the game, with an X to close it */
 html.gs-page [data-ma-page] .gs-howov{position:absolute!important;inset:0;z-index:20;display:flex;flex-direction:column;gap:12px;padding:20px;box-sizing:border-box;background:#0b170f;color:#f3ead9;

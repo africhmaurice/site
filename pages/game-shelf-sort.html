@@ -1,6 +1,6 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- Generated copy of squarespace-game-shelf-sort.html from the treasure-hunt-leaderboard project. Edit it there, then run npm run publish. -->
 <!-- ============================================================
      Sort the Shelf - a daily game for the Cello's Gate Treasure Hunt.
@@ -50,7 +50,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-how{text-align:center;font-size:clamp(15px,1.8vw,18px);line-height:1.5;color:#213226;max-width:560px;margin:0 auto 22px}
 .hg-toast{min-height:28px;text-align:center;font-weight:700;font-size:17px;letter-spacing:.05em;color:#c53200;margin:14px 0 0}
 .hg-btn{display:inline-block;font-family:'Almarai',sans-serif;font-weight:700;font-size:16px;letter-spacing:.08em;text-decoration:none;color:#fffffe;background:#c53200;border:2px solid #111;padding:12px 24px;cursor:pointer;transition:transform .15s ease,background .15s ease}
-.hg-btn:hover{background:#ff4c0f;transform:scale(1.04)}
+.hg-btn:hover{background:#ff4c0f}
 .hg-btn.ghost{background:#fffffe;color:#111}
 .hg-btn.ghost:hover{background:#a2f590}
 .hg-btn[disabled]{opacity:.55;cursor:default;transform:none}
@@ -65,7 +65,7 @@ html,body{margin:0 !important;padding:0 !important}
 .hg-result.win .hg-answer{color:#a2f590}
 .hg-claim{display:inline-block;margin-top:22px;font-family:'Almarai',sans-serif;font-weight:700;font-size:17px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;padding:14px 30px;cursor:pointer;transition:transform .15s ease,background .15s ease}
 .hg-go{text-decoration:none;color:#fffffe !important}
-.hg-claim:hover{background:#ff4c0f;transform:scale(1.04)}
+.hg-claim:hover{background:#ff4c0f}
 .hg-claim[disabled]{opacity:.7;cursor:wait;transform:none}
 .hg-quiet{font-size:clamp(14px,1.7vw,16px) !important;margin-top:16px !important;opacity:.92}
 .hg-quiet a{color:inherit;text-decoration:underline;cursor:pointer}
@@ -100,8 +100,16 @@ html,body{margin:0 !important;padding:0 !important}
 .ss-book{position:relative;aspect-ratio:360/417;background:center/100% 100% no-repeat;border:0;padding:0;cursor:grab;touch-action:none;transition:transform .15s ease,filter .15s ease;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .ss-book span{position:absolute;left:8%;right:6%;top:27%;bottom:27%;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Almarai',sans-serif;font-weight:800;font-size:clamp(9px,1.55vw,14px);letter-spacing:.03em;line-height:1.15;overflow-wrap:normal;word-break:normal;hyphens:none;overflow:hidden}
 .ss-book:hover{transform:translateY(-3px)}
-.ss-book.on{transform:translateY(-9px) rotate(-3deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));outline:3px solid #0b170f;outline-offset:3px}
+/* a picked book: tipped, outlined, with a shadow. Its shadow is a box shadow, not a drop-shadow filter: a filter on a tipped book made
+   browsers lose some or all of its title (Maurice, 2026-12-10: 'some of the books when you click them, the words disappear'). It settles
+   a little smaller instead of lifting, so it and its outline stay in its own space: lifted 9px and tipped 3 degrees, it covered the
+   bottom of the book above it (QA 2026-12-11). Phones have their own flatter tip (game-frame.css) */
+.ss-book.on{transform:rotate(-2deg) scale(.94);filter:none;box-shadow:0 8px 12px rgba(0,0,0,.4);outline:3px solid #0b170f;outline-offset:3px}
 .ss-book.shake{animation:ss-shake .4s}
+/* the titles are measured (fit, wideBooks) with the books drawn flat for that moment and nothing sliding, so a picked book's tilt never
+   changes its size: it made a long one-word title (OATHKEEPER) drop from two columns to one when tapped (QA 2026-12-10) */
+.ss-grid.ss-measuring .ss-book{transform:none!important}
+.ss-grid.ss-settle .ss-book{transition:none!important}
 .ss-book.gone{visibility:hidden}
 .ss-ghost{position:fixed;z-index:99999;pointer-events:none;background:center/100% 100% no-repeat;transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .2s ease .5s;transform-origin:center}
 .ss-drag{position:fixed;z-index:99999;pointer-events:none;background:center/100% 100% no-repeat;opacity:.9;transform:rotate(-4deg) scale(1.05);filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
@@ -800,7 +808,7 @@ var HGShare = (function () {
     '.hg-badge{display:block;width:100%;max-width:560px;aspect-ratio:2/1;background:#0b170f;border:2px solid rgba(162,245,144,.35)}' +
     '.hg-share-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}' +
     '.hg-share-btns button{margin:0;min-width:220px;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:12px 20px;cursor:pointer;transition:transform .15s ease,background .15s ease}' +
-    '.hg-share-btns button:hover{background:#ff4c0f;transform:scale(1.04)}' +
+    '.hg-share-btns button:hover{background:#ff4c0f}' +
     '.hg-swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;border:0}' +
     '.hg-swatches legend{width:100%;padding:0;margin:0 0 10px;font-family:"Almarai",sans-serif;font-weight:700;font-size:14px;letter-spacing:.08em;color:#fffffe;text-align:center}' +
     '.hg-swatch{width:34px;height:34px;border:2px solid rgba(255,255,254,.55);border-radius:0;padding:0;cursor:pointer;transition:transform .12s ease}' +
@@ -972,7 +980,7 @@ var HGBoard = (function () {
     '.dbd-cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:clamp(48px,8vw,80px) 24px 24px;background:#0b170f;border:3px solid #111;text-align:center}' +
     '.dbd-cover h2{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.2;letter-spacing:.03em;color:#a2f590}' +
     '.dbd-cover button{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);letter-spacing:.08em;color:#fffffe;background:#c53200;border:2px solid #fffffe;border-radius:0;padding:16px 48px;cursor:pointer;transition:transform .15s ease,background .15s ease}' +
-    '.dbd-cover button:hover{background:#ff4c0f;transform:scale(1.04)}' +
+    '.dbd-cover button:hover{background:#ff4c0f}' +
     '.dbd-cover p{margin:0;font-family:"Almarai",sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;line-height:1.5;color:#fffffe;max-width:340px}' +
     '.dbd-line{text-align:center;font-family:"Almarai",sans-serif;font-weight:700;font-size:clamp(14px,1.7vw,16px);line-height:1.5;color:#213226;max-width:560px;margin:20px auto 0}' +
     '.dbd-note{font-size:clamp(14px,1.7vw,16px) !important;line-height:1.5 !important;margin:16px auto 0 !important}' +
@@ -1351,12 +1359,14 @@ HGServe.when(HG_GAME, function () {
   if (!g) return;
   var ART = 'https://africhmaurice.github.io/site/assets/shelf/';
   var P = JSON.parse(HG.b64(g.puzzle)), groups = P.groups, st = g.state, LIVES = 4, PER_SHELF = 10;
+  // sound effects (Maurice, 2026-12-09): a shelf sorted plays a coin, the fourth heals, running out of mistakes loses
+  function sfx(n, o) { try { if (window.MASfx) MASfx.play(n, o); } catch (e) {} }
   st.solved = st.solved || []; st.won = st.won || st.solved.slice(); st.miss = st.miss || 0; st.tried = st.tried || [];
   var order = st.order || HG.shuffle([].concat.apply([], groups.map(function (x) { return x.items; })), g.index * 7919 + 17);
   st.order = order;
   // Unsorted books: one of 16 shades (each main color, 10% darker, 10% and 20% lighter) (the same for everyone that day). A shelf, once sorted, is one color.
   var PALETTE = ['green-dark','green','green-light','green-lighter','emerald-dark','emerald','emerald-light','emerald-lighter','ember-dark','ember','ember-light','ember-lighter','violet-dark','violet','violet-light','violet-lighter'];
-  var LIGHT = { 'green-lighter': 1, 'emerald-light': 1, 'emerald-lighter': 1, 'ember-light': 1, 'ember-lighter': 1 };
+  var LIGHT = { 'green-light': 1, 'green-lighter': 1, 'emerald-light': 1, 'emerald-lighter': 1, 'ember-light': 1, 'ember-lighter': 1, 'violet-lighter': 1 };   // dark words on these (measured 2026-12-10: white was unreadable on green-light and violet-lighter)
   var SHELF_COLOUR = ['emerald', 'ember', 'violet', 'green'];
   // Where each shelf's books stand and where its front edge is, as % of the bookcase art's height.
   var SLOT_TOP = [3, 27.5, 51.5, 75], SLOT_BOTTOM = [24.4, 48.6, 71.9, 95], EDGE = [25.9, 50.1, 73.3, 96.6];
@@ -1367,6 +1377,10 @@ HGServe.when(HG_GAME, function () {
   function groupOf(item) { for (var i = 0; i < groups.length; i++) if (groups[i].items.indexOf(item) >= 0) return i; return -1; }
   function key(items) { return items.slice().sort().join('+'); }
   function textColour(c) { return LIGHT[c] ? '#0b170f' : '#fffffe'; }
+  // the spines are a shade darker than the covers of the same name, so they get their own list: dark words only where dark reads
+  // better than white on the spine itself (measured, 2026-12-10: the light ember spine reads better in white)
+  var SPINE_DARK = { 'green-light': 1, 'green-lighter': 1, 'emerald-light': 1, 'emerald-lighter': 1, 'ember-lighter': 1 };
+  function spineColour(c) { return SPINE_DARK[c] ? '#0b170f' : '#fffffe'; }
 
   // ---- the bookcase: one shelf per solved group, in the order solved ----
   // No bookcase (Maurice, 2026-11-13: "let's make it so that there is no shelf. it's just four sections, boxes, that when
@@ -1383,7 +1397,7 @@ HGServe.when(HG_GAME, function () {
       // 'use the spines to create stacks of 4 whenever they get it right')
       var tones = [c + '-dark', c, c + '-light', c + '-dark'];
       box.innerHTML = '<div class="ss-in"><b class="ss-sticker">' + HG.esc(groups[gi].name) + '</b><div class="ss-stack">' + groups[gi].items.map(function (it, j) {
-        var t = tones[j % 4]; return '<span class="ss-sp" style="background-image:url(' + ART + 'books/spine-' + t + '.png);color:' + textColour(t) + ';margin-left:' + [0, 6, -4, 3][j] + 'px">' + HG.esc(it) + '</span>'; }).join('') + '</div></div>';
+        var t = tones[j % 4]; return '<span class="ss-sp" style="background-image:url(' + ART + 'books/spine-' + t + '.png);color:' + spineColour(t) + ';margin-left:' + [0, 6, -4, 3][j] + 'px">' + HG.esc(it) + '</span>'; }).join('') + '</div></div>';
       box.title = groups[gi].name;
       caseEl.appendChild(box);
     }
@@ -1393,11 +1407,17 @@ HGServe.when(HG_GAME, function () {
   function fitBoxes() {
     // a title too long for its spine first gets the spine's whole width, then a smaller size, so it is never cut off (phones)
     Array.prototype.forEach.call(caseEl.querySelectorAll('.ss-sp'), function (p) {
+      // measured from the words themselves (centered text that overflows isn't always in scrollWidth), on screen, so a scaled box counts
       p.style.fontSize = ''; p.style.paddingLeft = ''; p.style.paddingRight = '';
-      if (p.scrollWidth <= p.clientWidth + 1) return;
+      var r = document.createRange(); r.selectNodeContents(p);
+      var k = p.offsetWidth ? p.getBoundingClientRect().width / p.offsetWidth : 1; if (!(k > 0)) k = 1;
+      var room = function () { var cs = getComputedStyle(p); return p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1; };
+      // too wide for the spine, or (phones, where titles may take two lines) too tall for it
+      var over = function () { var t = r.getBoundingClientRect(); return t.width / k > room() || t.height / k > p.clientHeight + 1; };
+      if (!over()) return;
       p.style.paddingLeft = p.style.paddingRight = '2px';
       var fs = parseFloat(getComputedStyle(p).fontSize);
-      while (p.scrollWidth > p.clientWidth + 1 && fs > 8) { fs -= 0.5; p.style.fontSize = fs + 'px'; }
+      while (over() && fs > 3) { fs -= 0.25; p.style.fontSize = fs + 'px'; }   // as small as it needs (Maurice, 2026-12-10)
     });
     Array.prototype.forEach.call(caseEl.querySelectorAll('.ss-in'), function (n) {
       n.style.zoom = ''; var b = n.parentNode, w = b.clientWidth - 16, h = b.clientHeight - 12;
@@ -1406,6 +1426,8 @@ HGServe.when(HG_GAME, function () {
     });
   }
   window.addEventListener('ma-zoom', fitBoxes);
+  window.addEventListener('resize', fitBoxes);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitBoxes(); });   // again once Almarai has loaded (it is wider than the stand-in)
   // shelf labels stay on one line: shrink the text until it fits
   function fitStickers() {
     Array.prototype.forEach.call(caseEl.querySelectorAll('.ss-sticker'), function (t) {
@@ -1437,28 +1459,47 @@ HGServe.when(HG_GAME, function () {
   // phones (game pages, three books to a row): a book whose title can't be drawn at 11px or more in its third of the row (a long
   // word, or three words or more) takes two thirds of the row instead, and a title of three words or more runs two words to a
   // line there, so every title stays readable (QA 2026-11-14: 7-9px on a 360 screen)
+  // Each title's choice is kept while the screen width and the font stay the same: a title right at the line (MORDECAI on a 320
+  // screen measured 69.09 against 68.99) could come out double-width on one drawing and single on the next, so a tap changed its
+  // size (QA 2026-12-11)
+  var wideKept = Object.create(null), wideKey = '';
   function wideBooks() {
     if (!document.documentElement.classList.contains('gs-page') || window.innerWidth >= 700) return;
-    Array.prototype.forEach.call(gridEl.querySelectorAll('.ss-book:not(.ss-wide) span'), function (s) {
-      var b = s.parentNode; s.style.transform = ''; s.style.left = ''; s.style.right = '';
-      var cw = s.clientWidth; if (!cw) return;
-      var k = s.getBoundingClientRect().width / cw; if (!(k > 0)) k = 1;
-      var words = (b.dataset.item || '').split(' ');
-      var was = s.style.fontSize; s.style.fontSize = '100px';
-      var r = document.createRange(), widest = 0; r.selectNodeContents(s);
-      Array.prototype.forEach.call(r.getClientRects(), function (q) { widest = Math.max(widest, q.width); });
-      s.style.fontSize = was;
-      // the widest word's width on screen drawn at 11.6px, against a third of the row on this screen (the card's edges and the gaps
-      // taken off); measured against the screen, not the card's scale, so a book marked wide never makes the others wide too
-      var need = widest * 11.6 / (100 * k), room = (Math.min(window.innerWidth, 699) - 78) / 3 * 0.88 - 2;
-      if (words.length >= 3 || need > room) {
-        b.classList.add('ss-wide');
-        if (words.length >= 3) s.innerHTML = HG.esc(b.dataset.item);
+    var key = window.innerWidth + '|' + (document.fonts && document.fonts.check ? document.fonts.check("800 16px 'Almarai'") : 1);
+    if (key !== wideKey) { wideKept = Object.create(null); wideKey = key; }
+    Array.prototype.forEach.call(gridEl.querySelectorAll('.ss-book span'), function (s) {
+      var b = s.parentNode, it = b.dataset.item || '', words = it.split(' ');
+      s.style.transform = ''; s.style.left = ''; s.style.right = '';
+      if (!(it in wideKept)) {
+        // (measured as a single-width book)
+        if (b.classList.contains('ss-wide')) { b.classList.remove('ss-wide'); s.innerHTML = HG.esc(it).split(' ').join('<br>'); }
+        var cw = s.clientWidth; if (!cw) return;
+        var k = s.getBoundingClientRect().width / cw; if (!(k > 0)) k = 1;
+        var was = s.style.fontSize; s.style.fontSize = '100px';
+        var r = document.createRange(), widest = 0; r.selectNodeContents(s);
+        Array.prototype.forEach.call(r.getClientRects(), function (q) { widest = Math.max(widest, q.width); });
+        s.style.fontSize = was;
+        // the widest word's width on screen drawn at 11.6px, against a third of the row on this screen (the card's edges and the gaps
+        // taken off); measured against the screen, not the card's scale, so a book marked wide never makes the others wide too
+        var need = widest * 11.6 / (100 * k), room = (Math.min(window.innerWidth, 699) - 78) / 3 * 0.88 - 2;
+        wideKept[it] = words.length >= 3 || need > room;
+      }
+      var wide = wideKept[it];
+      if (wide !== b.classList.contains('ss-wide')) {
+        b.classList.toggle('ss-wide', wide);
+        s.innerHTML = wide && words.length >= 3 ? HG.esc(it) : HG.esc(it).split(' ').join('<br>');
       }
     });
   }
   // long words shrink until they fit their cover instead of being cut off
   function fit() {
+    gridEl.classList.add('ss-measuring', 'ss-settle');
+    try { fitNow(); } finally {
+      gridEl.classList.remove('ss-measuring'); void gridEl.offsetWidth;   // the tilt comes back at once, not sliding in
+      requestAnimationFrame(function () { gridEl.classList.remove('ss-settle'); });
+    }
+  }
+  function fitNow() {
     wideBooks();
     Array.prototype.forEach.call(gridEl.querySelectorAll('.ss-book span'), function (s) {
       var w = s.parentNode.clientWidth; if (!w) return;
@@ -1490,20 +1531,41 @@ HGServe.when(HG_GAME, function () {
   function paint(fresh) { paintCase(fresh); paintBooks(); }
   function toggle(it) {
     if (st.done || animating) return;
-    var k = sel.indexOf(it); if (k >= 0) sel.splice(k, 1); else if (sel.length < 4) sel.push(it);
-    paintBooks();
+    // (Maurice 2026-12-11: 'when you click the books, can you add a "select" sound': a book slides off the shelf when picked, and
+    // back, more quietly, when put back; his hardback book pack). The pick-up is now the hardback book closing he downloaded
+    // (Maurice 2026-12-14: 'use the sound I just downloaded when you pick up a book'), leveled to where the old one sat
+    var k = sel.indexOf(it); if (k >= 0) { sel.splice(k, 1); sfx('bookback', { vol: 0.7, gap: 0 }); } else if (sel.length < 4) { sel.push(it); sfx('bookpick', { vol: 0.55, gap: 0 }); }
+    markBooks();
+  }
+  // the books on the board as they are, each shown picked or not at once (the board isn't drawn again: the pressed book has to stay
+  // the same one until the finger lets go)
+  function markBooks() {
+    gridEl.classList.add('ss-settle');
+    Array.prototype.forEach.call(gridEl.querySelectorAll('.ss-book'), function (b) { var on = sel.indexOf(b.dataset.item) >= 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    void gridEl.offsetWidth; requestAnimationFrame(function () { gridEl.classList.remove('ss-settle'); });
+    goBtn.disabled = sel.length !== 4 || !!st.done || animating;
   }
 
   // ---- tap to pick, or drag a book onto the bookcase ----
+  // A book is picked, or put back, as it is pressed, with its sound, not when the press lets go (Maurice 2026-12-15: 'there's too much
+  // of a delay in the book sound when you pick it up', then 'the sounds for picking up and putting down a book still come in a little
+  // late'). A picked book can be dragged too: once its press has gone 40px it is a drag, and the book is picked again.
   var drag = null;
   gridEl.addEventListener('pointerdown', function (e) {
-    var b = e.target.closest('.ss-book'); if (!b || st.done || animating) return;
-    drag = { b: b, x: e.clientX, y: e.clientY, moved: false, ghost: null };
+    var b = e.target.closest('.ss-book'); if (!b || e.button > 0 || st.done || animating) return;
+    if (drag && drag.ghost) { drag.ghost.remove(); caseEl.classList.remove('drop'); }   // (a second finger: the newest press is the one followed)
+    var did = sel.indexOf(b.dataset.item) >= 0 ? 'back' : sel.length < 4 ? 'pick' : '';   // (a fifth book: nothing)
+    drag = { b: b, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, ghost: null, did: did };
+    b.answered = !!did;   // (this press has done its work, so the click that ends it counts for nothing)
+    if (did) toggle(b.dataset.item);
     if (b.setPointerCapture) b.setPointerCapture(e.pointerId);
   });
+  gridEl.addEventListener('keydown', function (e) { var b = e.target.closest('.ss-book'); if (b) b.answered = false; });
   gridEl.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    if (!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 10) return;
+    if (!drag || e.pointerId !== drag.id) return;
+    var gone = Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
+    if (!drag.moved && gone < 10) return;
+    if (gone >= 40 && drag.did === 'back') { drag.did = ''; repick(drag.b.dataset.item); }
     if (!drag.moved) {
       drag.moved = true; var r = drag.b.getBoundingClientRect();
       var gh = document.createElement('div'); gh.className = 'ss-drag'; gh.style.backgroundImage = drag.b.style.backgroundImage;
@@ -1515,27 +1577,34 @@ HGServe.when(HG_GAME, function () {
     caseEl.classList.toggle('drop', e.clientX > c.left && e.clientX < c.right && e.clientY > c.top && e.clientY < c.bottom);
   });
   function endDrag(e) {
-    if (!drag) return;
+    if (!drag || e.pointerId !== drag.id) return;
     var d = drag; drag = null; caseEl.classList.remove('drop');
     if (d.ghost) d.ghost.remove();
     var it = d.b.dataset.item;
-    if (!d.moved) return;          // a plain tap: the click handler below picks the book
-    justDragged = Date.now();   // (the browser's own click can come a moment later: it never counts too)
-    var c = caseEl.getBoundingClientRect();
+    if (!d.moved) return;          // a plain tap: the press has answered it
+    d.b.answered = true;   // (the browser's own click can come a moment later: it never counts too)
+    var c = caseEl.getBoundingClientRect(), tap = Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < 40;
     if (e.clientX > c.left && e.clientX < c.right && e.clientY > c.top && e.clientY < c.bottom) {
-      if (sel.indexOf(it) < 0) { if (sel.length >= 4) return HG.toast('FOUR BOOKS AT A TIME'); sel.push(it); }
-      paintBooks();
+      if (!repick(it)) return HG.toast('FOUR BOOKS AT A TIME');
       if (sel.length === 4) submit();
     }
     // a tap whose finger slid a little (under 40px) and let go off the bookcase is still a tap (Maurice's players, 2026-11-15: taps on
-    // a phone drift as the finger lifts)
-    else if (Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y) < 40) toggle(it);
+    // a phone drift as the finger lifts), and the press has answered it. Carried farther and let go anywhere else, a book just picked
+    // goes back
+    else if (!tap && d.did === 'pick') toggle(it);
   }
+  // a book this press had put back turns out to be dragged: picked again, without a second sound (false: four others are picked)
+  function repick(it) { if (sel.indexOf(it) >= 0) return true; if (sel.length >= 4) return false; sel.push(it); markBooks(); return true; }
   gridEl.addEventListener('pointerup', endDrag);
-  // taps, clicks and the keyboard (Enter/Space on a book) all arrive here
-  var justDragged = 0;
-  gridEl.addEventListener('click', function (e) { var b = e.target.closest('.ss-book'); if (b && Date.now() - justDragged > 400) toggle(b.dataset.item); });
-  gridEl.addEventListener('pointercancel', function () { if (drag && drag.ghost) drag.ghost.remove(); drag = null; caseEl.classList.remove('drop'); });
+  // taps, clicks and the keyboard (Enter/Space on a book) all arrive here; a click whose press was already answered ends here
+  gridEl.addEventListener('click', function (e) { var b = e.target.closest('.ss-book'); if (!b) return; if (b.answered) b.answered = false; else toggle(b.dataset.item); });
+  // (a press the phone takes over, for a call or its own gesture: what it did is undone, without a sound)
+  gridEl.addEventListener('pointercancel', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag, k = sel.indexOf(d.b.dataset.item); drag = null; caseEl.classList.remove('drop'); if (d.ghost) d.ghost.remove();
+    if (d.did === 'pick' && k >= 0) { sel.splice(k, 1); markBooks(); } else if (d.did === 'back') repick(d.b.dataset.item);
+    d.b.answered = false;
+  });
 
   document.getElementById('ss-shuffle').onclick = function () { order = st.order = HG.shuffle(order, Date.now() & 0xffff); paintBooks(); };
   document.getElementById('ss-clear').onclick = function () { sel = []; paintBooks(); };
@@ -1556,7 +1625,7 @@ HGServe.when(HG_GAME, function () {
       setTimeout(function () {
         animating = false;
         for (var i = 0; i < 4; i++) if (st.solved.indexOf(i) < 0) st.solved.push(i);
-        st.done = 'lose'; sel = []; paint(); endLose();
+        st.done = 'lose'; sel = []; paint(); sfx('lose'); endLose();
       }, 450);
       return;
     }
@@ -1567,6 +1636,7 @@ HGServe.when(HG_GAME, function () {
   // A correct group: each cover flies to the next empty shelf, turns to the right, and lands as its spine.
   function shelve(gi) {
     animating = true; goBtn.disabled = true;
+    sfx('riffle', { vol: 0.65, gap: 0 });   // (Maurice 2026-12-11: 'shuffling papers when they fly up to the top'; 12/13: 'choose a different page flutter sound': now a thick book's pages thumbed through)
     var slotIndex = st.solved.length, c = caseEl.getBoundingClientRect();
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     // the books fly into the next empty box and fold into it
@@ -1595,7 +1665,7 @@ HGServe.when(HG_GAME, function () {
     setTimeout(function () {
       st.solved.push(gi); st.won.push(gi); sel = []; animating = false;
       paint(gi);
-      if (st.solved.length === 4) finish(); else HG.toast('SORTED!');
+      if (st.solved.length === 4) { sfx('heal'); finish(); } else { sfx('coin', { vol: 0.5, gap: 60 }); HG.toast('SORTED!'); }
     }, still ? 0 : 560);
   }
 

@@ -1,5 +1,5 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
 <script>
 /* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
    1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
@@ -65,7 +65,7 @@ window.HGRunClock = window.HGRunClock || (function () {
   return { flush: flush, pending: function () { return load().length; } };
 })();
 </script>
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- ============================================================
      MASTER STACKER. Lives at /master-stacker. Rebuilt 10/26 from the swing-and-drop stack into a falling-crate arcade game (Maurice:
      "Let's make a tetris-style game! Let me make the crates and stacks.") that is deliberately its own game, not a Tetris clone.
@@ -718,7 +718,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     cur={t:t,c:c,r:0,x:DROP0+Math.floor((DROP1-DROP0+1-dm.w)/2),y:0,id:++nextId};
     landT=0;resets=0;acc=0;paintSlip();
     if(!fits(cur.c,cur.x,cur.y)){gameOver();return;}
-    mode='run';
+    mode='run';sfx('tick',{vol:.6,gap:0});
   }
 
   /* ---- moves ---- */
@@ -730,7 +730,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   function hard(){if(mode!=='run')return;while(fits(cur.c,cur.x,cur.y+1))cur.y++;lock();}
   function lock(){
     cur.c.forEach(function(p){var gy=cur.y+p[1];if(gy>=0)grid[gy][cur.x+p[0]]={t:cur.t,id:cur.id,u:p[0],v:p[1],r:cur.r};});
-    cur=null;chain=0;resolve();
+    cur=null;chain=0;sfx('land',{vol:.8,gap:0});resolve();
   }
 
   /* ---- shipping: full rows only (10/27: the same-cargo group bonus is gone) ---- */
@@ -744,7 +744,8 @@ window.TrenchXP = window.TrenchXP || (function () {
       pts+=10*level*chain;
       lifters.push({x:cx,y:cy,t:c.t,id:c.id,u:c.u,v:c.v,r:c.r});});
     keys.forEach(function(k){k=+k;grid[Math.floor(k/COLS)][k%COLS]=null;});
-    n=keys.length;score+=pts;shipped+=n;level=1+Math.floor(shipped/PER_LEVEL);
+    var lv0=level;n=keys.length;score+=pts;shipped+=n;level=1+Math.floor(shipped/PER_LEVEL);
+    sfx('shipzip',{vol:.75,gap:0});if(level>lv0)setTimeout(function(){sfx('heal',{vol:.55,gap:0});},1450);   // rows shipped: the airship comes in with a whoosh, zips up, and whooshes off (Maurice, 2026-12-10), then the level-up sound when they lift the level
     var top=ROWS;lifters.forEach(function(l){top=Math.min(top,l.y);});
     pops.push({x:COLS/2,y:top-.5,s:'+'+pts,t0:now(),c:'#fffffe'});
     if(chain>1)pops.push({x:COLS/2,y:top+.7,s:'Chain x'+chain,t0:now(),c:'#c3a6ff'});
@@ -771,8 +772,9 @@ window.TrenchXP = window.TrenchXP || (function () {
     return moved;
   }
 
+  function sfx(n,o){try{if(window.MASfx)MASfx.play(n,o);}catch(e){}}   // sound effects (Maurice, 2026-12-09): assets/sfx.js
   function gameOver(){
-    mode='over';topped=now();ctl();stage.classList.remove('live');
+    mode='over';topped=now();ctl();stage.classList.remove('live');sfx('lose');
     var nbst=score>best;if(nbst){best=score;store(best);}
     $('.ms-fs').textContent=fmt(score);$('.ms-nb').hidden=!nbst;hud();
     $('.ms-stats').textContent='ROWS '+rowsShipped()+'  ·  LEVEL '+level;   /* the share card's stats line */

@@ -1,5 +1,5 @@
 <!-- Edited by hand 2026-11-12 (page redesign, sandbox): the frame around the game (the Arcade switcher, the name and its lines, the ground around the board) comes from assets/game-frame.css, linked on the next line; the sideways row of panels (game, How to play, leaderboards, the Arcade) comes from assets/game-frame.js, on the line after. The generator that wrote this file doesn't know about it, so rerunning it would drop the new frame. -->
-<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=15" onload="window.maCiRelines&&window.maCiRelines()">
+<link rel="stylesheet" href="https://africhmaurice.github.io/site/assets/game-frame.css?v=17" onload="window.maCiRelines&&window.maCiRelines()">
 <script>
 /* ARCADE RUNS ON THE CLOCK + SCORE RESEND (Maurice, 2026-12-07). Two jobs, for every arcade board on this page:
    1. When a run starts (the web app's ...start call), the daily clock (a fast Cloudflare Worker) is asked for a signed
@@ -65,7 +65,7 @@ window.HGRunClock = window.HGRunClock || (function () {
   return { flush: flush, pending: function () { return load().length; } };
 })();
 </script>
-<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=16"></script>
+<script src="https://africhmaurice.github.io/site/assets/game-frame.js?v=18"></script>
 <!-- ============================================================
      TRENCH RUN (named by Maurice 10/12; was Sky Chase). Rebuilt 10/15 as its own kind of game
      (Maurice: "make it as different as possible", bigger and longer boards, no ghost mechanic, no side-to-side crossing).
@@ -82,14 +82,16 @@ window.HGRunClock = window.HGRunClock || (function () {
        from the light and tracks you through the maze for 8 seconds.
        Cannons fire down long corridors; the corridor flashes Scarlet first as a warning.
        Forcefield doors open and close on a beat.
-     Help: boost currents (Teal chevrons) throw the ship 5 tiles up. Three Crest checkpoints per board (+250) set where
-     you come back after being shot down. Two rubies per board cloak the ship for 6 seconds (less on later boards):
-     nothing can touch you, and searchlights can't see you. Brass Point appears after the first and second checkpoints:
-     10 seconds of shots; a hit knocks out a patrol for 8 s or destroys a hunter (+150). Chests every 18-26 s (+500).
-     Three lives. Shot down: 74-boom-1..4. Controls: arrow keys or WASD, P or Esc to pause; phones swipe or use the pad.
+     Help: boost currents (Teal chevrons) throw the ship 5 tiles up. One Mark of the Crest per board (named by Maurice
+     12/15, drawn with his lit torches; +250; it took the place of the three checkpoints) turns the ship white for 10 seconds: it cuts through patrol ships and
+     hunters and destroys them (+150 each, gone for the rest of the board). Cannonballs still hit it. Two rubies per board
+     cloak the ship for 6 seconds (less on later boards): nothing can touch you, and searchlights can't see you. Brass Point
+     appears when the gate reaches 33% and again at 66%: 10 seconds of shots; a hit knocks out a patrol for 8 s or destroys a hunter (+150). Chests every 18-26 s (+500).
+     Three lives. Shot down: 74-boom-1..4, then the ship comes back where it was and nothing can touch it for 2 seconds
+     (Maurice 12/15). Controls: arrow keys or WASD, P or Esc to pause; phones swipe or use the pad.
      Pauses itself when the tab is hidden. Reduced motion: no flashing, spinning, or bobbing.
      DRAFT (all copy here is mine, Maurice to approve): the intro line, the weekly line, "Ready to fly?", tips, "Set sail",
-     "Ready", "The gate is open", "Spotted", "Boost", "Checkpoint", "Cloaked", "Board clear",
+     "Ready", "The gate is open", "Spotted", "Boost", "Cloaked", "Board clear",
      "Shot down", "Play again", "Paused", "Resume",
      HUD labels Score / Board / Gate / Lives / Pause.
      PAUSE (Maurice 10/19): Pause, P, or Esc (and a hidden tab) freezes every clock, ship, beam, cannon, door, and timer;
@@ -152,7 +154,7 @@ window.HGRunClock = window.HGRunClock || (function () {
 /* the start tip stays readable when the frame shrinks the game to fit */
 #ma-chase .ch-start p{font-size:clamp(20px,2.4vw,22px);font-weight:800;line-height:1.4;text-wrap:balance}
 #ma-chase .ch-btn{margin:0;padding:12px 24px;border:2px solid #0b170f;background:#c53200;color:#fffffe;font:700 15px/1.2 'Almarai',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .15s ease,transform .15s ease}
-#ma-chase .ch-btn:hover{background:#ff4c0f;transform:scale(1.04)}
+#ma-chase .ch-btn:hover{background:#ff4c0f}
 #ma-chase .ch-btn.ghost{background:none;border:1px solid rgba(243,234,217,.5);color:#f3ead9}
 #ma-chase .ch-btn.ghost:hover{border-color:#89fbcb;color:#89fbcb;background:none}
 #ma-chase .ch-btn:focus-visible,#ma-chase .ch-pausebtn:focus-visible,#ma-chase .ch-pad button:focus-visible{outline:2px solid #89fbcb;outline-offset:3px}
@@ -345,7 +347,7 @@ window.TrenchXP = window.TrenchXP || (function () {
 <!-- ARCADE-TABS:END -->
   <div class="ch-wrap">
     <h1>Trench Run</h1>
-    <p class="ch-sub">Fly up the trench and score enough to open the gate at the top. Grab spinning coins, ride the boost currents, and stay out of the searchlights. A ruby cloaks your ship. The Brass Point lets you shoot back.</p>
+    <p class="ch-sub">Fly up the trench and score enough to open the gate at the top. Grab spinning coins, ride the boost currents, and stay out of the searchlights. A ruby cloaks your ship. The Mark of the Crest cuts through enemy ships. The Brass Point lets you shoot back.</p>
     <p class="ch-weekly">Weekly leaderboard: the top score at 11:59 PM ET every Friday wins 5,000 Discord XP. Then the board resets for a new week. Every day you play also earns 100 XP in the Trench Community Discord (once a day for each game) and keeps your streak going.</p>
     <div class="ch-game">
       <div class="ch-cols">
@@ -391,7 +393,7 @@ window.TrenchXP = window.TrenchXP || (function () {
             <div class="tk-sec">
               <p class="tk-h">Your airship</p>
               <ul>
-                    <li><span class="tk-i"><img src="https://africhmaurice.github.io/site/assets/games/74-ship.png" alt="" loading="lazy"></span><span class="tk-t"><b>Fly up the trench.</b>Arrow keys or WASD; on a phone, swipe or use the pad. P or Esc pauses. You start with 3 lives.</span></li>
+                    <li><span class="tk-i"><img src="https://africhmaurice.github.io/site/assets/games/74-ship.png" alt="" loading="lazy"></span><span class="tk-t"><b>Fly up the trench.</b>Arrow keys or WASD; on a phone, swipe or use the pad. P or Esc pauses. You start with 3 lives. After a crash, you come back where you were, safe for 2 seconds.</span></li>
               </ul>
             </div>
             <div class="tk-sec">
@@ -406,10 +408,10 @@ window.TrenchXP = window.TrenchXP || (function () {
                 <p class="tk-h">Grab these</p>
                 <ul>
                     <li><span class="tk-i g" style="--g:255,214,120"><img src="https://africhmaurice.github.io/site/assets/games/77-coin.png" alt="" loading="lazy"></span><span class="tk-t"><b>Coin</b>+10, and it counts toward opening the gate.</span></li>
-                    <li><span class="tk-i g" style="--g:255,255,254"><img src="https://africhmaurice.github.io/site/assets/games/80-crest.webp" alt="" loading="lazy"></span><span class="tk-t"><b>Crest checkpoint</b>+250. Three on every board. After you’re shot down, you come back at the last one you passed.</span></li>
+                    <li><span class="tk-i g" style="--g:255,255,254"><img src="https://africhmaurice.github.io/site/assets/games/132-torches-lit.webp" alt="" loading="lazy"></span><span class="tk-t"><b>Mark of the Crest</b>+250. One per board. Your ship turns white for 10 seconds and destroys the ships it touches (+150 each).</span></li>
                     <li><span class="tk-i g" style="--g:137,251,203"><img src="https://africhmaurice.github.io/site/assets/games/77-boost.png" alt="" loading="lazy"></span><span class="tk-t"><b>Boost current</b>Throws your ship 5 tiles up the trench.</span></li>
                     <li><span class="tk-i g" style="--g:255,76,15"><img src="https://africhmaurice.github.io/site/assets/games/74-ruby.png" alt="" loading="lazy"></span><span class="tk-t"><b>Ruby</b>Cloaks your ship for 6 seconds (less on later boards): nothing can touch you, and searchlights can’t see you. Two on every board.</span></li>
-                    <li><span class="tk-i g" style="--g:255,214,120"><img src="https://africhmaurice.github.io/site/assets/games/brass-point.png" alt="" loading="lazy"></span><span class="tk-t"><b>Brass Point</b>Comes after the first and second checkpoints: 10 seconds of shots. A hit knocks out a patrol ship for 8 seconds or destroys a hunter (+150).</span></li>
+                    <li><span class="tk-i g" style="--g:255,214,120"><img src="https://africhmaurice.github.io/site/assets/games/brass-point.png" alt="" loading="lazy"></span><span class="tk-t"><b>Brass Point</b>Comes when the gate hits 33% and 66%: 10 seconds of shots. A hit knocks out a patrol ship for 8 seconds or destroys a hunter (+150).</span></li>
                     <li><span class="tk-i g" style="--g:255,214,120"><img src="https://africhmaurice.github.io/site/assets/games/golden-chest.png" alt="" loading="lazy"></span><span class="tk-t"><b>Golden chest</b>+500. One shows up every 18 to 26 seconds.</span></li>
                 </ul>
               </div>
@@ -419,13 +421,13 @@ window.TrenchXP = window.TrenchXP || (function () {
                     <li><span class="tk-i"><img src="https://africhmaurice.github.io/site/assets/games/74-rival.png" alt="" loading="lazy"></span><span class="tk-t"><b>Patrol ship</b>Flies back and forth along a straight run. One touch and you’re shot down.</span></li>
                     <li><span class="tk-i"><img src="https://africhmaurice.github.io/site/assets/games/77-searchlight.png" alt="" loading="lazy"></span><span class="tk-t"><b>Searchlight</b>Swings its beam every 1.6 seconds. Get caught in it and a hunter launches from the light.</span></li>
                     <li><span class="tk-i g" style="--g:255,76,15"><img src="https://africhmaurice.github.io/site/assets/games/74-rival.png" alt="" loading="lazy"></span><span class="tk-t"><b>Hunter</b>A Scarlet rival that tracks you through the maze for 8 seconds.</span></li>
-                    <li><span class="tk-i"><img src="https://africhmaurice.github.io/site/assets/games/77-cannon.png" alt="" loading="lazy"></span><span class="tk-t"><b>Cannon</b>Fires down a long corridor. The corridor flashes Scarlet first, as a warning.</span></li>
+                    <li><span class="tk-i"><img src="https://africhmaurice.github.io/site/assets/games/77-cannon.png" alt="" loading="lazy"></span><span class="tk-t"><b>Cannon</b>Fires down a long corridor. The corridor flashes Scarlet first, as a warning. The Mark of the Crest can’t stop it.</span></li>
                 </ul>
               </div>
             </div>
             <div class="tk-sec">
               <p class="tk-h">Scoring</p>
-              <p>Your score is everything you collect: coins, checkpoints, gates, chests, and hunters. The top score at 11:59 PM ET every Friday wins 5,000 Discord XP.</p>
+              <p>Your score adds up coins, the Mark of the Crest, rubies, chests, gates, and every ship you take down. The top score at 11:59 PM ET every Friday wins 5,000 Discord XP.</p>
             </div>
           </section>
         </div>
@@ -442,7 +444,7 @@ window.TrenchXP = window.TrenchXP || (function () {
               <li>Coins open the gate: collect 60% of a board’s coins.</li>
               <li>Ride the boost currents, and stay out of the searchlights.</li>
               <li>Rubies cloak your ship. Brass Point lets you shoot back.</li>
-              <li>Crest checkpoints save your spot.</li>
+              <li>Grab the Mark of the Crest to cut through enemy ships.</li>
               <li>Check the key for everything else!</li>
               <li>Top score on the board at 11:59 PM ET Friday wins 5,000 Discord XP. Then a new week starts.</li>
             </ul>
@@ -498,14 +500,17 @@ window.TrenchXP = window.TrenchXP || (function () {
     take(START);take(EXIT);
     function free(c,r){return !MAZE[r][c]&&!used[c+','+r];}
     function deadEnds(){var o=[];for(var r=1;r<ROWS-1;r++)for(var c=1;c<COLS-1;c++)if(free(c,r)&&nOpen(c,r)===1)o.push([c,r]);return o;}
-    /* three Crest keys: the farthest dead end in the lower, middle and upper thirds */
-    L={keys:[],rubies:[],patrols:[],lights:[],cannons:[],boosts:[],doors:[]};
+    /* the Mark of the Crest (his lit torches; "torch" in this code): one on each board, at the farthest dead end of its middle, upper, or lower third (the next third each board). All three
+       spots are still looked up first, in the same order, so the rest of every board stays as players know it */
+    L={torch:null,rubies:[],patrols:[],lights:[],cannons:[],boosts:[],doors:[]};
     var bands=[[Math.floor(ROWS*.62),ROWS-6],[Math.floor(ROWS*.34),Math.floor(ROWS*.62)],[3,Math.floor(ROWS*.34)]];
+    var spots=[];
     bands.forEach(function(bd){
       var best=null,bv=-1;deadEnds().forEach(function(t){if(t[1]<bd[0]||t[1]>=bd[1])return;var v=dist[t[1]][t[0]];if(v>bv){bv=v;best=t;}});
       if(!best){for(var r=bd[0];r<bd[1]&&!best;r++)for(var c=1;c<COLS-1;c++)if(free(c,r)){best=[c,r];break;}}
-      L.keys.push(take(best));
+      spots.push(take(best));
     });
+    L.torch=spots[b%3];
     /* straight runs: where patrols, cannons and boost currents go */
     var runs=[];
     for(var r3=1;r3<ROWS-1;r3++){var s=null;for(var c3=1;c3<=COLS-1;c3++){var op=c3<COLS-1&&!MAZE[r3][c3];if(op&&s===null)s=c3;if(!op&&s!==null){if(c3-s>=4)runs.push({h:1,a:[s,r3],b:[c3-1,r3],len:c3-s});s=null;}}}
@@ -537,7 +542,8 @@ window.TrenchXP = window.TrenchXP || (function () {
     var low=opens.filter(function(t){return t[1]>ROWS*.5&&t[1]<ROWS-5;}),high=opens.filter(function(t){return t[1]<ROWS*.45;});
     if(low.length)L.rubies.push(take(low[Math.floor(R()*low.length)]));
     if(high.length)L.rubies.push(take(high[Math.floor(R()*high.length)]));
-    /* coins everywhere else */
+    /* coins everywhere else (the two spots without the torch too) */
+    spots.forEach(function(t){if(t!==L.torch)used[key(t)]=0;});
     coins=[];coinsLeft=0;
     for(var r8=0;r8<ROWS;r8++){coins.push([]);for(var c8=0;c8<COLS;c8++){var v=!MAZE[r8][c8]&&!used[c8+','+r8]&&!isBoost(c8,r8)?1:0;coins[r8].push(v);if(v)coinsLeft++;}}
     function onPatrol(t){for(var i=0;i<L.patrols.length;i++){var p=L.patrols[i];if(p.h?(t[1]===p.a[1]&&t[0]>=p.a[0]&&t[0]<=p.b[0]):(t[0]===p.a[0]&&t[1]>=p.a[1]&&t[1]<=p.b[1]))return true;}return false;}
@@ -574,7 +580,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   function pic(f,onload){var i=new Image();if(onload)i.onload=onload;i.src=ART+f;return i;}
   function ok(i){return i&&i.complete&&i.naturalWidth>0;}
   var boomImg=[pic('74-boom-1.png'),pic('74-boom-2.png'),pic('74-boom-3.png'),pic('74-boom-4.png')];
-  var coinStrip=pic('77-coin-spin.png?v=32'),coinImg=pic('77-coin.png'),cornerImg=pic('77-corner.png',function(){cacheWalls();draw();}),shotImg=pic('77-shot.png'),cannonImg=pic('77-cannon.png'),boostImg=pic('77-boost.png'),gateImg=pic('77-gate.png'),beamImg=pic('77-searchlight.png'),brassImg=pic('brass-point.png'),chestImg=pic('golden-chest.png'),crestImg=pic('80-crest.webp'),ballImg=pic('74-cannonball.png');
+  var coinStrip=pic('77-coin-spin.png?v=32'),coinImg=pic('77-coin.png'),cornerImg=pic('77-corner.png',function(){cacheWalls();draw();}),shotImg=pic('77-shot.png'),cannonImg=pic('77-cannon.png'),boostImg=pic('77-boost.png'),gateImg=pic('77-gate.png'),beamImg=pic('77-searchlight.png'),brassImg=pic('brass-point.png'),chestImg=pic('golden-chest.png'),torchImg=pic('132-torches-lit.webp'),whiteImg=pic('77-ship-white.png'),cutImg=pic('78-torch-slash.png'),ballImg=pic('74-cannonball.png');
   var shipImg=pic('74-ship.png'),rivalImg=pic('74-rival.png'),rubyImg=pic('74-ruby.png'),wallImg=pic('77-wall.png',function(){cacheWalls();draw();});
   var tinted={};
   function tint(img,col,a){
@@ -587,20 +593,21 @@ window.TrenchXP = window.TrenchXP || (function () {
 
   /* ---- game state ---- */
   var T=24,dpr=1,cache=null,VIS=20,camY=0;
-  var state='title',paused=false,board=1,score=0,lives=3,coins=[],coinsLeft=0,keysGot=0,checkpoint=null,boardPts=0,need=0,gateWas=false;
+  var state='title',paused=false,board=1,score=0,lives=3,coins=[],coinsLeft=0,boardPts=0,need=0,gateWas=false;
   var player=null,patrols=[],hunters=[],balls=[],elapsed=0,timer=0,anim=0;
   var popups=[],banner='',bannerT=0,cloak=0,cloakMax=6,spotCool=0;
+  var TORCH=10,SAFE=2,torch=0,safe=0,cuts=[];   /* seconds the Mark of the Crest lasts, seconds nothing can touch you after a crash; ships just cut down */
   var items=[],gun=0,gunT=0,shots=[],chestT=20,brassGiven=0;
 
   function spd(){var b=Math.min(board,10)-1;return {p:6.8+b*.15,patrol:3.0+b*.28,hunt:6.1+b*.15,ball:13};}
   function dist2(ax,ay,bx,by){var dx=ax-bx,dy=ay-by;return dx*dx+dy*dy;}
   function setupBoard(){
-    build(board);keysGot=0;checkpoint=START.slice();
+    build(board);
     /* the gate opens once this board has earned enough points: 60% of its coins' worth, rounded to the hundred */
     boardPts=0;gateWas=false;need=Math.max(500,Math.round(coinsLeft*10*.6/100)*100);
     patrols=L.patrols.map(function(p,i){return {a:p.a,b:p.b,h:p.h,x:p.a[0],y:p.a[1],dir:p.h?[1,0]:[0,1],down:0,id:i};});
     L.lights.forEach(function(l){l.d=0;l.t=0;});
-    hunters=[];balls=[];items=[];shots=[];gun=0;cloak=0;chestT=14;brassGiven=0;spotCool=0;
+    hunters=[];balls=[];items=[];shots=[];gun=0;cloak=0;torch=0;safe=0;cuts=[];chestT=14;brassGiven=0;spotCool=0;
     placePlayer(START);
     cacheWalls();
   }
@@ -629,7 +636,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   function playerDecide(e){
     var c=Math.round(e.x),r=Math.round(e.y);
     /* a boost only throws you when you fly onto it upward or from the side; flying down over it passes straight through (Maurice 10/16: the arrows were blocking the way down) */
-    var b=isBoost(c,r);if(b&&!e.boost&&e.dir[1]<=0&&!(e.next[1]>0)){e.dir=b.dir.slice();e.face=b.dir.slice();e.boost=5;say('Boost');}
+    var b=isBoost(c,r);if(b&&!e.boost&&e.dir[1]<=0&&!(e.next[1]>0)&&(e.dir[0]||e.dir[1]||e.next[0]||e.next[1])){e.dir=b.dir.slice();e.face=b.dir.slice();e.boost=5;say('Boost');}
     if(e.boost>0){e.boost--;if(blocked(c+e.dir[0],r+e.dir[1])){e.boost=0;e.dir=[0,0];}return;}
     if((e.next[0]||e.next[1])&&!blocked(c+e.next[0],r+e.next[1])){e.dir=e.next.slice();e.face=e.next.slice();}
     if(blocked(c+e.dir[0],r+e.dir[1]))e.dir=[0,0];
@@ -654,10 +661,13 @@ window.TrenchXP = window.TrenchXP || (function () {
     return out;
   }
 
+  // sound effects (Maurice, 2026-12-09): assets/sfx.js, loaded by game-frame.js
+  function sfx(n,o){try{if(window.MASfx)MASfx.play(n,o);}catch(e){}}
   /* ---- the main step ---- */
   function tick(h){
     anim+=h;
     for(var q=popups.length-1;q>=0;q--){popups[q].t-=h;if(popups[q].t<=0)popups.splice(q,1);}
+    for(var ct=cuts.length-1;ct>=0;ct--){cuts[ct].t+=h;if(cuts[ct].t>=.4)cuts.splice(ct,1);}
     if(bannerT>0)bannerT-=h;
     if(state==='ready'){timer-=h;elapsed+=h*0;if(timer<=0)state='play';return;}
     if(state==='dying'){timer+=h;if(timer>1.4)afterDeath();return;}
@@ -667,18 +677,19 @@ window.TrenchXP = window.TrenchXP || (function () {
     var s=spd();
     travel(player,s.p*(player.boost>0?2.6:1)*h,playerDecide);
     if(cloak>0)cloak=Math.max(0,cloak-h);
+    if(torch>0)torch=Math.max(0,torch-h);
+    if(safe>0)safe=Math.max(0,safe-h);
     if(spotCool>0)spotCool-=h;
     /* camera eases toward keeping the ship a little below center, so you see more of the climb ahead */
     var want=clampCam(player.y-VIS*.62);camY+= (want-camY)*Math.min(1,h*6);
     var pc=Math.round(player.x),pr=Math.round(player.y);
     /* pickups */
-    if(coins[pr]&&coins[pr][pc]&&Math.abs(player.x-pc)<.3&&Math.abs(player.y-pr)<.3){coins[pr][pc]=0;coinsLeft--;addScore(10);}
-    for(var ki=0;ki<L.keys.length;ki++){var kt=L.keys[ki];if(kt&&dist2(player.x,player.y,kt[0],kt[1])<.36){L.keys[ki]=null;keysGot++;checkpoint=kt.slice();addScore(250);
-      popups.push({x:kt[0],y:kt[1],txt:'Checkpoint',t:1.2});say('Checkpoint saved');
-      if(keysGot<3){spawn('brass',10,true);}
-      hud();}}
-    for(var ri=0;ri<L.rubies.length;ri++){var rt=L.rubies[ri];if(rt&&dist2(player.x,player.y,rt[0],rt[1])<.36){L.rubies[ri]=null;cloakMax=Math.max(3.5,6-.3*(Math.min(board,10)-1));cloak=cloakMax;addScore(50);popups.push({x:rt[0],y:rt[1],txt:'Cloaked',t:1});say('Cloaked: nothing can touch you for a few seconds');}}
-    if(gateWas&&dist2(player.x,player.y,EXIT[0],EXIT[1])<.36){addScore(1000);state='clear';timer=1.6;say('Board clear');return;}
+    if(coins[pr]&&coins[pr][pc]&&Math.abs(player.x-pc)<.3&&Math.abs(player.y-pr)<.3){coins[pr][pc]=0;coinsLeft--;addScore(10);pip();}
+    var tc=L.torch;if(tc&&dist2(player.x,player.y,tc[0],tc[1])<.36){L.torch=null;torch=TORCH;addScore(250);sfx('swish',{vol:.8,rate:.8,gap:0});pop(tc[0],tc[1],'Mark of the Crest',1.2);say('Mark of the Crest: cut through enemy ships for 10 seconds');}
+    /* Brass Point: once when the gate is a third open, once at two thirds (one at a time) */
+    if(brassGiven<2&&boardPts>=need*(brassGiven+1)/3&&gun<=0&&!items.some(function(it){return it.kind==='brass';})){brassGiven++;spawn('brass',10);}
+    for(var ri=0;ri<L.rubies.length;ri++){var rt=L.rubies[ri];if(rt&&dist2(player.x,player.y,rt[0],rt[1])<.36){L.rubies[ri]=null;cloakMax=Math.max(3.5,6-.3*(Math.min(board,10)-1));cloak=cloakMax;addScore(50);sfx('coin',{vol:.55,rate:.9});pop(rt[0],rt[1],'Cloaked',1);say('Cloaked: nothing can touch you for a few seconds');}}
+    if(gateWas&&dist2(player.x,player.y,EXIT[0],EXIT[1])<.36){addScore(1000);sfx('heal');state='clear';timer=1.6;say('Board clear');return;}
     itemsStep(h);
     /* patrols */
     patrols.forEach(function(p){
@@ -688,7 +699,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     /* searchlights */
     L.lights.forEach(function(l){
       l.t+=h;if(l.t>=1.6){l.t=0;l.d++;}
-      if(cloak>0||spotCool>0)return;
+      if(cloak>0||safe>0||spotCool>0)return;
       var bt=beamTiles(l);for(var i=0;i<bt.length;i++)if(Math.abs(player.x-bt[i][0])<.55&&Math.abs(player.y-bt[i][1])<.55){
         spotCool=4;hunters.push({x:l.at[0],y:l.at[1],dir:[0,0],life:8});banner='Spotted';bannerT=1.2;say('Spotted. A hunter is coming.');break;}
     });
@@ -702,14 +713,58 @@ window.TrenchXP = window.TrenchXP || (function () {
     });
     for(var bi=balls.length-1;bi>=0;bi--){var bl=balls[bi],step=s.ball*h;bl.x+=bl.dir[0]*step;bl.y+=bl.dir[1]*step;bl.left-=step;
       if(bl.left<=0||wall(Math.round(bl.x),Math.round(bl.y))){balls.splice(bi,1);continue;}}
+    /* the Mark of the Crest cuts through ships: one it touches is destroyed, and a patrol stays gone for the rest of the board */
+    if(torch>0){
+      for(var tp=0;tp<patrols.length;tp++){var pt=patrols[tp];if(pt.down<=0&&dist2(pt.x,pt.y,player.x,player.y)<.6){pt.down=1e9;cutDown(pt.x,pt.y);}}
+      for(var th=hunters.length-1;th>=0;th--){var ht=hunters[th];if(dist2(ht.x,ht.y,player.x,player.y)<.6){hunters.splice(th,1);cutDown(ht.x,ht.y);}}
+    }
     /* collisions */
-    if(cloak<=0){
+    if(cloak<=0&&safe<=0){
       for(var i=0;i<patrols.length;i++){var p=patrols[i];if(p.down<=0&&dist2(p.x,p.y,player.x,player.y)<.42){die();return;}}
       for(var j=0;j<hunters.length;j++){var u=hunters[j];if(dist2(u.x,u.y,player.x,player.y)<.42){die();return;}}
       for(var m=0;m<balls.length;m++){var b2=balls[m];if(dist2(b2.x,b2.y,player.x,player.y)<.3){die();return;}}
     }
   }
-  /* Brass Point (after the first and second keys) and timed chests, near the ship */
+  /* the site's frame can show the board smaller than it's drawn, so every word on it is sized by what reaches the screen: never under 11px */
+  var seen=1,seenT=0;
+  function lookSize(){var w=cv.getBoundingClientRect().width;seen=w>0?Math.max(.55,Math.min(1,w/(COLS*T))):1;}
+  function px(least,share){return Math.max(Math.ceil(least/seen-.01),Math.round(T*share));}
+  /* the small sign over the gate, as wide as the longer of its two words */
+  function sign(){var f=px(11,.32),h=f+6;ctx.font='800 '+f+'px Almarai,sans-serif';return {f:f,h:h,w:ctx.measureText('GATE').width+14,t:Math.max(1,cx(EXIT[1])-T*.5-2-h)};}
+  /* words that float up from the board: each starts just above where it happened, and if another word is still there it takes the
+     next clear line above, so two words never touch. With no room to climb (the top of the board, or the gate's sign) it goes under
+     the ship, and near the timers in the corner it sits beside them */
+  function wordPx(){return px(12,.5);}
+  function wordFont(){return '800 '+wordPx()+'px Almarai,sans-serif';}
+  function popAt(p){return p.y-(RM()?0:(1-p.t)*.6);}
+  function popMid(p){return Math.max(p.l+p.w/2,Math.min(COLS-p.w/2,p.x+.5));}
+  function pop(x,y,txt,t){
+    var tm=timers(),sg=sign();ctx.font=wordFont();
+    var n={x:x,y:y-1.1,txt:txt,t:t,l:0,w:(ctx.measureText(txt).width+8)/T},line=Math.max(1,(wordPx()+9)/T),half=wordPx()*.6/T,rise=RM()?0:t*.6,up=true,hit;
+    function top(){return popAt(n)+.5-rise-half;}   /* the highest its letters get */
+    function beside(){n.l=tm.length&&top()<camY+(tm.end+6)/T?(tm.w+12)/T:0;}
+    function under(){up=false;n.y=y+1.2+rise;beside();}
+    function signed(){return top()<(sg.t+sg.h+4)/T&&Math.abs(popMid(n)-EXIT[0]-.5)<(n.w+(sg.w+8)/T)/2;}
+    function clash(){var a=popAt(n);for(var k=0;k<popups.length;k++){var p=popups[k];if(Math.abs(popAt(p)-a)<line-.01&&Math.abs(popMid(p)-popMid(n))<(p.w+n.w)/2)return p;}return null;}
+    beside();if(signed())under();
+    for(var i=0;i<12&&(hit=clash());i++){n.y+=popAt(hit)+(up?-line:line)-popAt(n);beside();if(up&&(top()<camY||signed()))under();}
+    popups.push(n);
+  }
+  /* the timers in the corner, all one width. A name that would come within 12px of the gate's sign goes on two lines */
+  function timers(){
+    var fs=px(11,.36),bar=Math.max(3,T*.12),y=4,out=[];
+    var room=cx(EXIT[0])-sign().w/2-16;
+    ctx.font=out.font='800 '+fs+'px Almarai,sans-serif';out.bar=bar;out.line=fs+3;out.w=T*5;
+    [['MARK OF|THE CREST',torch/TORCH,'#fffffe'],['BRASS|POINT',gun/10,'#ffd678'],['CLOAKED',cloak/cloakMax,'#3adb97']].forEach(function(m){
+      if(!(m[1]>0))return;
+      var one=m[0].replace('|',' '),words=ctx.measureText(one).width+16>room?m[0].split('|'):[one],h=Math.max(T*.7,fs+bar+5+(words.length-1)*out.line);
+      words.forEach(function(w){out.w=Math.max(out.w,ctx.measureText(w).width+16);});
+      out.push({words:words,left:m[1],col:m[2],y:y,h:h});y+=h+4;
+    });
+    out.end=y-4;return out;
+  }
+  function cutDown(x,y){cuts.push({x:x,y:y,t:0});pop(x,y,'150',.9);addScore(150);sfx('explode',{vol:.6,gap:80});}
+  /* Brass Point and timed chests, near the ship */
   function openNear(){
     var tries=0,c,r;
     do{c=1+Math.floor(Math.random()*(COLS-2));r=Math.max(1,Math.min(ROWS-2,Math.round(camY)+1+Math.floor(Math.random()*(VIS-2))));tries++;}
@@ -721,27 +776,30 @@ window.TrenchXP = window.TrenchXP || (function () {
     chestT-=h;if(chestT<=0){chestT=18+Math.random()*8;spawn('chest',9);}
     for(var i=items.length-1;i>=0;i--){var it=items[i];it.t-=h;if(it.t<=0){items.splice(i,1);continue;}
       if(dist2(player.x,player.y,it.x,it.y)<.36){items.splice(i,1);
-        if(it.kind==='brass'){gun=10;gunT=0;popups.push({x:it.x,y:it.y,txt:'Brass Point!',t:1.1});say('Brass Point: fire away for 10 seconds');}
-        else{addScore(500);popups.push({x:it.x,y:it.y,txt:'+500',t:1});}}}
-    if(gun>0){gun=Math.max(0,gun-h);gunT-=h;var f=player.face||[0,-1];if(gunT<=0){gunT=.3;shots.push({x:player.x,y:player.y,dx:f[0],dy:f[1]});}}
+        if(it.kind==='brass'){gun=10;gunT=0;sfx('metal',{vol:.6});pop(it.x,it.y,'Brass Point!',1.1);say('Brass Point: fire away for 10 seconds');}
+        else{addScore(500);sfx('coin',{vol:.5});pop(it.x,it.y,'+500',1);}}}
+    if(gun>0){gun=Math.max(0,gun-h);gunT-=h;var f=player.face||[0,-1];if(gunT<=0){gunT=.3;shots.push({x:player.x,y:player.y,dx:f[0],dy:f[1]});sfx('laser',{vol:.16,rate:1.15,gap:0});}}   /* each shot: a muted little shooting sound (Maurice 2026-12-14), the Hold the Wall! shot played smaller and quieter */
     for(var j=shots.length-1;j>=0;j--){var sh=shots[j];sh.x+=sh.dx*16*h;sh.y+=sh.dy*16*h;
       if(blocked(Math.round(sh.x+sh.dx*.45),Math.round(sh.y+sh.dy*.45))){shots.splice(j,1);continue;}
       var hit=false;
-      for(var k=0;k<patrols.length&&!hit;k++){var p=patrols[k];if(p.down<=0&&dist2(p.x,p.y,sh.x,sh.y)<.3){p.down=8;hit=true;addScore(150);popups.push({x:p.x,y:p.y,txt:'150',t:.9});}}
-      for(var u=hunters.length-1;u>=0&&!hit;u--){if(dist2(hunters[u].x,hunters[u].y,sh.x,sh.y)<.3){popups.push({x:hunters[u].x,y:hunters[u].y,txt:'150',t:.9});hunters.splice(u,1);hit=true;addScore(150);}}
-      if(hit)shots.splice(j,1);
+      for(var k=0;k<patrols.length&&!hit;k++){var p=patrols[k];if(p.down<=0&&dist2(p.x,p.y,sh.x,sh.y)<.3){p.down=8;hit=true;addScore(150);pop(p.x,p.y,'150',.9);}}
+      for(var u=hunters.length-1;u>=0&&!hit;u--){if(dist2(hunters[u].x,hunters[u].y,sh.x,sh.y)<.3){pop(hunters[u].x,hunters[u].y,'150',.9);hunters.splice(u,1);hit=true;addScore(150);}}
+      if(hit){shots.splice(j,1);sfx('explode',{vol:.6,gap:80});}
     }
   }
   function addScore(n){score+=n;boardPts+=n;
     if(!gateWas&&boardPts>=need&&state==='play'){gateWas=true;banner='The gate is open';bannerT=2;say('The gate at the top is open');}
     hud();}
-  function die(){state='dying';timer=0;stopGunEtc();say('Shot down');}
-  function stopGunEtc(){gun=0;shots=[];}
+  var pipI=0,pipT=0;function pip(){var t=Date.now();if(t-pipT>650)pipI=0;pipT=t;sfx('softclick',{vol:.45,gap:0,rate:[.9,.95,1,1.05,1.1][pipI%5]});pipI++;}
+  function die(){state='dying';timer=0;stopGunEtc();say('Shot down');sfx('explode');}
+  function stopGunEtc(){gun=0;torch=0;shots=[];}
   function afterDeath(){
     lives--;hud();
     if(lives<=0){gameOver();return;}
     hunters=[];balls=[];cloak=0;
-    placePlayer(checkpoint);state='ready';timer=1.2;banner=keysGot?'Back to your last checkpoint':'';bannerT=banner?1.4:0;
+    /* back where it crashed, facing the same way, and nothing can touch it for 2 seconds of flying (Maurice 2026-12-15) */
+    player={x:Math.round(player.x),y:Math.round(player.y),dir:[0,0],next:[0,0],face:player.face,boost:0};
+    safe=SAFE;state='ready';timer=.7;banner='';bannerT=0;
   }
   function nextBoard(){
     board++;setupBoard();hud();state='ready';timer=1.6;banner='Board '+board;bannerT=1.6;
@@ -886,7 +944,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   }
   function paintStreak(){var el=$('.ch-streak');if(!el||!STREAK)return;el.textContent=STREAK+'-day streak';el.hidden=false;}
   function gameOver(){
-    state='over';pauseBtn.disabled=true;lookStreak();
+    state='over';pauseBtn.disabled=true;lookStreak();sfx('lose');
     $('.ch-final').textContent='Score '+score.toLocaleString('en-US')+' on board '+board+'.';
     showOv(ovOver);stop();draw();
     trEnd();
@@ -906,6 +964,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
   function frame(ts){
     raf=requestAnimationFrame(frame);
+    if(ts-seenT>400){seenT=ts;lookSize();}
     var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
     var n=Math.max(1,Math.ceil(dt/.008));
     for(var i=0;i<n;i++){tick(dt/n);if(state==='over')break;}
@@ -926,7 +985,7 @@ window.TrenchXP = window.TrenchXP || (function () {
     cv.width=Math.round(COLS*T*dpr);cv.height=Math.round(VIS*T*dpr);
     root.querySelector('.ch-hud').style.width=COLS*T+4+'px';
     if(player)camY=clampCam(player.y-VIS*.62);
-    cacheWalls();draw();
+    lookSize();cacheWalls();draw();
   }
   function paintBoard(){
     /* PARALLAX (Maurice, 2026-10-16): lighter tint; the picture is 140% tall and follows the camera (see draw) */
@@ -982,7 +1041,7 @@ window.TrenchXP = window.TrenchXP || (function () {
   function glow(img,x,y,rgb,size){
     var br=RM()?.5:.5+.5*Math.sin(anim*Math.PI*2/2.4),sz=T*(size||1.25)*(RM()?1.03:1+.07*br);
     if(!ok(img))return;var hh=sz*img.naturalHeight/img.naturalWidth;ctx.save();
-    ctx.fillStyle='rgba('+rgb+','+(.10+.12*br)+')';ctx.beginPath();ctx.arc(x,y,sz*.62,0,Math.PI*2);ctx.fill();
+    /* the glow fades to see-through at its edge (Maurice 2026-12-14) */var ga=(.10+.12*br)*2.2,glw=ctx.createRadialGradient(x,y,0,x,y,sz*.75);glw.addColorStop(0,'rgba('+rgb+','+ga.toFixed(3)+')');glw.addColorStop(.5,'rgba('+rgb+','+(ga*.4).toFixed(3)+')');glw.addColorStop(1,'rgba('+rgb+',0)');ctx.fillStyle=glw;ctx.beginPath();ctx.arc(x,y,sz*.75,0,Math.PI*2);ctx.fill();
     ctx.shadowColor='rgba('+rgb+','+(.5+.45*br)+')';ctx.shadowBlur=10+16*br;ctx.drawImage(img,x-sz/2,y-hh/2,sz,hh);ctx.restore();
   }
   function inView(y){return y>camY-2&&y<camY+VIS+2;}
@@ -992,11 +1051,11 @@ window.TrenchXP = window.TrenchXP || (function () {
     if(cache)ctx.drawImage(cache,0,Math.round(camY*T*dpr),cv.width,cv.height,0,0,cv.width,cv.height);
     ctx.setTransform(dpr,0,0,dpr,0,-camY*T*dpr);
     if(state==='clear'&&!RM()&&Math.floor(timer*5)%2===0){ctx.fillStyle='rgba(255,255,254,.12)';ctx.fillRect(0,camY*T,COLS*T,VIS*T);}
-    /* the gate at the top: closed bars until the three keys are in, then a glowing opening */
+    /* the gate at the top: closed bars until the board has earned enough points, then a glowing opening */
     var gx=cx(EXIT[0]),gy=cx(EXIT[1]);
     if(!gateWas){ctx.fillStyle='rgba(11,23,15,.6)';ctx.fillRect(gx-T*.5,gy-T*.5,T,T);if(ok(gateImg)){var gh2=Math.max(5,T*.22);ctx.drawImage(gateImg,gx-T*.6,gy-gh2/2,T*1.2,gh2);}else{ctx.strokeStyle='#f1d48a';ctx.lineWidth=Math.max(2,T*.08);ctx.beginPath();ctx.moveTo(gx-T*.45,gy);ctx.lineTo(gx+T*.45,gy);ctx.stroke();}}
     else{var gbr=RM()?.5:.5+.5*Math.sin(anim*4);ctx.fillStyle='rgba(162,245,144,'+(.25+.25*gbr)+')';ctx.fillRect(gx-T*.5,gy-T*.5,T,T);}
-    ctx.fillStyle='#f1d48a';ctx.font='800 '+Math.max(9,Math.round(T*.32))+'px Almarai,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(gateWas?'EXIT':'GATE',gx,gy-T*.72);
+    var sg=sign();ctx.fillStyle='#0b170f';ctx.fillRect(gx-sg.w/2,sg.t,sg.w,sg.h);ctx.fillStyle='#f1d48a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(gateWas?'EXIT':'GATE',gx,sg.t+sg.h/2+.5);   /* a small sign over the gate, so its letters never sit on the wall's lines */
     /* coins */
     var r0=Math.max(0,Math.floor(camY)-1),r1=Math.min(ROWS-1,Math.ceil(camY+VIS)+1);
     /* spinning gold coins: each turns on its own beat, so the trench shimmers */
@@ -1033,8 +1092,8 @@ window.TrenchXP = window.TrenchXP || (function () {
       if(ok(cannonImg)){ctx.rotate(Math.atan2(cn.dir[1],cn.dir[0])+Math.PI/2);var ch=T*.95,cw2=ch*cannonImg.naturalWidth/cannonImg.naturalHeight;ctx.drawImage(cannonImg,-cw2/2,-ch/2,cw2,ch);ctx.restore();return;}
       ctx.rotate(Math.atan2(cn.dir[1],cn.dir[0]));
       ctx.fillStyle='#0b170f';ctx.fillRect(-T*.34,-T*.3,T*.5,T*.6);ctx.fillStyle='#607667';ctx.fillRect(0,-T*.13,T*.42,T*.26);ctx.strokeStyle='#c53200';ctx.lineWidth=2;ctx.strokeRect(-T*.34,-T*.3,T*.5,T*.6);ctx.restore();});
-    /* keys, rubies */
-    L.keys.forEach(function(kt){if(kt&&inView(kt[1]))glow(crestImg,cx(kt[0]),cx(kt[1]),'241,212,138',1.15);});
+    /* the Mark of the Crest (his lit torches), rubies */
+    if(L.torch&&inView(L.torch[1]))glow(torchImg,cx(L.torch[0]),cx(L.torch[1]),'255,255,254',1.5);
     L.rubies.forEach(function(rt){if(rt&&inView(rt[1]))glow(rubyImg,cx(rt[0]),cx(rt[1]),'255,76,15',1.2);});
     /* items: Brass Point and chests; they blink in their last 2 seconds */
     items.forEach(function(it){if(!inView(it.y))return;if(it.t<2&&!RM()&&Math.floor(it.t*6)%2)return;glow(it.kind==='brass'?brassImg:chestImg,cx(it.x),cx(it.y),'255,214,120',1.25);});
@@ -1046,24 +1105,35 @@ window.TrenchXP = window.TrenchXP || (function () {
       var hImg=tint(rivalImg,'#ff4c0f',.55);
       hunters.forEach(function(u){if(!inView(u.y))return;var a=u.life<1.5&&!RM()&&Math.floor(u.life*6)%2?.35:1;sprite(hImg||rivalImg,cx(u.x),cx(u.y),u.dir,{down:true,alpha:a});});
     }
+    /* ships the Mark of the Crest just cut down: his blast, and his torch slash across it */
+    cuts.forEach(function(q){var f=boomImg[Math.min(3,Math.floor(q.t/.1))],x=cx(q.x),y=cx(q.y);if(ok(f)){var w=T*2,hh=w*f.naturalHeight/f.naturalWidth;ctx.drawImage(f,x-w/2,y-hh/2,w,hh);}
+      if(q.t<.22&&ok(cutImg)){var sw=T*2.3,sh=sw*cutImg.naturalHeight/cutImg.naturalWidth;ctx.save();ctx.globalAlpha=1-q.t/.22;ctx.drawImage(cutImg,x-sw/2,y-sh/2,sw,sh);ctx.restore();}});
     /* the player */
     if(state!=='title'&&player){
       if(state==='dying'){var bf=Math.floor(timer/.1);if(bf<4&&ok(boomImg[bf])){var bw=T*2.6,bh=bw*boomImg[bf].naturalHeight/boomImg[bf].naturalWidth;ctx.drawImage(boomImg[bf],cx(player.x)-bw/2,cx(player.y)-bh/2,bw,bh);}}
       else{
         if(cloak>0){var cbr=RM()?.5:.5+.5*Math.sin(anim*8);ctx.strokeStyle='rgba(58,219,151,'+(.45+.4*cbr)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx(player.x),cx(player.y),T*.7,0,Math.PI*2);ctx.stroke();}
-        sprite(shipImg,cx(player.x),cx(player.y),player.face,{alpha:cloak>0?.5:1});
+        /* the Mark of the Crest: the ship is white in a soft white glow, and flickers back to red through its last 2 seconds */
+        var lit=torch>0&&(RM()||torch>2||Math.floor(torch*7)%2===0),px0=cx(player.x),py0=cx(player.y);
+        if(lit){var tr=T*1.25,tg=ctx.createRadialGradient(px0,py0,0,px0,py0,tr),tb=RM()?.5:.5+.5*Math.sin(anim*9);tg.addColorStop(0,'rgba(255,255,254,'+(.5+.2*tb).toFixed(3)+')');tg.addColorStop(.5,'rgba(255,255,254,'+(.2+.1*tb).toFixed(3)+')');tg.addColorStop(1,'rgba(255,255,254,0)');ctx.fillStyle=tg;ctx.beginPath();ctx.arc(px0,py0,tr,0,Math.PI*2);ctx.fill();}
+        /* just back from a crash: it blinks while nothing can touch it */
+        var a0=cloak>0?.5:safe>0?(RM()?.6:Math.floor((state==='ready'?timer:safe)*8)%2?.3:1):1;
+        sprite(lit&&ok(whiteImg)?whiteImg:shipImg,px0,py0,player.face,{alpha:a0});
       }
     }
     shots.forEach(function(sh){if(ok(shotImg)){ctx.save();ctx.translate(cx(sh.x),cx(sh.y));ctx.rotate(Math.atan2(sh.dy,sh.dx)+Math.PI/2);var sh2=T*.62,sw3=sh2*shotImg.naturalWidth/shotImg.naturalHeight;ctx.shadowColor='rgba(255,214,120,.9)';ctx.shadowBlur=6;ctx.drawImage(shotImg,-sw3/2,-sh2/2,sw3,sh2);ctx.restore();return;}
       ctx.save();ctx.translate(cx(sh.x),cx(sh.y));ctx.rotate(Math.atan2(sh.dy,sh.dx));ctx.fillStyle='#ffd678';ctx.shadowColor='rgba(255,214,120,.9)';ctx.shadowBlur=8;ctx.fillRect(-T*.28,-T*.06,T*.56,T*.12);ctx.restore();});
-    /* score popups */
-    ctx.font='800 '+Math.round(T*.5)+'px Almarai,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    popups.forEach(function(p){ctx.fillStyle='#89fbcb';var pw=ctx.measureText(p.txt).width,px=Math.max(pw/2+4,Math.min(COLS*T-pw/2-4,cx(p.x)));ctx.fillText(p.txt,px,cx(p.y)-(RM()?0:(1-p.t)*T*.6));});
+    /* floating words (pop), kept inside the part of the board on screen */
+    ctx.font=wordFont();ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#89fbcb';ctx.strokeStyle='#0b170f';ctx.lineJoin='round';ctx.lineWidth=Math.max(4,wordPx()*.32);
+    popups.forEach(function(p){var wx=popMid(p)*T,wy=Math.max(camY*T+wordPx()*.7,cx(popAt(p)));ctx.strokeText(p.txt,wx,wy);ctx.fillText(p.txt,wx,wy);});   /* the dark edge keeps coins and walls from running through the letters */
     /* timers in the corner (screen space) */
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var row=0;function meter(label,frac,col){var y=4+row*(T*.8);ctx.fillStyle='rgba(11,23,15,.8)';ctx.fillRect(4,y,T*5,T*.7);ctx.fillStyle=col;ctx.fillRect(4,y,T*5*frac,T*.12);ctx.fillStyle='#fffffe';ctx.font='800 '+Math.round(T*.36)+'px Almarai,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(label,8,y+T*.42);row++;}
-    if(gun>0)meter('BRASS POINT',gun/10,'#ffd678');
-    if(cloak>0)meter('CLOAKED',cloak/cloakMax,'#3adb97');
+    var tm=timers();tm.forEach(function(m){
+      if(player&&cx(player.x)-T*.6<4+tm.w&&cx(player.y)-camY*T-T*.6<m.y+m.h)ctx.globalAlpha=.4;   /* the ship is behind it: see-through */
+      ctx.fillStyle='rgba(11,23,15,.8)';ctx.fillRect(4,m.y,tm.w,m.h);ctx.fillStyle=m.col;ctx.fillRect(4,m.y,tm.w*m.left,tm.bar);
+      ctx.font=tm.font;ctx.fillStyle='#fffffe';ctx.textAlign='left';ctx.textBaseline='middle';
+      m.words.forEach(function(w,i){ctx.fillText(w,12,m.y+tm.bar+(m.h-tm.bar)/2+1+(i-(m.words.length-1)/2)*tm.line);});ctx.globalAlpha=1;
+    });
     /* banners */
     var msg='';
     if(state==='ready')msg=bannerT>0&&banner?banner:'Ready';
@@ -1127,23 +1197,27 @@ window.TrenchXP = window.TrenchXP || (function () {
   window.addEventListener('blur',function(){pause();});
   var rz=0;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(size,120);});
 
+  window.addEventListener('ma-zoom',function(){lookSize();draw();});   /* game-frame.js changed how big the board shows */
   setupBoard();size();hud();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){draw();});
 
   /* test hooks, only when the preview harness sets window.__chaseTest before the page loads */
   if(window.__chaseTest){
     window.__chase={
-      snap:function(){return {state:state,board:board,score:score,lives:lives,keys:keysGot,boardPts:boardPts,need:need,gate:gateWas,rows:ROWS,vis:VIS,camY:camY,cloak:cloak,gun:gun,paused:paused,
-        player:player&&{x:player.x,y:player.y,dir:player.dir},patrols:patrols.length,hunters:hunters.length,balls:balls.length};},
-      layout:function(){return JSON.parse(JSON.stringify({rows:ROWS,start:START,exit:EXIT,keys:L.keys,rubies:L.rubies,patrols:L.patrols.length,lights:L.lights.length,cannons:L.cannons.length,boosts:L.boosts.length,doors:L.doors.length,maze:MAZE}));},
-      build:function(b){build(b);return {rows:ROWS,start:START,exit:EXIT,keys:L.keys,patrols:L.patrols,lights:L.lights.map(function(l){return l.at;}),cannons:L.cannons.map(function(c){return {at:c.at,dir:c.dir,len:c.len};}),boosts:L.boosts,doors:L.doors.map(function(d){return d.at;}),rubies:L.rubies,maze:MAZE.map(function(r){return r.join('');})};},
+      snap:function(){return {state:state,board:board,score:score,lives:lives,torch:torch,safe:safe,torchAt:L.torch,brass:brassGiven,boardPts:boardPts,need:need,gate:gateWas,rows:ROWS,vis:VIS,camY:camY,cloak:cloak,gun:gun,paused:paused,
+        player:player&&{x:player.x,y:player.y,dir:player.dir},patrols:patrols.length,up:patrols.filter(function(p){return p.down<=0;}).length,hunters:hunters.length,balls:balls.length};},
+      words:function(){return popups.map(function(p){return {txt:p.txt,x:p.x,at:popAt(p),mid:popMid(p),w:p.w,t:p.t,T:T};});},chest:function(x,y,k){items.push({kind:k||'chest',x:x,y:y,t:9});},
+      ships:function(){return patrols.map(function(p){return {x:p.x,y:p.y,down:p.down};});},items:function(){return JSON.parse(JSON.stringify(items));},
+      hunter:function(x,y){hunters.push({x:x,y:y,dir:[0,0],life:8});},ball:function(x,y){balls.push({x:x,y:y,dir:[0,0],left:5});},
+      layout:function(){return JSON.parse(JSON.stringify({rows:ROWS,start:START,exit:EXIT,torch:L.torch,rubies:L.rubies,patrols:L.patrols.length,lights:L.lights.length,cannons:L.cannons.length,boosts:L.boosts.length,doors:L.doors.length,maze:MAZE}));},
+      build:function(b){build(b);return {rows:ROWS,start:START,exit:EXIT,torch:L.torch,coins:coinsLeft,patrols:L.patrols,lights:L.lights.map(function(l){return l.at;}),cannons:L.cannons.map(function(c){return {at:c.at,dir:c.dir,len:c.len};}),boosts:L.boosts,doors:L.doors.map(function(d){return d.at;}),rubies:L.rubies,maze:MAZE.map(function(r){return r.join('');})};},
       toBoard:function(n){board=n-1;nextBoard();},
       place:function(x,y){player.x=x;player.y=y;player.dir=[0,0];camY=clampCam(y-VIS*.62);},
       steer:function(d){steer(d);},
-      giveKeys:function(n){for(var i=0;i<L.keys.length&&n>0;i++)if(L.keys[i]){var kt=L.keys[i];player.x=kt[0];player.y=kt[1];n--;tick(1/120);}},
+      light:function(v){torch=v==null?TORCH:v;},
       calm:function(){patrols.forEach(function(p){p.down=1e9;});L.lights.length=0;L.cannons.forEach(function(c){c.t=1e9;});},
       cloak:function(){cloak=cloakMax=6;},gun:function(){gun=10;},pts:function(n){addScore(n);},
-      kill:function(){if(state==='play'||state==='ready'){state='dying';timer=0;}},
+      kill:function(){if(state==='play'||state==='ready')die();},
       tick:function(s){var n=Math.round(s*120);for(var i=0;i<n;i++)tick(1/120);draw();}
     };
   }
