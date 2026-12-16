@@ -93,6 +93,41 @@ var MAINT = /[?&]ma-maint=1/.test(location.search);
   paint();
 })();
 if (MAINT && window.__maClosed) { window.maAfterLoading = function () {}; }
+// The Arcade and its games, closed while an update goes up (Maurice, 2026-12-16: 'put the arcade and games on maintenance').
+// Only these pages close; the rest of the site and the Adventure vote stay open. Set GAMES_MAINT to false and publish to reopen them.
+// ?ma-open=1 lets this browser play anyway; ?ma-open=0 undoes that.
+var GAMES_MAINT = true;
+(function () {
+  if (!GAMES_MAINT || window.__maClosed || !/^\/(arcade|games|sort-the-shelf|book-icons|blades-and-brass|matching-auras|crest-quest|sky-mines|airship-runner|thread-the-needle|trench-run|sky-gauntlet|the-levian-30527|master-stacker-32368|hold-the-wall-13212|goma-goons-43216)\/?$/i.test(location.pathname)) return;
+  var open = false, q = /[?&]ma-open=([01])/.exec(location.search);
+  try { if (q) { if (q[1] === '1') localStorage.setItem('ma-games-open', '1'); else localStorage.removeItem('ma-games-open'); } open = localStorage.getItem('ma-games-open') === '1'; } catch (e) {}
+  if (open) return;
+  window.__maClosed = true; window.maAfterLoading = function () {};
+  var HEAD = 'Laying The Golden Bricks, Be Patient, You Heathens!', D = '#665726';
+  var css = '@font-face{font-family:"Cracked Imperia";src:url(https://africhmaurice.github.io/site/assets/fonts/CrackedImperia-Bold.woff2) format("woff2");font-weight:100 900;font-display:swap;size-adjust:109.5%}' +
+    'html,body{overflow:hidden!important;background:#0b170f!important}body>*{visibility:hidden!important}' +
+    '#ma-closed,#ma-closed *{box-sizing:border-box;border-radius:0}' +
+    '#ma-closed{position:fixed;inset:0;z-index:2147483647;overflow-y:auto;background:#0b170f;text-align:center}' +
+    '#ma-closed .in{min-height:100%;max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px}' +
+    '#ma-closed .b{display:grid;grid-template-columns:repeat(4,clamp(44px,9vw,92px));gap:8px}' +
+    '#ma-closed .b i{display:block;height:clamp(18px,3.4vw,34px);background:#f2cf5b;border:2px solid #912501}#ma-closed .b i:nth-child(n+5){transform:translateX(calc(50% + 4px))}' +
+    '#ma-closed h1{margin:0;font-family:"Cracked Imperia",Impact,sans-serif;font-weight:700;font-size:clamp(34px,6.4vw,76px);line-height:1.1;letter-spacing:.03em;text-transform:uppercase;color:#f2cf5b;text-wrap:balance;text-shadow:.008em .012em 0 ' + D + ',.016em .024em 0 ' + D + ',.024em .036em 0 ' + D + ',.032em .048em 0 ' + D + ',.04em .06em 0 ' + D + '}' +
+    '#ma-closed p{margin:0;max-width:560px;font-family:Almarai,sans-serif;font-weight:400;font-size:clamp(17px,2vw,21px);line-height:1.6;color:#fffffe;text-wrap:balance}' +
+    '#ma-closed .go{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}' +
+    '#ma-closed .go a{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border:1.5px solid #f3ead9;background:#c1330a;color:#fffffe;font-family:Almarai,sans-serif;font-weight:800;font-size:16px;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}' +
+    '#ma-closed .go a:hover,#ma-closed .go a:focus-visible{background:#f3ead9;color:#0b170f;outline:none}' +
+    '@media (max-width:480px){#ma-closed .go{flex-direction:column;align-self:stretch}#ma-closed .go a{width:100%}}';
+  function paint() {
+    if (document.getElementById('ma-closed')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap'; (document.head || document.documentElement).appendChild(l);
+    var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+    var o = document.createElement('div'); o.id = 'ma-closed'; o.style.visibility = 'visible'; o.setAttribute('role', 'main');
+    o.innerHTML = '<div class="in"><div class="b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h1></h1><p>The Arcade and the games are closed for an update. They\u2019ll be back tonight.</p><div class="go"><a href="https://www.mauriceafrich.com/">Home</a><a href="https://www.mauriceafrich.com/adventure">The Adventure So Far</a></div></div>';
+    o.querySelector('h1').textContent = HEAD; document.documentElement.appendChild(o);
+    var t = HEAD; document.title = t; document.addEventListener('DOMContentLoaded', function () { document.title = t; });
+  }
+  paint();
+})();
 (function () {
   if (window.__maClosed) return;
   if (window.__maLoader) { window.__maLoader(); return; }
