@@ -47,7 +47,7 @@
     'game-crest-quest':    { tap: { board: '.cq-board', need: '.cq-tools' }, phoneAbout: ['#hg-stamp', '.dbd-champ'], root: '.hg-section', zoom: '.hg-card', fit: ['.cq-key', '.cq-tools'], parts: ['.dbd-panel'] },
     // phones (Maurice's players, 2026-11-15: 'everything is so small', 'I keep mistakenly hitting a square next to the one I was
     // actually going for'): the field as wide as the screen, the date and champion on the name's screen (section 20, 'tap')
-    'game-sky-mines':      { tap: { board: '.sm-board', need: '.sm-board' }, phoneAbout: ['#hg-stamp', '.dbd-champ'], root: '.hg-section', zoom: '.hg-card', fit: ['.sm-bar', '.sm-tools'], parts: ['.dbd-panel'] },
+    'game-sky-mines':      { tap: { board: '.sm-board', need: '.sm-board', row: '.sm-tools' }, phoneAbout: ['#hg-stamp', '.dbd-champ'], root: '.hg-section', zoom: '.hg-card', fit: ['.sm-bar', '.sm-tools'], parts: ['.dbd-panel'] },
     // arcade games on phones (Maurice's players, 2026-11-15: 'the screen is stretched wider but seems like it's lost length'): the
     // board keeps its own shape as wide as the screen allows, the champion banner goes to the name's screen, and a board whose height
     // is free (Airship Runner's, Thread the Needle's) fills the rest of the screen (section 20: 'board', 'phoneAbout', 'phoneFill')
@@ -484,7 +484,12 @@
           if (box !== col && n > 1) frames(p, box, n);
           return;
         }
-        shrink(p, col.scrollHeight, room);
+        // (the result panel may already be drawn smaller, just above, and its words and buttons hold some of their size as it shrinks: smaller
+        // still from there, until it fits. It was set back to nearly full size, and the share card's last line sat under the arrows on
+        // 360x640 and 390x664 phones; QA 2026-12-16)
+        if (p.classList.contains('gs-cardp') && p.style.zoom) {
+          for (var g = 0; g < 5 && col.scrollHeight > room + 1; g++) { var z0 = parseFloat(p.style.zoom) || 1, nd = col.scrollHeight; p.style.zoom = ''; p.style.height = ''; shrink(p, nd / z0, room); room = p.clientHeight - pad(p).y; }
+        } else shrink(p, col.scrollHeight, room);
         if (p.classList.contains('gs-pre')) fitPre(p);
       });
       return;
@@ -1291,6 +1296,15 @@
     var span = function () { var t = 1e9, b = -1e9; Array.prototype.forEach.call(game.children, function (c) { if (!c.offsetParent || bgLayer(c)) return; var r = c.getBoundingClientRect(); if (!r.height) return; t = Math.min(t, r.top); b = Math.max(b, r.bottom); }); return { t: t, b: b }; };
     // (Skyword: its square board gives up a little of its size first, so the keys under it keep the screen's width; section 21)
     el.style.removeProperty('--gs-gridw');
+    // (Sky Mines: the count of moves until the next mine is always in sight; on most phones it sat under the field, past what the panel
+    // shows. Under the field with Flag mode where both fit, in Flag mode's own row where they nearly do, over the field where there's no
+    // room under it; 2026-12-16)
+    el.classList.remove('gs-cnt1', 'gs-cnt2');
+    var rw = cfg.tap.row && q(cfg.tap.row, el);
+    if (rw && rw.offsetWidth) {
+      var fits = function (k) { return (rw.getBoundingClientRect().bottom + 12 - span().t) * k <= H; };
+      if (fits(0.98)) nd = rw; else { el.classList.add('gs-cnt1'); if (fits(0.9)) nd = rw; else { el.classList.remove('gs-cnt1'); el.classList.add('gs-cnt2'); } }
+    }
     // (full screen: what sits under the keys, Skyword's clock, counts too, so it stays clear of the screen's bottom edge; 2026-11-15)
     var needOf = function (s) { return Math.max(nd.getBoundingClientRect().bottom + 12, fsOn ? s.b : 0) - s.t; };
     var s0 = span(), need = needOf(s0);

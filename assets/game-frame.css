@@ -1155,9 +1155,25 @@ html.gs-page [data-ma-page] #ma-gauntlet#ma-gauntlet .sg-live{font-size:max(16px
   html.gs-page [data-ma-page="game-sky-mines"] .gs-game .sm-field{width:100%!important;max-width:none!important}
   html.gs-page [data-ma-page="game-sky-mines"] .gs-game .sm-tools .sm-btn{width:100%;min-height:44px;box-sizing:border-box}
 }
-/* ...on a short phone, Mines and Gust in go under the field, by the clock, so the field keeps its full width (cells 30px at 360x640) */
+/* ...the count of moves until the next mine always shows (game-frame.js, tapFit): in Flag mode's row under the field, or over the field on
+   the shortest phones. 2026-12-16 */
+@media (max-width:699px){
+  html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main).gs-cnt1:not(:has(.dbd-cover)){flex-flow:row wrap;align-items:center}
+  html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main).gs-cnt1:not(:has(.dbd-cover)) > *{flex:0 0 100%}
+  html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main).gs-cnt1:not(:has(.dbd-cover)) > .sm-bar{order:2;flex:0 0 auto;flex-flow:column nowrap;align-items:flex-start;gap:4px;line-height:1.2}
+  html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main).gs-cnt1:not(:has(.dbd-cover)) > .sm-tools{flex:1 1 0;min-width:0}
+  html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main).gs-cnt2:not(:has(.dbd-cover)) > .sm-bar{order:-1;line-height:18px;margin-bottom:-4px!important}
+}
+/* ...the field stays put when the line about your cleared start goes away after the first tap (on a tall phone the card used to move down
+   as much as 20px, under the next tap) */
+@media (max-width:699px){html.gs-page [data-ma-page="game-sky-mines"] .gs-game.gs-tapon:not(.gs-fsel){justify-content:flex-start!important}}
+/* ...on the shortest phones, a little less room over the field, so its last row shows whole with the count over it */
+@media (max-width:699px) and (max-height:600px){
+  html.gs-page.gs-page [data-ma-page="game-sky-mines"] .gs-game:not(.gs-fsel){padding-top:4px!important}
+  html.gs-page.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main):not(:has(.dbd-cover)){padding-top:8px!important}
+}
+/* ...on a short phone, less room over the field, so it keeps its full width (cells 30px at 360x640) */
 @media (max-width:699px) and (max-height:760px){
-  html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main) .sm-bar{order:4}
   html.gs-page [data-ma-page="game-sky-mines"] .gs-game:not(.gs-fsel){padding-top:12px!important}
   html.gs-page [data-ma-page="game-sky-mines"] .gs-game :is(.hg-card,#gs-none main):not(:has(.dbd-cover)){padding-top:12px!important}
 }
