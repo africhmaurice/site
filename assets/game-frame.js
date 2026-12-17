@@ -705,7 +705,7 @@
     if (floorPx() >= 13) document.documentElement.style.setProperty('--gs-fz', Math.max(0.78, Math.min(1, 11.3 / floorPx())).toFixed(3)); else document.documentElement.style.removeProperty('--gs-fz');
     keep = keep === true;   // the game keeps its size and place: its result is on the way (Goma Goons' Pause jumped at game over; QA 2026-11-14)
     var restK = -1; stops.forEach(function (v, k) { if (Math.abs(v - x) < 3) restK = k; });
-    var mine = wide && stops.length > 0 && onGame();
+    var mine = wide && stops.length > 0 && staying();
     var vh = window.innerHeight, hdr = header();
     // the row is exactly as wide as the window less its scrollbar, whatever width the page's own block has (a block set to
     // 100vw runs under the scrollbar and was cut off at both sides; QA 2026-11-14)
@@ -818,6 +818,10 @@
   // (a board that changes size on START can change which sections share a screen, and the row then rested on the intro or the leaderboard
   // with the game's clock running, most of all on iPads and phones held sideways: whoever was on the game stays on it; QA 2026-12-16)
   function onGame() { var i = panels.indexOf(game), m = i < 0 ? -1 : (lefts[i] || 0) + (widthsOf[i] || 0) / 2 - x; return m > 0 && m < vw; }
+  // (...once they've moved off the first screen or pressed something in the game: a page nobody has touched stays on its first screen)
+  var pressedIn = false;
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) { game.addEventListener(ev, function () { pressedIn = true; }, { passive: true, capture: true }); });
+  function staying() { return (x > 2 || pressedIn || running()) && onGame(); }
   function toGame() { snap.stop(); wTo(0, stopY(at[panels.indexOf(game)] || 0)); paint(); draw(); }
   function gameShown() { var r = game.getBoundingClientRect(); return r.right > 40 && r.left < window.innerWidth - 40; }
   addEventListener('scroll', paint, { passive: true });
@@ -1565,7 +1569,7 @@
     if (tyHold()) { tyRefit = true; return; }   // (section 23)
     letGo();
     if (!wide) { fit(true); fitLabels(); alignChamp(); gameTop = topIn(); return; }   // the banner follows the board when the start card gives way
-    var mine = onGame();
+    var mine = staying();
     game.style.zoom = ''; game.style.height = ''; game.style.removeProperty('--gz');
     game.style.width = vw + 'px';   // measured with the whole screen, as at the start, so it never creeps smaller
     fit(true); shrinkGame(); layout(); paint(); if (mine && !touching && !onGame()) toGame(); alignChamp(); gameTop = topIn();
