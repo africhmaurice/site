@@ -1,4 +1,4 @@
-<!-- The Arcade. First built by site-batch2/_batch2/arcade/build-arcade.cjs; redesigned 2026-11-12 in this built file
+<!-- The Arcade. The big name on this page is TRENCHTENDO, with "The Arcade" over it; everywhere else it is the Arcade (Maurice, 2026-12-17). First built by site-batch2/_batch2/arcade/build-arcade.cjs; redesigned 2026-11-12 in this built file
      directly (so build-arcade.cjs is out of date with this page; don't rerun it). Maurice, 2026-11-12: "make the arcade
      modeled after the links page with the formatting and animations from that website". It is the Links page's sideways
      tile row (pages/links.html, "Sideways tile groups"): a full-screen opening, then the Daily Puzzles and Arcade Games as
@@ -91,6 +91,15 @@
 .ac-hint.ac-down{padding:11px!important;margin-bottom:-5px;z-index:6;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}.ac-hint.ac-down.on{opacity:1;visibility:visible}.ac-hint.ac-down svg{animation:ac-bob 1.6s ease-in-out infinite}
 @keyframes ac-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.ac-hint.ac-down svg{animation:none}}
+/* phones, either way up: the opening sits in the middle of its own screen, between the menu and the arrow. Its place used to hang on the tiles beside it, so on a phone held sideways the arrow and the bar ran through the buttons and the menu covered the line over the name, and a late font dropped it 50px (QA 2026-12-16) */
+@media (max-width:699px),(max-height:480px){#arcade-top{align-self:center}#arcade-top .ac-head{display:none}#arcade-top .ac-full{min-height:0}}
+@media (max-height:480px) and (min-width:500px){.ac-hero{gap:12px;padding:3px 20px 0}.ac-h1{font-size:clamp(44px,13svh,60px)}.ac-lede{font-size:14px;line-height:1.4;max-width:none}.ac-jump a{padding:10px 20px}}
+@media (max-height:350px) and (min-width:500px){.ac-lede{display:none}}   /* the shortest phones held sideways have room for three lines: The Arcade, the name, and the buttons */
+@media (max-width:499px) and (max-height:600px){.ac-hero{gap:16px;padding:0 20px}}
+@media (max-width:499px) and (max-height:500px){.ac-hero{gap:12px}.ac-lede{font-size:14px;line-height:1.45}.ac-jump a{padding:11px 20px}}
+/* the smallest tiles (iPads, phones held sideways): just the name and PLAY, so no name runs under the trailer button or off the top, and a narrow tall tile drops its line (QA 2026-12-16) */
+@container (max-height:130px){.ac-play{display:none}.ac-body{justify-content:center;gap:8px;padding:8px}.ac-name{font-size:13px;line-height:1.25;letter-spacing:.03em}.ac-btn{padding:8px 14px;font-size:12px}}
+@container (max-width:150px) and (max-height:280px){.ac-line{display:none}}
 </style>
 <div id="arcade" data-ma-own data-ma-keep-top>
   <div class="ac-stage">
@@ -99,8 +108,8 @@
         <div class="ac-head" aria-hidden="true"></div>
         <div class="ac-gg ac-full">
           <header class="ac-hero">
-            <p class="ac-eyebrow">Cello’s Gate</p>
-            <h1 class="ac-h1">THE ARCADE</h1>
+            <p class="ac-eyebrow">The Arcade</p>
+            <h1 class="ac-h1">TRENCHTENDO</h1>
             <p class="ac-lede">Every game, all in one place. Watch each one in action, then jump in and play.</p>
             <nav class="ac-jump" aria-label="Arcade sections"><a href="#arcade-daily">DAILY PUZZLES</a><a href="#arcade-games">ARCADE GAMES</a></nav>
           </header>
@@ -652,7 +661,7 @@
     if (cw >= 700) {
       var gpad = parseFloat(getComputedStyle(track).paddingLeft) || 24;
       track.style.gap = '0px'; track.style.paddingLeft = '0px'; track.style.paddingRight = '0px';
-      grps.forEach(function (g) { var m = Math.max(gpad, (cw - g.offsetWidth) / 2); g.style.marginLeft = m.toFixed(2) + 'px'; g.style.marginRight = m.toFixed(2) + 'px'; });
+      grps.forEach(function (g) { var free = (cw - g.offsetWidth) / 2, m = free >= 12 ? free : gpad;   /* one that just fits sits in the middle (QA 2026-12-16: iPad mini) */ g.style.marginLeft = m.toFixed(2) + 'px'; g.style.marginRight = m.toFixed(2) + 'px'; });
     } else {
       // phones: a group's name never shows partway across the screen, cut off at its right edge (QA 2026-11-14: ARCADE GAMES and
       // its line ran 150px past the edge at the stop showing the last puzzles): the next group starts a whole screen past the
@@ -716,6 +725,7 @@
   addEventListener('load', size);
   if (window.ResizeObserver) new ResizeObserver(function () { var c = document.documentElement.clientWidth; if (c !== cw) { clearTimeout(rt); rt = setTimeout(size, 120); } }).observe(document.documentElement);
   function goTo(el, smooth) {
+    snap.tAt = -1e9;   // (a jump, not a swipe: a swipe goes one screen at most, so on phones the row slid back to the first one; QA 2026-12-17)
     var pos = Math.min(span, Math.max(0, el.offsetLeft - (el.style.marginLeft ? parseFloat(el.style.marginLeft) : parseFloat(getComputedStyle(track).paddingLeft))));
     window.scrollTo({ top: y0 + (span ? pos / span : 0) * (y1 - y0), behavior: smooth === false || still ? 'auto' : 'smooth' });
   }

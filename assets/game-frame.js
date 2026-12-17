@@ -815,7 +815,7 @@
     if (!glide) glide = requestAnimationFrame(draw);
   }
   function goTo(i) {
-    gameTouch = 0; if (panels[i] !== game) kbDone();
+    gameTouch = 0; if (panels[i] !== game) kbDone(); snap.tAt = -1e9;   // (a jump, not a swipe: a swipe goes one screen at most, so on phones the row slid back; QA 2026-12-17)
     wTo({ top: Math.max(0, y0 + posOf(i) + Math.min(HOLD, holds[at[i] || 0] || 0) / 2), behavior: still ? 'auto' : 'smooth' });   // a little way into the hold, so the Scroll Bar shows it's still going
   }
   function stopNow() { var b = 0; stops.forEach(function (v, k) { if (Math.abs(v - x) < Math.abs(stops[b] - x)) b = k; }); return b; }
