@@ -654,10 +654,14 @@
     panels.forEach(function (p) { p.style.marginLeft = ''; p.style.marginRight = ''; });
     if (!wide) return;
     var ws = panels.map(function (p) { return p.getBoundingClientRect().width; }), zs = panels.map(marginZoom);
+    // (once a visitor is past the first screen, a section with a screen of its own keeps it: a board that came out narrower when it came
+    // into view moved up beside the intro, and the arrow on its way to it stopped at the Arcade instead; QA 2026-12-16)
+    var past = x > 2;
     for (var i = 0; i < panels.length;) {
+      panels[i].__own = vw;
       if (ws[i] > vw - 1) { var fill = Math.ceil(ws[i] / vw - 0.002) * vw - ws[i]; if (fill > 0.5) panels[i].style.marginRight = (fill / zs[i]).toFixed(2) + 'px'; i++; continue; }
       var j = i, sum = ws[i];
-      while (j + 1 < panels.length && ws[j + 1] <= vw - 1 && sum + ws[j + 1] <= vw + 0.5) { j++; sum += ws[j]; }
+      while (j + 1 < panels.length && !(past && panels[j + 1].__own === vw) && ws[j + 1] <= vw - 1 && sum + ws[j + 1] <= vw + 0.5) { j++; sum += ws[j]; panels[j].__own = 0; }
       var gap = Math.max(0, vw - sum) / (j - i + 2);
       for (var k = i; k <= j; k++) panels[k].style.marginLeft = (gap / zs[k]).toFixed(2) + 'px';
       panels[j].style.marginRight = (gap / zs[j]).toFixed(2) + 'px';
@@ -701,6 +705,7 @@
     if (floorPx() >= 13) document.documentElement.style.setProperty('--gs-fz', Math.max(0.78, Math.min(1, 11.3 / floorPx())).toFixed(3)); else document.documentElement.style.removeProperty('--gs-fz');
     keep = keep === true;   // the game keeps its size and place: its result is on the way (Goma Goons' Pause jumped at game over; QA 2026-11-14)
     var restK = -1; stops.forEach(function (v, k) { if (Math.abs(v - x) < 3) restK = k; });
+    var mine = wide && stops.length > 0 && onGame();
     var vh = window.innerHeight, hdr = header();
     // the row is exactly as wide as the window less its scrollbar, whatever width the page's own block has (a block set to
     // 100vw runs under the scrollbar and was cut off at both sides; QA 2026-11-14)
@@ -749,6 +754,7 @@
     if (!wide) setTimeout(snapNow, 250);   // the menu bar changing height moves the row's start: settle back onto a whole screen
     // wide screens: a panel that changed size (a leaderboard filled in, a result came in) moves the stops; the row stays on the
     // screen it was resting on instead of being left partway between two
+    else if (mine && !touching && !onGame()) toGame();
     else if (restK >= 0 && Date.now() - userAt > 400 && !touching) { var rk = Math.min(restK, stops.length - 1); if (Math.abs(stops[rk] - x) > 1) wTo(0, stopY(rk)); }
     if (window.maCiRelines) window.maCiRelines();   // the 3D headings measure again in their new panels
     presize();
@@ -809,6 +815,10 @@
   }
   function stopNow() { var b = 0; stops.forEach(function (v, k) { if (Math.abs(v - x) < Math.abs(stops[b] - x)) b = k; }); return b; }
   function here() { var b = stopNow(), i = at.indexOf(b); if (i < 0) at.forEach(function (v, j) { if (v < b) i = j; }); return i < 0 ? 0 : i; }   // (a screen partway through a wide section is that section's, never the first one's; QA 2026-12-16)
+  // (a board that changes size on START can change which sections share a screen, and the row then rested on the intro or the leaderboard
+  // with the game's clock running, most of all on iPads and phones held sideways: whoever was on the game stays on it; QA 2026-12-16)
+  function onGame() { var i = panels.indexOf(game), m = i < 0 ? -1 : (lefts[i] || 0) + (widthsOf[i] || 0) / 2 - x; return m > 0 && m < vw; }
+  function toGame() { snap.stop(); wTo(0, stopY(at[panels.indexOf(game)] || 0)); paint(); draw(); }
   function gameShown() { var r = game.getBoundingClientRect(); return r.right > 40 && r.left < window.innerWidth - 40; }
   addEventListener('scroll', paint, { passive: true });
   // phones: when the scrolling stops between two panels, the row settles onto the nearer one (Maurice, 2026-11-13: half
@@ -1365,8 +1375,13 @@
     // one line, the win count beside the name (QA 2026-11-14: Master Stacker's banner wrapped and its '2' dropped to a line of
     // its own): less room at the sides, then smaller words, then (a browser with a smallest-text setting) the words scaled
     st('white-space', 'nowrap'); Array.prototype.forEach.call(c.children, function (e) { e.style.setProperty('white-space', 'nowrap', 'important'); });
-    var over = function () { return c.scrollWidth > c.clientWidth + 1; };
-    if (over()) { st('padding-left', '8px'); st('padding-right', '8px'); }
+    // (its words keep their room at both sides: a centered line that's too long runs through the right-hand padding before the banner
+    // itself counts as too narrow, which left the win count on the edge and the words off center; QA 2026-12-16)
+    var ink = document.createRange(); ink.selectNodeContents(c);
+    var words = function () { return ink.getBoundingClientRect().width / k; };
+    var room = function () { var s = getComputedStyle(c); return c.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); };
+    var over = function () { return c.scrollWidth > c.clientWidth + 1 || words() > room() + 0.5; };
+    if (over()) { st('padding-left', '12px'); st('padding-right', '12px'); }
     // (the banner can sit inside a scaled game, as Master Stacker's does on phones: the floor is 11px as drawn on screen)
     var f = parseFloat(getComputedStyle(c).fontSize), n = 0, fMin = 11.3 / Math.max(0.2, k);
     // the win count's small raised number too (QA 2026-11-14: 9.4px in Master Stacker's banner on a 360 screen)
@@ -1379,7 +1394,7 @@
       st('font-size', Math.max(f, fMin).toFixed(1) + 'px'); st('white-space', 'normal'); st('text-wrap', 'balance');
       Array.prototype.forEach.call(c.children, function (e) { e.style.removeProperty('white-space'); e.style.setProperty('white-space', 'nowrap', 'important'); });
     }
-    if (over()) { var zz = (c.clientWidth - 16) / Math.max(1, c.scrollWidth - 16); Array.prototype.forEach.call(c.children, function (e) { e.style.zoom = zz.toFixed(3); }); }
+    if (over()) { var zz = Math.min(1, room() / Math.max(1, words()) * 0.99); Array.prototype.forEach.call(c.children, function (e) { e.style.zoom = zz.toFixed(3); }); }
     // then it touches the board: measured where everything rests (nothing in the row fades or slides in), so the board can never
     // be pulled up over it
     for (var j = 0; j < 2; j++) {
@@ -1550,9 +1565,10 @@
     if (tyHold()) { tyRefit = true; return; }   // (section 23)
     letGo();
     if (!wide) { fit(true); fitLabels(); alignChamp(); gameTop = topIn(); return; }   // the banner follows the board when the start card gives way
+    var mine = onGame();
     game.style.zoom = ''; game.style.height = ''; game.style.removeProperty('--gz');
     game.style.width = vw + 'px';   // measured with the whole screen, as at the start, so it never creeps smaller
-    fit(true); shrinkGame(); layout(); paint(); alignChamp(); gameTop = topIn();
+    fit(true); shrinkGame(); layout(); paint(); if (mine && !touching && !onGame()) toGame(); alignChamp(); gameTop = topIn();
   }
   var rf = 0;
   var hadCover = !!q('.dbd-cover', game);
@@ -1777,9 +1793,10 @@
         });
         return lines.some(function (l) { return l.n.length === 1 && l.n[0].classList.contains('gs-sfxbtn'); });
       };
-      var noRoom = function (box) {
+      var noRoom = function (box, bare) {   // (bare: on or past the card's own edge, not only into its padding)
         var t = 1e9, b = -1e9, s = getComputedStyle(box);
         Array.prototype.forEach.call(box.children, function (x) { if (!x.offsetParent || !x.offsetHeight || getComputedStyle(x).position === 'absolute') return; t = Math.min(t, x.offsetTop); b = Math.max(b, x.offsetTop + x.offsetHeight); });
+        if (bare) { var e = 4 * box.offsetHeight / Math.max(1, box.getBoundingClientRect().height); return t < e || b > box.clientHeight - e; }   // (4px as it shows)
         return b - t > box.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) + 2;
       };
       var cramped = function () {
@@ -1791,20 +1808,32 @@
           return (t.left - r.left) * k < 4 || (r.right - t.right) * k < 4;
         });
       };
-      row.classList.remove('gs-2x2', 'gs-2line', 'gs-slim'); card.classList.remove('gs-snug', 'gs-bare');
+      row.classList.remove('gs-2x2', 'gs-2line', 'gs-slim'); card.classList.remove('gs-snug', 'gs-bare', 'gs-few', 'gs-norow');
       var ov = row.closest('.sg-ov, .ms-cover'); if (ov) ov.classList.remove('gs-lean');
-      if (!row.offsetParent) return;
+      if (!card.offsetParent) return;   // (a phone held sideways hides the row, and the card still has to fit)
+      var box = getComputedStyle(card).position === 'absolute' ? card : ov;
+      // a phone held sideways, where some boards stay small even in full screen: the two word buttons go if the card still doesn't fit
+      // (the X leaves full screen), then the whole row, so the title and the start button always show (QA 2026-12-16)
+      var few = function () {
+        if (window.innerHeight > 480 || window.innerWidth < window.innerHeight || !box || !noRoom(box, true)) return;
+        card.classList.add('gs-few'); if (noRoom(box, true)) card.classList.add('gs-norow');
+      };
       if (!wide) {
         Array.prototype.forEach.call(row.children, function (b) { b.style.zoom = ''; b.classList.remove('gs-wrap'); });   // (measured at full size, not as fitLabels last left them)
         [[], ['gs-2line'], ['gs-2line', 'gs-slim'], ['gs-2x2'], ['gs-2x2', 'gs-2line', 'gs-slim']].some(function (c) { row.classList.remove('gs-2x2', 'gs-2line', 'gs-slim'); c.forEach(function (n) { row.classList.add(n); }); return !cramped(); });
         if (ov && noRoom(ov)) ov.classList.add('gs-lean');
-        return;
+        few(); return;
       }
       if (alone()) row.classList.add('gs-2x2');
-      var box = getComputedStyle(card).position === 'absolute' ? card : ov; if (!box || !noRoom(box)) return;   // (only a card laid over its game has a height it can't outgrow)
+      if (!box || !noRoom(box)) return;   // (only a card laid over its game has a height it can't outgrow)
       row.classList.remove('gs-2x2'); card.classList.add('gs-snug'); if (alone()) row.classList.add('gs-2x2');
-      if (noRoom(box)) { row.classList.remove('gs-2x2'); card.classList.add('gs-bare'); if (alone()) row.classList.add('gs-2x2'); }
+      if (noRoom(box)) { row.classList.remove('gs-2x2'); card.classList.add('gs-bare'); if (alone()) row.classList.add('gs-2x2');
+        // (four in one row there: the words go on two lines rather than touch their buttons' edges; QA 2026-12-16, The Levian's on an
+        // iPad held sideways, where the champion banner takes a line from the board)
+        if (!row.classList.contains('gs-2x2')) { Array.prototype.forEach.call(row.children, function (b) { b.style.zoom = ''; b.classList.remove('gs-wrap'); });
+          if (cramped()) { row.classList.add('gs-2line'); if (cramped()) row.classList.add('gs-slim'); } } }
       if (ov && noRoom(ov)) { ov.classList.add('gs-lean'); if (cramped()) row.classList.add('gs-2x2', 'gs-2line'); }
+      few();
     });
   }
   function sfxBtns() {
