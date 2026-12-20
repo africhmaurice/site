@@ -12,8 +12,8 @@
 @font-face{font-family:'Cracked Imperia';src:url('https://africhmaurice.github.io/site/assets/fonts/CrackedImperia-Bold.woff2') format('woff2');font-weight:100 900;font-display:block;size-adjust:109.5%}
 html,body{margin:0;padding:0;background:#0b170f}
 a{color:#fff}
-#ma-slider{position:relative;width:100%;aspect-ratio:1366/576;overflow:hidden;background:#111;font-family:'Almarai',sans-serif;container-type:inline-size}
-#ma-track{display:flex;width:800%;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+#ma-slider{--n:9;position:relative;width:100%;aspect-ratio:1366/576;overflow:hidden;background:#111;font-family:'Almarai',sans-serif;container-type:inline-size}
+#ma-track{display:flex;width:calc(var(--n) * 100%);height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 /* swipe: the page still scrolls up and down; sideways moves belong to the slider (2026-11-14) */
 #ma-slider,#ma-track{touch-action:pan-y}
 #ma-slider.ma-drag,#ma-slider.ma-drag *{-webkit-user-select:none;user-select:none}
@@ -52,7 +52,8 @@ a{color:#fff}
 @media (hover:hover){#ma-track .ed-book:hover img,#ma-track .qz-crew:hover img,#ma-track div[data-screen-label="04"]>img:hover,#ma-track div[data-screen-label="06"]>img:hover{transform:scale(1.06)}}
 /* Hero modes (Maurice, 2026-11-12). Strips: on wide screens each slide is a numbered strip and the chosen one
    slides open across the slider (after VILDMARK). Stairs: the next slide wipes in as stepped bands (phones). */
-#ma-slider.ma-strips{--strip:clamp(44px,4.2cqw,64px)}
+/* the closed strips share the room that seven of them take, so an extra slide never narrows the open one (2026-12-15) */
+#ma-slider.ma-strips{--strip:calc(clamp(44px,4.2cqw,64px) * 7 / (var(--n) - 1))}
 /* Wide and in-between screens (Maurice, 2026-11-30: "This doesn't shrink well"): captions, the line above the title, and the button never
    drop under 11px; a caption that outgrows its cover breaks onto two lines; if the block still needs more room than the
    open slide has, the script below draws the whole block smaller as one piece, so nothing is cut off or overlaps. */
@@ -95,6 +96,23 @@ a{color:#fff}
 }
 .ma-strips .ma-sl[data-screen-label="QZ"] .qz-crew{width:38cqw !important}
 .ma-strips .ma-sl[data-screen-label="QZ"]>div:not(.qz-crew){flex:0 0 30cqw !important;max-width:30cqw !important}
+/* Event slide, Dungeon Crawler Carl Day (Maurice, 2026-12-15): a date card beside the words. Text never drops under 11px, the
+   card keeps 20px or more inside it, and the script below draws the words smaller if the slide is too short for them. */
+#ma-track .ev-date{flex:none;box-sizing:border-box;width:max(180px,22cqw);display:flex;flex-direction:column;text-align:center;color:#fffffe;background:#0b170f;border:2px solid #fffffe;box-shadow:.4cqw .5cqw 0 rgba(0,0,0,.35)}
+#ma-track .ev-day{background:#fffffe;color:#0b170f;font-weight:800;font-size:max(12px,1.35cqw);line-height:1.2;letter-spacing:.18em;text-indent:.18em;padding:max(10px,1.1cqw) 20px}
+#ma-track .ev-md{display:flex;flex-direction:column;align-items:center;gap:max(12px,1cqw);padding:max(20px,2cqw) 20px max(18px,1.8cqw)}
+#ma-track .ev-mon,#ma-track .ev-num,#ma-track .ev-t{font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fffffe;line-height:1.05;position:relative}
+#ma-track .ev-mon{font-size:4.1cqw}
+#ma-track .ev-num{font-size:9.6cqw}
+#ma-track .ev-hrs{font-weight:800;font-size:max(12px,1.35cqw);line-height:1.2;letter-spacing:.1em;margin:0 20px;padding:max(12px,1.2cqw) 0 max(14px,1.4cqw);border-top:1px solid rgba(255,255,254,.35)}
+#ma-track .ev-text{flex:0 1 auto;width:max(320px,35cqw);display:flex;flex-direction:column;align-items:center;text-align:center;color:#fffffe}
+#ma-track .ev-kick{font-weight:800;font-size:max(11px,1.15cqw);line-height:1.3;letter-spacing:.16em;text-shadow:0 .15cqw .35cqw rgba(0,0,0,.45)}
+#ma-track .ev-t{font-size:4.2cqw;margin-top:max(12px,1.2cqw);text-shadow:0 .19cqw .38cqw rgba(0,0,0,.4)}
+#ma-track .ev-p{font-size:max(12px,1.35cqw);line-height:1.5;margin:max(14px,1.5cqw) 0 0;text-wrap:balance;text-shadow:0 .11cqw .26cqw rgba(0,0,0,.45)}
+#ma-track .ev-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px max(12px,1.2cqw);margin-top:max(16px,2cqw)}
+#ma-track .ev-btns a{display:block;box-sizing:border-box;border:1px solid #fffffe;box-shadow:.22cqw .26cqw 0 rgba(0,0,0,.35);color:#fffffe;font-weight:800;font-size:max(11px,1.2cqw);line-height:1.3;letter-spacing:.05em;white-space:nowrap;text-decoration:none;padding:max(9px,.83cqw) max(14px,1.9cqw);background:#0d1a11}
+#ma-track .ev-btns a+a{background:rgba(80,15,0,.25)}
+#ma-track .ev-btns a:focus-visible{outline:2px solid #fffffe;outline-offset:3px}
 .ma-bgl{position:absolute;inset:0;z-index:0;background:#111 center/cover no-repeat;opacity:0;transition:opacity .9s ease;pointer-events:none}
 .ma-bgl.on{opacity:1}
 #ma-slider:not(.ma-strips) .ma-bgl{display:none}
@@ -190,6 +208,49 @@ a{color:#fff}
   #ma-track>div[data-screen-label="DM"] .dm-kick{font-size:2.6cqw !important;margin-top:4cqw !important}
   #ma-track>div[data-screen-label="DM"] .dm-t{font-size:6cqw !important;margin-top:4cqw !important}
   #ma-track>div[data-screen-label="DM"] .dm-q{margin-top:4cqw !important}
+  /* Event slide: the date card is one wide ticket on top, the words and buttons under it */
+  #ma-track>div[data-screen-label="EV"]{gap:max(16px,4.4cqw) !important}
+  #ma-track .ev-date{width:100%;max-width:340px;box-shadow:3px 4px 0 rgba(0,0,0,.35)}
+  #ma-track .ev-day{font-size:max(11px,2.9cqw);padding:max(7px,1.9cqw) 20px}
+  #ma-track .ev-md{flex-direction:row;justify-content:center;align-items:baseline;gap:.28em;font-size:min(8.6cqw,46px);padding:max(13px,3.4cqw) 18px max(12px,3.1cqw)}
+  #ma-track .ev-mon,#ma-track .ev-num{font-size:1em}
+  #ma-track .ev-hrs{font-size:max(11px,2.9cqw);padding:max(8px,2.1cqw) 0 max(9px,2.3cqw)}
+  #ma-track .ev-text{width:100%;max-width:440px}
+  #ma-track .ev-kick{font-size:max(11px,2.6cqw)}
+  #ma-track .ev-t{font-size:min(7.4cqw,46px);margin-top:max(12px,3cqw)}
+  #ma-track .ev-btns{gap:12px;margin-top:max(16px,4cqw);width:calc(100% + 48px);max-width:360px}
+  #ma-track .ev-btns a{flex:1 1 0;min-width:max-content;text-align:center;font-size:clamp(11px,3.1cqw,16px);padding:max(11px,2.9cqw) 10px;box-shadow:2px 3px 0 rgba(0,0,0,.35)}
+  /* short or very narrow phones: the same pieces, closer together (12px+ apart) */
+  @media (max-height:580px),(max-width:319px){
+    #ma-track>div[data-screen-label="EV"]{gap:12px !important}
+    #ma-track .ev-day{padding:5px 20px}
+    #ma-track .ev-md{font-size:min(8cqw,34px);padding:9px 18px 8px}
+    #ma-track .ev-hrs{padding:5px 0 6px}
+    #ma-track .ev-t{font-size:min(6.8cqw,30px);margin-top:12px}
+    #ma-track .ev-p{line-height:1.4;margin-top:12px !important}
+    #ma-track .ev-btns{margin-top:12px}
+    #ma-track .ev-btns a{padding-top:9px;padding-bottom:9px}
+  }
+  @media (max-width:319px){
+    #ma-track .ev-md{font-size:7cqw}
+    #ma-track .ev-t{font-size:6.6cqw}
+    #ma-track .ev-btns{width:calc(100% + 84px)}
+  }
+  /* phones held sideways: the card beside the words again */
+  @media (orientation:landscape) and (max-height:480px){
+    #ma-track>div[data-screen-label="EV"]{flex-direction:row !important;gap:20px !important;padding-top:6px !important;padding-bottom:26px !important}
+    #ma-track .ev-date{width:168px}
+    #ma-track .ev-day{font-size:12px;padding:6px 20px}
+    #ma-track .ev-hrs{font-size:12px;padding:8px 0 9px}
+    #ma-track .ev-kick{font-size:11px}
+    #ma-track .ev-md{flex-direction:column;align-items:center;gap:4px;font-size:27px;padding:10px 18px 9px}
+    #ma-track .ev-num{font-size:44px}
+    #ma-track .ev-text{width:auto;flex:1 1 0;max-width:400px}
+    #ma-track .ev-t{font-size:min(22px,3.3cqw);margin-top:13px}
+    #ma-track .ev-p{font-size:12px !important;margin-top:14px !important}
+    #ma-track .ev-btns{width:100%;margin-top:12px}
+    #ma-track .ev-btns a{font-size:11px}
+  }
   /* Sky Pirate Quiz slide: the crew on top, the words under them */
   #ma-track>div[data-screen-label="QZ"]>div{max-width:100% !important}
   #ma-track>div[data-screen-label="QZ"] .qz-crew{width:86cqw !important}
@@ -198,16 +259,16 @@ a{color:#fff}
   #ma-track>div[data-screen-label="06"]>div{max-width:100% !important}
   #ma-track img[alt^="Trench Market merch"]{width:62cqw !important}
   #ma-track>div[data-screen-label="06"]{gap:1.5cqw !important}
-  #ma-track>div[data-screen-label="06"] div[style*="letter-spacing:.18em"]{font-size:max(11px,2.6cqw) !important;margin-bottom:2cqw !important}
+  #ma-track>div[data-screen-label="06"] div[style*=".18em"]{font-size:max(11px,2.6cqw) !important;margin-bottom:2cqw !important}
   #ma-track>div[data-screen-label="06"] .tm-head{font-size:11cqw !important}
   #ma-track>div[data-screen-label="04"] .dc-head{font-size:8.5cqw !important;margin-top:4cqw !important}
   #ma-track>div[data-screen-label="04"] p{max-width:100% !important}
   #ma-track [style*="Atomic Marker"]{font-size:15cqw !important}
   #ma-track [style*="Cinzel"]{font-size:5.3cqw !important}
-  #ma-track div[style*="letter-spacing:.18em"]{font-size:max(11px,2.4cqw) !important}
+  #ma-track div[style*=".18em"]{font-size:max(11px,2.4cqw) !important}
   #ma-track p{font-size:3.6cqw !important;max-width:100% !important;margin-top:3cqw !important}
   #ma-track p[style*="italic"]{font-size:max(11px,2.89cqw) !important}
-  #ma-track a[style*="display:inline-block"]{font-size:3.6cqw !important;padding:2.4cqw 7cqw !important;margin-top:4cqw !important}
+  #ma-track a[style*="inline-block"]{font-size:3.6cqw !important;padding:2.4cqw 7cqw !important;margin-top:4cqw !important}
   #ma-track img[alt*="skull"]{width:26cqw !important}
   #ma-row>div{display:grid !important;grid-template-columns:repeat(20,1fr);gap:6cqw 0 !important;padding:6cqw 8cqw !important}
   #ma-row a{justify-self:center}
@@ -226,14 +287,14 @@ a{color:#fff}
      the 88px menu bar, so each slide's button shows without scrolling (the script below fits each slide inside it) */
   #ma-slider{max-height:calc(100svh - 96px)}
   #ma-track p{font-size:max(11px,3.6cqw) !important}
-  #ma-track a[style*="display:inline-block"]{font-size:max(11px,3.6cqw) !important}
+  #ma-track a[style*="inline-block"]{font-size:max(11px,3.6cqw) !important}
   #ma-track>div[data-screen-label="CO"] a,#ma-track>div[data-screen-label="SR"] a{font-size:max(11px,3.2cqw) !important}
-  #ma-track>div[data-screen-label="QZ"] div[style*="letter-spacing:.18em"]{margin-bottom:max(16px,4.4cqw) !important}
+  #ma-track>div[data-screen-label="QZ"] div[style*=".18em"]{margin-bottom:max(16px,4.4cqw) !important}
   #ma-track>div[data-screen-label="QZ"] p{margin-top:max(16px,4.4cqw) !important}
   #ma-track>div[data-screen-label="QZ"] a{margin-top:max(16px,4.4cqw) !important}
   /* and every stacked eyebrow, heading, and line 12px+ apart on the other slides too */
   #ma-track p{margin-top:max(14px,3cqw) !important}
-  #ma-track>div[data-screen-label="06"] div[style*="letter-spacing:.18em"]{margin-bottom:max(14px,3cqw) !important}
+  #ma-track>div[data-screen-label="06"] div[style*=".18em"]{margin-bottom:max(14px,3cqw) !important}
   #ma-track>div[data-screen-label="SR"] .sr-t{margin-top:max(14px,3cqw) !important}
   #ma-track>div[data-screen-label="CO"] .co-t{margin-top:max(22px,4.6cqw) !important}
   /* the last column's words and button sit above the dots */
@@ -253,7 +314,7 @@ a{color:#fff}
 
 
     <!-- SLIDE ED : CELLO'S GATE RELEASE, FIVE EDITIONS (Maurice, 2026-11-09; copy is DRAFT). -->
-    <div data-screen-label="ED" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(24,84,56,.84),rgba(13,40,26,.93)),url(https://africhmaurice.github.io/site/assets/img/ef80affe30140e01.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.4cqw 5cqw 3.6cqw;box-sizing:border-box;overflow:hidden">
+    <div data-screen-label="ED" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:linear-gradient(rgba(24,84,56,.84),rgba(13,40,26,.93)),url(https://africhmaurice.github.io/site/assets/img/ef80affe30140e01.jpg) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.4cqw 5cqw 3.6cqw;box-sizing:border-box;overflow:hidden">
       <div style="font-family:'Almarai',sans-serif;font-weight:800;color:#a2f590;font-size:1.15cqw;letter-spacing:.18em;text-shadow:0 .15cqw .35cqw rgba(0,0,0,.45);margin-bottom:1.2cqw">FOUR EDITIONS AND THE AUDIOBOOK</div>
       <div class="ed-head" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fffffe;font-size:3.8cqw;line-height:1.1;text-shadow:0 0.19cqw 0.38cqw rgba(0,0,0,.5)">Cello&rsquo;s Gate Is Here!</div>
       <div class="ed-row" style="display:flex;align-items:flex-start;justify-content:center;gap:2.2cqw;margin-top:2.2cqw">
@@ -281,7 +342,27 @@ a{color:#fff}
       <a href="https://www.mauriceafrich.com/order" style="display:inline-block;border:1px solid #f3ead9;box-shadow:0.22cqw 0.26cqw 0 rgba(0,0,0,.35);color:#fff;font-weight:800;font-size:1.2cqw;letter-spacing:.05em;padding:0.83cqw 3cqw;text-decoration:none;margin-top:2.2cqw;background:#c1330a" class="hv0">ORDER TODAY</a>
     </div>
 
-    <div data-screen-label="QZ" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.84),rgba(45,28,83,.92)),url(https://africhmaurice.github.io/site/assets/bg/nebula-glow-as332921866.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:2.25cqw 6cqw;box-sizing:border-box;overflow:hidden">
+    <!-- SLIDE EV : DUNGEON CRAWLER CARL DAY (Maurice, 2026-12-15). The name is his; the paragraph is from his December 14 newsletter; the rest
+         of the words are DRAFT. data-until: the slide takes itself down then (midnight Eastern, the night of the event).
+         data-ci-x: asks heads.js for the 3D edge, which it skips on headings that start out hidden. -->
+    <div data-screen-label="EV" data-until="2027-01-03T00:00:00-05:00" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:linear-gradient(rgba(193,51,10,.84),rgba(122,28,4,.92)),url(https://africhmaurice.github.io/site/assets/bg/cavern-ruins-as581365050.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:4cqw;padding:2.25cqw 2.2cqw;box-sizing:border-box;overflow:hidden">
+      <div class="ev-date">
+        <div class="ev-day">SATURDAY</div>
+        <div class="ev-md"><div class="ev-mon" data-ci-x="">January</div><div class="ev-num" data-ci-x="">2nd</div></div>
+        <div class="ev-hrs">NOON TO 6 PM</div>
+      </div>
+      <div class="ev-text">
+        <div class="ev-kick">THE MULE IN ASHEVILLE</div>
+        <div class="ev-t" data-ci-x="">Dungeon Crawler Carl Day</div>
+        <p class="ev-p">I&rsquo;m doing a reading and Q&amp;A on stage at 4&nbsp;PM. Malaprop&rsquo;s will be there selling books, so come say hi and get your copy signed. And if you scream at me like Pony, I&rsquo;ll give you a free prize!</p>
+        <div class="ev-btns">
+          <a href="https://www.enterthegardenavl.com/event-details/enter-the-garden-the-solace-inside" target="_blank" rel="noopener" class="hv5">GET TICKETS</a>
+          <a href="https://www.instagram.com/p/DgxxjtKEtNN/" target="_blank" rel="noopener" aria-label="See the post on Instagram" class="hv3">SEE THE POST</a>
+        </div>
+      </div>
+    </div>
+
+    <div data-screen-label="QZ" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.84),rgba(45,28,83,.92)),url(https://africhmaurice.github.io/site/assets/bg/nebula-glow-as332921866.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3cqw;padding:2.25cqw 6cqw;box-sizing:border-box;overflow:hidden">
       <div class="qz-crew" style="position:relative;flex:none;width:46cqw;filter:drop-shadow(0.5cqw 0.7cqw 1cqw rgba(0,0,0,.4))">
         <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/quiz/crew/crew-adult.webp" alt="The crew of the Cello: Grey, Minn, Farlow, Bones, Willow, Mars, and Dot" draggable="false" style="width:100%;height:auto;display:block">
       </div>
@@ -294,7 +375,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE CO : COLLIDER, ALL THREE ARTICLES (Maurice, 2026-11-09; copy is DRAFT; quotes are Collider's, as on the press kit) -->
-    <div data-screen-label="CO" style="flex:0 0 12.5%;height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/floating-blocks-city-as311317794.webp) center/cover;display:flex">
+    <div data-screen-label="CO" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/floating-blocks-city-as311317794.webp) center/cover;display:flex">
       <div class="co-col" style="flex:1 1 0;min-width:0;background:linear-gradient(rgba(13,26,17,.84),rgba(13,26,17,.84));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:12.5cqw 3cqw 5cqw 5.5cqw;box-sizing:border-box">
         <div class="co-n" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;font-size:6cqw;line-height:1.05">10</div>
         <div class="co-t" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;font-size:2.3cqw;line-height:1.15;margin-top:1cqw;max-width:26cqw">Sci-Fi Books That Are Perfect From Start to Finish</div>
@@ -317,7 +398,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE SR : SCREEN RANT, BOTH ARTICLES (Maurice, 2026-11-09; copy is DRAFT). The X in EXCLUSIVE is golden spot 15 (span.gd-x; Golden Trail, Maurice 10/31). -->
-    <div data-screen-label="SR" style="flex:0 0 12.5%;height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/city-skyline-panorama-as348070597.webp) center/cover;display:flex">
+    <div data-screen-label="SR" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:#111 url(https://africhmaurice.github.io/site/assets/bg/city-skyline-panorama-as348070597.webp) center/cover;display:flex">
       <div class="sr-col" style="flex:1 1 0;min-width:0;background:linear-gradient(rgba(13,26,17,.84),rgba(13,26,17,.88));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:12.5cqw 4cqw 5cqw 8cqw;box-sizing:border-box">
         <div class="sr-kick" style="font-weight:800;color:#a2f590;font-size:1.15cqw;letter-spacing:.16em">E<span class="gd-x">X</span>CLUSIVE EXCERPT</div>
         <div class="sr-t" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fffffe;font-size:3.2cqw;line-height:1.15;margin-top:1.2cqw;max-width:34cqw;text-shadow:0 0.19cqw 0.38cqw rgba(0,0,0,.4)">Read a Sneak Peek of Cello&rsquo;s Gate</div>
@@ -337,7 +418,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE IG : IGN, BEST NEW BOOKS OF NOVEMBER (Maurice, 2026-11-11; copy is DRAFT; the quote is IGN's). Logo is IGN's own, from ign.com. -->
-    <div data-screen-label="IG" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(26,94,65,.86),rgba(13,40,26,.92)),url(https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
+    <div data-screen-label="IG" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:linear-gradient(rgba(26,94,65,.86),rgba(13,40,26,.92)),url(https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
       <a class="ig-book" href="https://www.ign.com/articles/best-new-books-november-2026" target="_blank" rel="noopener" style="flex:none;display:block">
         <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/ed-deluxe-sm.webp" alt="Cello's Gate" draggable="false" style="height:30cqw;width:auto;display:block;filter:drop-shadow(0.6cqw 0.75cqw 1cqw rgba(0,0,0,.45))">
       </a>
@@ -353,7 +434,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE DM : DAILY MAIL, THIS MONTH'S SCI-FI AND FANTASY (Maurice, 2026-11-27; copy is DRAFT). Logo is the Daily Mail masthead (Wikimedia Commons, public domain). The quote is the Daily Mail's, confirmed by Maurice 2026-11-30. -->
-    <div data-screen-label="DM" style="flex:0 0 12.5%;height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.86),rgba(35,20,66,.92)),url(https://africhmaurice.github.io/site/assets/bg/dome-city-mist-as159145789.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
+    <div data-screen-label="DM" style="flex:0 0 calc(100% / var(--n));height:100%;position:relative;background:linear-gradient(rgba(72,45,133,.86),rgba(35,20,66,.92)),url(https://africhmaurice.github.io/site/assets/bg/dome-city-mist-as159145789.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:5cqw;padding:2.25cqw 8cqw;box-sizing:border-box;overflow:hidden">
       <a class="dm-book" href="https://www.dailymail.co.uk/home/books/article-16306353/Tender-funny-resplendently-revolting-months-sci-fi-fantasy-Monsters-Ohio-John-Scalzi-Exhumation-Nicholas-Binge-Cellos-Gate-Maurice-Africh.html" target="_blank" rel="noopener" style="flex:none;display:block">
         <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/ed-hodderscape-cover-sm.webp" alt="Cello's Gate, Hodderscape edition" draggable="false" style="height:30cqw;width:auto;display:block;filter:drop-shadow(0.6cqw 0.75cqw 1cqw rgba(0,0,0,.45))">
       </a>
@@ -369,7 +450,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE 4 : DISCORD -->
-    <div data-screen-label="04" style="flex:0 0 12.5%;height:100%;background:linear-gradient(rgba(60,10,4,.5),rgba(24,6,4,.7)),url(https://africhmaurice.github.io/site/assets/bg/red-sun-ruins-as360866146.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.25cqw 9cqw;box-sizing:border-box">
+    <div data-screen-label="04" style="flex:0 0 calc(100% / var(--n));height:100%;background:linear-gradient(rgba(60,10,4,.5),rgba(24,6,4,.7)),url(https://africhmaurice.github.io/site/assets/bg/red-sun-ruins-as360866146.webp) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.25cqw 9cqw;box-sizing:border-box">
       <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/img/7bf9c98ba157d33f.webp" alt="Trench skull and crossed tanto" style="width:12cqw;height:auto;filter:drop-shadow(0 0.38cqw 0.75cqw rgba(0,0,0,.4))">
       <div class="dc-head" style="font-family:'Cracked Imperia',Impact,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#fff;font-size:3.9cqw;line-height:1.15;margin-top:1.2cqw;text-shadow:0 0.19cqw 0.3cqw rgba(0,0,0,.45)">join the TRENCH Community Discord!</div>
       <p style="color:#fff;font-size:1.35cqw;line-height:1.55;margin:1.2cqw 0 0;max-width:43.5cqw;text-shadow:0 0.11cqw 0.26cqw rgba(0,0,0,.45)">Oh, you're not in the Discord community? Well, guess what? It's totally free to join! We have daily tournament brackets, book discussions, chat sessions, a fan fiction contest with a $100 cash prize, and more!</p>
@@ -377,7 +458,7 @@ a{color:#fff}
     </div>
 
     <!-- SLIDE 0 : TRENCH MARKET (the merch shop) -->
-    <div data-screen-label="06" style="flex:0 0 12.5%;height:100%;background:linear-gradient(rgba(45,28,83,.86),rgba(29,16,58,.9)),url(https://africhmaurice.github.io/site/assets/bg/overgrown-sphere-as470076105.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3.5cqw;padding:2.25cqw 7cqw;box-sizing:border-box">
+    <div data-screen-label="06" style="flex:0 0 calc(100% / var(--n));height:100%;background:linear-gradient(rgba(45,28,83,.86),rgba(29,16,58,.9)),url(https://africhmaurice.github.io/site/assets/bg/overgrown-sphere-as470076105.webp) center/cover;display:flex;align-items:center;justify-content:center;gap:3.5cqw;padding:2.25cqw 7cqw;box-sizing:border-box">
       <img loading="lazy" decoding="async" src="https://africhmaurice.github.io/site/assets/merch/trench-market-fan.webp" alt="Trench Market merch: The Crew hoodie, the I Survived Loot Box 13 tee, and the Little Dot hat" style="width:36cqw;height:auto;flex:none;filter:drop-shadow(0.5cqw 0.7cqw 1cqw rgba(0,0,0,.4))">
       <div style="text-align:center;max-width:38cqw">
         <div style="font-family:'Almarai',sans-serif;font-weight:800;color:#9e74fd;font-size:1.15cqw;letter-spacing:.18em;margin-bottom:1.2cqw;text-shadow:0 .15cqw .35cqw rgba(0,0,0,.45)">THE OFFICIAL MERCH SHOP</div>
@@ -404,14 +485,23 @@ a{color:#fff}
     <div class="ma-dot" onclick="maGo(5)" role="button" aria-label="Slide 6"></div>
     <div class="ma-dot" onclick="maGo(6)" role="button" aria-label="Slide 7"></div>
     <div class="ma-dot" onclick="maGo(7)" role="button" aria-label="Slide 8"></div>
+    <div class="ma-dot" onclick="maGo(8)" role="button" aria-label="Slide 9"></div>
   </div>
 </div>
 <script>
 var maI=0,maHover=false,maTimer=null;
+// An event slide comes down by itself once its data-until has passed (Maurice, 2026-11-30: event banners come down once the
+// event is over). Everything below counts the slides that are left.
+[].forEach.call(document.querySelectorAll('#ma-track>[data-until]'),function(s){
+  if(Date.now()<Date.parse(s.getAttribute('data-until')))return;
+  s.parentNode.removeChild(s);
+  var d=document.querySelector('.ma-dots .ma-dot:last-child');if(d)d.parentNode.removeChild(d);
+});
+var maN=document.querySelectorAll('#ma-track>[data-screen-label]').length;
 function maGo(n){
   var prev=maI;
-  maI=(n+8)%8;
-  document.getElementById('ma-track').style.transform='translateX(-'+(maI*100/8)+'%)';
+  maI=(n+maN)%maN;
+  document.getElementById('ma-track').style.transform='translateX(-'+(maI*100/maN)+'%)';
   var dots=document.querySelectorAll('.ma-dot');
   for(var i=0;i<dots.length;i++)dots[i].className='ma-dot'+(i===maI?' on':'');
   if(window.maHeroShow&&prev!==maI)maHeroShow(prev,maI,n>prev?1:-1);
@@ -419,6 +509,7 @@ function maGo(n){
 }
 function maStart(){clearInterval(maTimer);maTimer=setInterval(function(){if(!maHover)maGo(maI+1);},7000);}
 var sl=document.getElementById('ma-slider');
+sl.style.setProperty('--n',maN);
 sl.addEventListener('mouseenter',function(){maHover=true;});
 sl.addEventListener('mouseleave',function(){maHover=false;});
 maStart();
@@ -460,9 +551,10 @@ maStart();
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pick=(location.search.match(/[?&]hero=(strips|stairs|slide)\b/)||[])[1];
   // a straight apostrophe: the curly one turns into a dash when the title runs sideways
-  var NAMES=['Cello\'s Gate Is Here','Sky Pirate Quiz','Collider','Screen Rant','IGN','Daily Mail','Trench Discord','Trench Market'];
+  var NAME={ED:'Cello\'s Gate Is Here',EV:'Dungeon Crawler Carl Day',QZ:'Sky Pirate Quiz',CO:'Collider',SR:'Screen Rant',IG:'IGN',DM:'Daily Mail','04':'Trench Discord','06':'Trench Market'};
   // each strip is its color at 90% over a black-and-white copy of the open slide's photo (Maurice, 2026-11-12)
-  var TINT=['rgba(26,94,65,.9)','rgba(72,45,133,.9)','rgba(44,96,33,.9)','rgba(197,50,0,.9)','rgba(38,142,98,.9)','rgba(72,45,133,.9)','rgba(145,37,1,.9)','rgba(45,28,83,.9)'];
+  var TINT={ED:'rgba(26,94,65,.9)',EV:'rgba(197,50,0,.9)',QZ:'rgba(72,45,133,.9)',CO:'rgba(44,96,33,.9)',SR:'rgba(197,50,0,.9)',IG:'rgba(38,142,98,.9)',DM:'rgba(72,45,133,.9)','04':'rgba(145,37,1,.9)','06':'rgba(45,28,83,.9)'};
+  function label(s){return s.getAttribute('data-screen-label');}
   function clamp(v){return v<0?0:v>1?1:v;}
   function ease(v){return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;}
   function wide(){return sl.getBoundingClientRect().width>=900;}
@@ -472,9 +564,9 @@ maStart();
       slides.forEach(function(s,i){
         var p=document.createElement('div'),b=document.createElement('button');
         p.className='ma-pnl';
-        b.type='button';b.className='ma-strip';b.style.background=TINT[i%TINT.length];
-        b.setAttribute('aria-label','Show slide '+(i+1)+': '+(NAMES[i]||''));
-        b.innerHTML='<span class="ma-sn">'+(i<9?'0':'')+(i+1)+'</span><span class="ma-st">'+(NAMES[i]||'')+'</span>';
+        b.type='button';b.className='ma-strip';b.style.background=TINT[label(s)]||TINT.ED;
+        b.setAttribute('aria-label','Show slide '+(i+1)+': '+(NAME[label(s)]||''));
+        b.innerHTML='<span class="ma-sn">'+(i<9?'0':'')+(i+1)+'</span><span class="ma-st">'+(NAME[label(s)]||'')+'</span>';
         b.addEventListener('click',function(){maGo(i);});
         track.insertBefore(p,s);p.appendChild(s);p.appendChild(b);
         s.classList.add('ma-sl');panels.push(p);
@@ -654,6 +746,17 @@ maStart();
   // first visits (QA pass 9, 2026-11-14): fit once more after the page and its fonts finish loading, and again 600ms on
   function settle(){later();setTimeout(fit,600);}
   if(document.readyState==='complete')settle();else addEventListener('load',settle);
+})();
+/* Event slide on wide and in-between screens: if the words need more height than the slide has (a browser that holds text at
+   16px or more), the words are drawn smaller as one piece, so nothing is cut off. Phones are handled below. */
+(function(){
+  var s=document.querySelector('#ma-track [data-screen-label="EV"]');if(!s)return;
+  var mq=window.matchMedia&&matchMedia('(max-width:760px)'),ps=[].slice.call(s.children),t=0;
+  function fit(){ps.forEach(function(p){p.style.scale='';if(mq&&mq.matches)return;var H=s.clientHeight-(sl.classList.contains('ma-strips')?32:60);if(H>0&&p.offsetHeight>H)p.style.scale=(H/p.offsetHeight).toFixed(4);});}
+  function later(){clearTimeout(t);t=setTimeout(fit,80);}
+  fit();addEventListener('resize',later);
+  if(window.ResizeObserver){var ro=new ResizeObserver(later);ro.observe(s);ps.forEach(function(p){ro.observe(p);});}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
 })();
 /* The other slides on phones (QA pass 8, 2026-11-14): when a slide's pieces need more height than the slider has (a
    short phone, or a browser that holds text at 16px or more), they are drawn smaller together, just enough to sit 8px+

@@ -380,6 +380,12 @@ var GAMES_MAINT = false;
     '@media (min-width:768px) and (max-width:799px){html body #header .header-announcement-bar-wrapper{padding:.6vw 4vw!important}' +
     'html body #header .header-display-mobile .header-title-logo{padding-bottom:5px!important}' +
     'html body #header .header-display-mobile .header-title-nav-wrapper>div{width:auto!important}html body #header .header-display-mobile .header-burger{align-items:center!important}}' +
+    // touch screens keep Squarespace's phone layout up to 1024px (iPads held upright, phones held sideways), where the same 6vw band
+    // made the bar 224 to 264px tall, over half of a sideways phone's screen; there it gets the green bar's exact measures too (2026-12-15)
+    '@media (min-width:800px) and (max-width:1024px) and (pointer:coarse){html body #header .header-announcement-bar-wrapper{padding:.6vw 4vw 1.22vw!important}' +
+    'html body #header .header-display-mobile .header-title-logo{padding-bottom:0!important}html body #header .header-display-mobile .header-title-nav-wrapper>div{width:auto!important}' +
+    'html body #header .header-display-mobile .header-burger{align-items:center!important;position:relative;top:.31vw}}' +
+    '@media (min-width:1000px) and (max-width:1024px) and (pointer:coarse){html body #header .header-display-mobile .header-title-logo img{width:clamp(88px,8.3vw,120px)!important;height:auto!important;max-width:none!important;max-height:none!important}}' +
     // and from 1000px up, when the links don't fit and the bar shows its menu button instead (#header.ma-burger, e.g. with
     // a large minimum font size), the logo keeps the wide-screen size (8.3vw, 88 to 120px), as on the green bar
     '@media (min-width:1000px){html body #header.ma-burger .header-display-mobile .header-title-logo img{width:clamp(88px,8.3vw,120px)!important;height:auto!important;max-width:none!important;max-height:none!important}}' +
