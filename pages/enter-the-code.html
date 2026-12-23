@@ -412,11 +412,14 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #rc.cr .rc-hero h1{font-family:'Atomic Marker',cursive!important;line-height:1.2;letter-spacing:.03em}
 #rc.cr .rc-hero h1 span{color:#9e74fd}
 #rc.cr .rc-stat .v.e{color:#9e74fd}
+#rc.cr .rc-stat{padding:20px}   /* 20px or more inside every panel */
 #rc.cr .rc-stat .v.e{--ci-depth:#140c26!important}   /* the points 3D reads on the purple card */
 #rc.cr .rc-cta{background:#482d85;border-color:#f3ead9;color:#fff}
 #rc.cr .rc-cta:hover:not(:disabled){background:#7b4ee1}
 #rc.cr .rc-cta:disabled{background:rgba(21,13,40,.5);border-color:rgba(243,234,217,.4);color:rgba(237,233,220,.6)}
 #rc.cr .rc-roll{background:#482d85}
+/* nothing with words on it grows under the pointer, because the letters blur (Maurice, 2026-12-15): a color change does the job */
+#rc.cr .rc-cta:hover,#rc.cr .rc-cta:hover:not(:disabled),#rc.cr .rc-roll:hover:not(:disabled),#rc.cr .rc-opt:not([disabled]):hover,#rc.cr .rc-kit:hover{transform:none}
 #rc.cr .rc-roll:hover:not(:disabled){background:#7b4ee1}
 #rc.cr .rc-opt,#rc.cr .rc-arch{background-color:rgba(21,13,40,.5)}
 #rc.cr .rc-opt[aria-pressed="true"]{background:#482d85;border-color:#9e74fd}
@@ -434,6 +437,10 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #rc .cw-orders ul{margin:0 0 20px;padding-left:18px;display:grid;gap:6px;font-size:15px}
 #rc .cw-orders b{display:inline-block;min-width:200px;font-weight:800;font-size:12px;letter-spacing:.12em;color:#9e74fd;text-transform:uppercase}
 #rc .cw-orders .rc-empty{color:var(--muted)}
+/* rolls with long names: a line each, in a column beside the question (under it on a phone) */
+#rc .cw-orders .cr-lines{display:inline-block;vertical-align:top;max-width:calc(100% - 212px)}
+#rc .cw-orders ul:has(.cr-lines){gap:14px}
+@media (max-width:600px){#rc .cw-orders .cr-lines{display:block;max-width:none}}
 #rc .cw-xp{display:grid;gap:12px;max-width:560px;margin:4px 0 8px}#rc .cw-xp[hidden]{display:none}#rc .cw-xp .rc-form{margin:0}
 #rc .cr-kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
 #rc .cr-kit{background:var(--well);border:1px solid var(--hair);padding:20px;min-width:0;display:flex;flex-direction:column}
@@ -470,6 +477,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #rc .cr-win h3+p{margin:8px 0 0;font-size:16px;line-height:1.5}
 #rc .cr-bars{list-style:none;margin:0;padding:0;display:grid;gap:16px}
 #rc .cr-bars li{display:grid;gap:6px}
+#rc .cr-res-kits+.cr-bars{margin-top:24px}
 #rc .cr-bar-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 #rc .cr-bar-top b{font-weight:800;font-size:15px;letter-spacing:.06em}
 #rc .cr-bar-top span{flex:none;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--muted)}
@@ -625,7 +633,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 
 <script>
 (function () {
-  var DATA = {"key":"code_vote","points":0,"opens":"2026-12-14T01:20:00Z","closes":"2026-12-16T23:00:00Z","title":["Enter the","Code"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"Hale finds a button under the fountain’s edge, Rune stands at Door 1, and Sparrow hears a scratching noise on the other side of Door 2.\n\nPick what each of them does, then roll for success. The pick with the most votes wins, and the roll gets drawn at random from the frens who picked it.\n\nBonus: if the crew picks A for Rune, every fren who enters the right code gets 1,000 extra XP.","reward":{"big":"1,000 XP","note":"Add your Discord username when you seal, and the XP lands in the Trench Discord.","who":"Fill this in once, so your vote is saved under your name."},"tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY VOTE","draw":true,"onAdventure":true,"badge":["#2c6021","#0b170f","#d4e4d9"],"hoursNote":"until Wednesday at 6 PM ET","questions":[{"kind":"pickroll","id":"hale","kicker":"HALE · THE FOUNTAIN","title":"What does Hale do?","text":"Hale finds a mechanical button beneath the bottom lip of the fountain edge.\n\nPick one, then roll for success.","options":[["A. Pushes it.",""],["B. Tells everyone about it.",""],["C. Keeps it to himself.",""]],"dieLabel":"Roll for success","rollLabel":"Hale’s roll for success","tiers":["","","","",""]},{"kind":"pickroll","id":"rune","kicker":"RUNE · DOOR 1","title":"What does Rune do?","text":"There are three doors. Let’s call them Door 1, Door 2, and Door 3. The doors are all locked with keypads at their center and a plaque that reads: “ENTER THE CODE.” The code appears to be 9 digits long.\n\nRune is at the first door. Pick one, then roll for success.","options":[["A. Enters a code.",""],["B. Walks to Door 2.",""],["C. Walks to Door 3.",""],["D. Walks to the fountain to join Hale.",""]],"code":{"option":"A. Enters a code.","digits":9,"label":"Rune’s code","plaque":"ENTER THE CODE.","missing":"Rune’s 9-digit code","note":"Type the 9 digits Rune enters on the keypad. If the crew picks A, the right code gets you 1,000 extra XP."},"dieLabel":"Roll for success","rollLabel":"Rune’s roll for success","tiers":["","","","",""]},{"kind":"pickroll","id":"sparrow","kicker":"SPARROW · DOOR 2","title":"What does Sparrow do?","text":"Sparrow hears a scratching noise on the other side of Door 2.\n\nPick one, then roll for success.","options":[["A. Teleports to the other side of the door to see what’s inside.",""],["B. Tells the crew that she heard something.",""],["C. Yells through the door: “Is anyone in there?”",""]],"dieLabel":"Roll for success","rollLabel":"Sparrow’s roll for success","tiers":["","","","",""]}],"resultsLive":false};
+  var DATA = {"key":"code_vote","points":0,"opens":"2026-12-14T01:20:00Z","closes":"2026-12-16T23:00:00Z","title":["Enter the","Code"],"kicker":"THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE","lede":"Hale finds a button under the fountain’s edge, Rune stands at Door 1, and Sparrow hears a scratching noise on the other side of Door 2.\n\nPick what each of them does, then roll for success. The pick with the most votes wins, and the roll gets drawn at random from the frens who picked it.\n\nBonus: if the crew picks A for Rune, every fren who enters the right code gets 1,000 extra XP.","reward":{"big":"1,000 XP","note":"Add your Discord username when you seal, and the XP lands in the Trench Discord.","who":"Fill this in once, so your vote is saved under your name."},"tiers":["WORST","BAD","FINE","GOOD","BEST"],"tierAt":[9.5,10.2,10.8,11.4],"twist":"","sealLabel":"SEAL MY VOTE","draw":true,"onAdventure":true,"badge":["#2c6021","#0b170f","#d4e4d9"],"hoursNote":"until Wednesday at 6 PM ET","questions":[{"kind":"pickroll","id":"hale","kicker":"HALE · THE FOUNTAIN","title":"What does Hale do?","text":"Hale finds a mechanical button beneath the bottom lip of the fountain edge.\n\nPick one, then roll for success.","options":[["A. Pushes it.",""],["B. Tells everyone about it.",""],["C. Keeps it to himself.",""]],"dieLabel":"Roll for success","rollLabel":"Hale’s roll for success","tiers":["","","","",""]},{"kind":"pickroll","id":"rune","kicker":"RUNE · DOOR 1","title":"What does Rune do?","text":"There are three doors. Let’s call them Door 1, Door 2, and Door 3. The doors are all locked with keypads at their center and a plaque that reads: “ENTER THE CODE.” The code appears to be 9 digits long.\n\nRune is at the first door. Pick one, then roll for success.","options":[["A. Enters a code.",""],["B. Walks to Door 2.",""],["C. Walks to Door 3.",""],["D. Walks to the fountain to join Hale.",""]],"code":{"option":"A. Enters a code.","digits":9,"label":"Rune’s code","plaque":"ENTER THE CODE.","missing":"Rune’s 9-digit code","note":"Type the 9 digits Rune enters on the keypad. If the crew picks A, the right code gets you 1,000 extra XP."},"dieLabel":"Roll for success","rollLabel":"Rune’s roll for success","tiers":["","","","",""]},{"kind":"pickroll","id":"sparrow","kicker":"SPARROW · DOOR 2","title":"What does Sparrow do?","text":"Sparrow hears a scratching noise on the other side of Door 2.\n\nPick one, then roll for success.","options":[["A. Teleports to the other side of the door to see what’s inside.",""],["B. Tells the crew that she heard something.",""],["C. Yells through the door: “Is anyone in there?”",""]],"dieLabel":"Roll for success","rollLabel":"Sparrow’s roll for success","tiers":["","","","",""]}],"resultsLive":true,"results":{"key":"code_vote","sealed":12,"draws":[{"id":"hale","name":"Hale’s roll for success","roll":13,"by":"@littleboopboops","from":9},{"id":"rune","name":"Rune’s roll for success","roll":15,"by":"@earlybirdbooks","from":7},{"id":"sparrow","name":"Sparrow’s roll for success","roll":1,"by":"@lovelisyda","from":6}],"picks":[{"id":"hale","name":"What does Hale do?","counts":{"A. Pushes it.":9,"B. Tells everyone about it.":3,"C. Keeps it to himself.":0},"winner":"A. Pushes it.","tie":null},{"id":"rune","name":"What does Rune do?","counts":{"A. Enters a code.":1,"B. Walks to Door 2.":7,"C. Walks to Door 3.":0,"D. Walks to the fountain to join Hale.":4},"winner":"B. Walks to Door 2.","tie":null},{"id":"sparrow","name":"What does Sparrow do?","counts":{"A. Teleports to the other side of the door to see what’s inside.":4,"B. Tells the crew that she heard something.":6,"C. Yells through the door: “Is anyone in there?”":2},"winner":"B. Tells the crew that she heard something.","tie":null}],"outcomes":{},"story":"Hale pushes the button. @littleboopboops rolled a 13, and the button sinks into the stone with a heavy clunk.\n\nFor a second, nothing happens. Then the fountain starts to drain, and the statue moves with a screeching, grinding sound. The hand the statue has been holding behind his back swings around to the front and opens. Resting in his palm is a small stone tablet with the whole alphabet carved into it, all out of order, with a number under every letter.\n\nRune walks to Door 2. @earlybirdbooks rolled a 15, so he spots something right away. The keypad is worn smooth from use, every key but three. The 0, 4, and 7 look brand new like they have never been touched.\n\nSparrow tries to tell Rune that she heard something behind the door. @lovelisyda rolled a 1. UH-OH! The roar of the draining fountain scares her so badly that she teleports behind Door 2.\n\nBy the time the water drains, Hale and Rune turn to look for Sparrow, but she isn’t there.\n\nThen they hear her screams.","storyTitle":"Where’s Sparrow?","lede":"The votes are in! 12 frens picked and rolled for Hale, Rune, and Sparrow.","afterNote":"TIME TO ROLL!","next":["NEXT: BEHIND DOOR 2","https://www.mauriceafrich.com/behind-door-2"]}};
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
   var BOARD = 'https://africhmaurice.github.io/leaderboard/leaderboard.json';
   var TZ = 'America/New_York';
@@ -1288,9 +1296,9 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   DATA.questions.forEach(function (q) { if (q.sides === 100) q.items.forEach(function (it) { D100[it[0]] = 1; }); });
   function rollText(r, id) {
     if (D100[id]) return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
-    // a drawn-roll vote (DATA.draw, from Chapter 5 on): one roll per die is picked at random from everyone's rolls
-    if (DATA.draw && r === 20) return 'NATURAL 20! If yours is the roll drawn, it’s a big one.';
-    if (DATA.draw && r === 1) return 'NATURAL 1. Here’s hoping someone else’s roll gets drawn.';
+    // a drawn-roll vote (DATA.draw, from Chapter 5 on): one roll per die is picked at random from everyone's rolls.
+    // It never says or shows whether a roll is good or bad: that stays a mystery until the outcomes are decided (Maurice, 2026-12-23)
+    if (DATA.draw && (r === 20 || r === 1)) return 'NATURAL ' + r + '!' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
     if (r === 20) return 'NATURAL 20! It counts as two 20s.';
     if (r === 1) return 'NATURAL 1. It counts as two 0s.';
     return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
@@ -1337,7 +1345,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   }
 
   function diceBlock(id, note) {
-    var r = S.rolls[id], tone = D100[id] ? '' : r === 20 ? ' crit' : r === 1 ? ' fumble' : '';
+    var r = S.rolls[id], tone = D100[id] || DATA.draw ? '' : r === 20 ? ' crit' : r === 1 ? ' fumble' : '';
     var d = document.createElement('div');
     d.className = 'rc-dice';
     d.innerHTML = (r
@@ -1511,7 +1519,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
         });
         sec.appendChild(grid);
         if (DATA.foe && DATA.foe.preRoll) sec.appendChild(preBox(i + 1));
-        // a chart: what each number on the die means (1 the worst, 20 the best); your roll lights up
+        // a chart: what each number on the die means; your roll lights up
         if (q.chart) {
           var ch = document.createElement('ol'); ch.className = 'cr-chart'; ch.setAttribute('data-chart', q.items[0][0]);
           ch.innerHTML = q.chart.map(function (t, k) { return '<li' + (S.rolls[q.items[0][0]] === k + 1 ? ' class="on"' : '') + '><b>' + (k + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('');
@@ -1542,6 +1550,11 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           rows.appendChild(row);
         });
         sec.appendChild(rows);
+      } else if (q.kind === 'code') {
+        // a code with no pick (Behind Door 2, Maurice 2026-12-22): the stone tablet to read it from, beside the keypad to type it on
+        var desk = document.createElement('div'); desk.className = 'cr-tabdesk';
+        if (q.tablet) desk.appendChild(tabletPic(q));
+        desk.appendChild(codePad(q)); sec.appendChild(desk);
       } else if (q.kind === 'write') {
         // a written answer (Back to the Hunt, 2026-11-09): sent with the vote for the Captain to read, never shown on the page
         var ta = document.createElement('textarea'); ta.className = 'cr-write'; ta.rows = 5; ta.maxLength = q.max || 500;
@@ -1558,7 +1571,20 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   }
   // A keypad code (Enter the Code, Maurice 2026-12-13): picking q.code.option asks for a q.code.digits-long code. It is sent
   // with the vote and checked only at the tally, so the answer is never on the page.
-  function codeOn(q) { return !!(q.code && S.picks[q.id] === q.code.option); }
+  // With no pick (q.kind 'code'), the keypad is always there, and q.code.optional lets a fren leave it blank.
+  function codeOn(q) { return !!(q.code && (q.kind === 'code' ? codeOf(q).length : S.picks[q.id] === q.code.option)); }
+  // The tablet is a picture with the same letters and numbers as a list for screen readers; the list shows if the picture can't load.
+  // One node per tablet, moved into each new drawing of the page, so it never blinks when a die lands.
+  var TABLETS = {};
+  function tabletPic(q) {
+    if (TABLETS[q.id]) return TABLETS[q.id];
+    var t = q.tablet, box = document.createElement('figure'), img = document.createElement('img'), ul = document.createElement('ul');
+    box.className = 'cr-tablet'; ul.className = 'cr-tablet-list'; ul.setAttribute('aria-label', 'The letters and numbers on the tablet, row by row');
+    img.width = t.size[0]; img.height = t.size[1]; img.alt = t.alt; img.onerror = function () { box.classList.add('no-img'); }; img.src = t.img;
+    ul.innerHTML = t.cells.map(function (c) { return '<li><b>' + esc(c[0]) + '</b> ' + esc(c[1]) + '</li>'; }).join('');
+    box.appendChild(img); box.appendChild(ul);
+    return (TABLETS[q.id] = box);
+  }
   function codeOf(q) { return String(S.picks[q.id + '_code'] || ''); }
   function codeDone(q) { return codeOf(q).length === q.code.digits; }
   function codeCount(q) { var n = codeOf(q).length; return n === q.code.digits ? 'All ' + n + ' digits are in.' : n + ' of ' + q.code.digits + ' digits'; }
@@ -1583,27 +1609,33 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var out = [];
     DATA.questions.forEach(function (q) {
       if (q.kind === 'roll' ? !S.rolls[q.id] : q.kind === 'rolls' ? q.items.some(function (it) { return !S.rolls[it[0]]; })
+        : q.kind === 'code' ? !q.code.optional && !codeOf(q)
         : q.kind === 'pickroll' ? !S.picks[q.id] || !S.rolls[q.id] : q.kind === 'pick2' ? !S.picks[q.id + '_1'] || !S.picks[q.id + '_2'] : q.kind === 'grid' ? q.items.some(function (it) { return !S.picks[it[0]]; }) : !S.picks[q.id]) out.push(q.title);
       if (codeOn(q) && !codeDone(q)) out.push(q.code.missing || 'the code');
     });
     return out;
   }
+  // rolls named with a phrase instead of a crew member get a line each in the plan (Behind Door 2, 2026-12-23)
+  function longNames(q) { return q.items.length > 1 && q.items.some(function (it) { return it[1].split(' · ')[0].length > 24; }); }
   function renderOrders() {
     $('rc-olist').innerHTML = '<ul>' + DATA.questions.map(function (q) {
       var v = q.kind === 'roll' ? (S.rolls[q.id] ? 'Rolled ' + S.rolls[q.id] : null)
         : q.kind === 'rolls' ? (q.items.every(function (it) { return S.rolls[it[0]]; }) ? q.items.filter(function (it) { var p = q.pairs || {}; for (var k in p) if (p[k] === it[0]) return false; return true; }).map(function (it) {
             var p = q.pairs && q.pairs[it[0]];
-            return it[1].split(' · ')[0].replace(/ Kit$/, '') + ' ' + (p ? S.rolls[it[0]] + ' / ' + S.rolls[p] + ' (advantage: ' + Math.max(S.rolls[it[0]], S.rolls[p]) + ')' : S.rolls[it[0]]); }).join(' · ') : null)
+            return it[1].split(' · ')[0].replace(/ Kit$/, '').replace(/([^?])$/, '$1:') + ' ' + (p ? S.rolls[it[0]] + ' / ' + S.rolls[p] + ' (advantage: ' + Math.max(S.rolls[it[0]], S.rolls[p]) + ')' : S.rolls[it[0]]); }).join(longNames(q) ? '\n' : ' · ') : null)
         : q.kind === 'pickroll' ? (S.picks[q.id] && S.rolls[q.id] ? S.picks[q.id] + (codeOn(q) ? ' · code ' + (codeDone(q) ? codeOf(q) : codeCount(q)) : '') + ' · rolled ' + S.rolls[q.id] : null)
+        : q.kind === 'code' ? (codeOf(q) ? 'Code ' + (codeDone(q) ? codeOf(q) : codeCount(q)) : q.code.optional ? q.code.skip || 'No code yet.' : null)
         : q.kind === 'pick2' ? (S.picks[q.id + '_1'] && S.picks[q.id + '_2'] ? S.picks[q.id + '_1'] + ' + ' + S.picks[q.id + '_2'] : S.picks[q.id + '_1'] ? S.picks[q.id + '_1'] + ' + (pick one more)' : null)
         : q.kind === 'grid' ? (q.items.every(function (it) { return S.picks[it[0]]; }) ? q.items.map(function (it) { return it[1].split(' ')[0] + ': ' + S.picks[it[0]]; }).join(' · ') : null)
         : q.kind === 'write' ? (S.picks[q.id] ? (function (t) { return t.length > 90 ? t.slice(0, 90) + '…' : t; })(S.picks[q.id].trim()) : null)
         : S.picks[q.id];
-      return '<li><b>' + esc(q.title) + '</b> ' + (v ? esc(v) : '<span class="rc-empty">not yet</span>') + '</li>';
+      return '<li><b>' + esc(q.title) + '</b> ' + (!v ? '<span class="rc-empty">not yet</span>' : q.kind === 'rolls' && longNames(q) ? '<span class="cr-lines">' + esc(v).replace(/\n/g, '<br>') + '</span>' : esc(v)) + '</li>';
     }).join('') + '</ul>';
-    var m = missing();
+    // something changed after the vote was sealed (a code cracked later): the old VOTE SEALED goes, and the page says to seal again (2026-12-22)
+    var m = missing(), again = S.sent && !S.sealed && !locked;
+    if (again) $('rc-result').innerHTML = '';
     $('rc-seal').disabled = locked || !!m.length;
-    if (!$('rc-result').innerHTML) $('rc-msg').textContent = locked ? (notYet ? 'Voting opens ' + when(OPENS) + '.' : 'Voting has closed.') : m.length ? 'Still to do: ' + m.join(' · ') : '';
+    if (!$('rc-result').innerHTML) $('rc-msg').textContent = locked ? (notYet ? 'Voting opens ' + when(OPENS) + '.' : 'Voting has closed.') : m.length ? 'Still to do: ' + m.join(' · ') : again ? 'You changed your vote after you sealed it. Seal it again to save the change.' : '';
   }
   function render() { renderQuestions(); renderOrders(); renderWho(); }
   // Trench XP (Maurice, 2026-11-10): from The Crew Decides on, a sealed vote also pays 1,000 XP in the Discord
@@ -1622,6 +1654,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     if (XP) { me.discord = discord; store(ME, me); payload.discord = discord; }
     DATA.questions.forEach(function (q) {
       if (q.kind === 'pick' || q.kind === 'pickroll') payload['p_' + q.id] = S.picks[q.id];
+      if (q.kind === 'code') payload['p_' + q.id] = codeOn(q) ? q.code.option : q.code.none;
       if (codeOn(q)) payload['c_' + q.id] = codeOf(q);
       if (q.kind === 'pick2') { payload['p_' + q.id + '_1'] = S.picks[q.id + '_1']; payload['p_' + q.id + '_2'] = S.picks[q.id + '_2']; }
       if (q.kind === 'grid') q.items.forEach(function (it) { payload['p_' + it[0]] = S.picks[it[0]]; });
@@ -1630,7 +1663,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     btn.disabled = true; btn.textContent = 'SEALING...'; msg.textContent = '';
     send(payload, function (res) {
       if (res && res.ok) {
-        S.sealed = true; store(STORE, S);
+        S.sealed = true; S.sent = true; store(STORE, S);
         if (res.count && !DATA.raft) $('rc-count').textContent = fmt(res.count);
         // the raft rolls pay nothing themselves: the pieces already paid 20 each (a fren asked about '0 points', 2026-10-07)
         // the rope rolls (chapter 14) pay nothing themselves either: the strands paid 20 each
@@ -1838,7 +1871,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     // the story of what happened leads, when there is one; the rolls follow
     // (RES.storyAt 'end' moves it under the rolls, River Mayhem 2026-10-12)
     var storyEnd = RES.storyAt === 'end', lead = RES.story && !storyEnd;
-    var story = RES.story ? '<section class="rc-step cr-story"><header><p class="rc-kick">' + (storyEnd ? 'THE STORY' : 'THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED') + '</p><h2>' + esc(RES.storyTitle || 'What Happens') + '</h2></header>' + paras(RES.story, '') + '</section>' : '';
+    var story = RES.story ? '<section class="rc-step cr-story"><header><p class="rc-kick">' + (storyEnd ? 'THE STORY' : 'THE VOTES ARE IN · ' + RES.sealed + '&nbsp;FRENS&nbsp;VOTED') + '</p><h2>' + esc(RES.storyTitle || 'What Happens') + '</h2></header>' + paras(RES.story, '') + '</section>' : '';
     var html = lead ? story : '', n = 0;
     // The Cerunine Attack (2026-10-17): each round shows Rune's and Sparrow's drawn rolls beside the Cerunines' d20.
     // The Captain rolls it once (the sheet keeps the roll); everyone clicks to watch it land, then WIN or LOSE.
@@ -1857,7 +1890,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           '<p class="cr-mark" aria-live="polite"></p>' + (outs['round' + r.n] ? '<div class="cr-pick-out">' + outcome('round' + r.n) + '</div>' : '') + '</section>';
       });
     }
-    // a die with a chart (1 the worst, 20 the best) names what the drawn roll means, and lights it on the chart
+    // a die with a chart names what the drawn roll means, and lights it on the chart
     function chartHit(q) { var d = q.chart && draw[q.items[0][0]]; return d ? '<p class="cr-chart-hit">' + esc(q.chart[d.roll - 1]) + '</p>' : ''; }
     function chartList(q) { var d = q.chart && draw[q.items[0][0]]; return d ? '<ol class="cr-chart">' + q.chart.map(function (t, k) { return '<li' + (d.roll === k + 1 ? ' class="on"' : '') + '><b>' + (k + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('') + '</ol>' : ''; }
     if (!rounds) DATA.questions.forEach(function (q) {
@@ -1870,7 +1903,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           '<div class="cr-win"><p class="k">THE FRENS ROLLED</p><h3>' + esc(q.hideRoll) + '</h3></div>' +
           (outs[q.items[0][0]] ? '<div class="cr-pick-out">' + outcome(q.items[0][0]) + '</div>' : '') + '</section>';
       } else if (q.kind === 'rolls' && q.items.length === 1) {
-        html += '<section class="rc-step"><header><p class="rc-kick">' + (lead || n ? esc(q.kicker || '') : 'THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED') + '</p><h2>' + esc(q.items[0][1]) + '</h2>' +
+        html += '<section class="rc-step"><header><p class="rc-kick">' + (lead || n ? esc(q.kicker || '') : 'THE VOTES ARE IN · ' + RES.sealed + '&nbsp;FRENS&nbsp;VOTED') + '</p><h2>' + esc(q.items[0][1]) + '</h2>' +
           '<p>One roll was drawn at random from everyone’s rolls.</p></header><div class="cr-res-kits cr-one">' + card(q.items[0][0], q.items[0][1], chartHit(q), n++) + '</div>' + chartList(q) + '</section>';
       } else if (q.kind === 'pickroll') {
         var p = pick[q.id], desc = {};
@@ -1883,7 +1916,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           '<div class="cr-res-kits cr-one">' + card(q.id, q.rollLabel || 'Roll for the plan', '', n++) + '</div>' + bars(p, q) + '</section>';
       } else if (q.kind === 'pick2' && pick[q.id]) {
         var p2 = pick[q.id];
-        html += '<section class="rc-step"><header><p class="rc-kick">' + (lead || n ? esc(q.kicker || '') : 'THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED') + '</p><h2>' + esc(q.title) + '</h2>' +
+        html += '<section class="rc-step"><header><p class="rc-kick">' + (lead || n ? esc(q.kicker || '') : 'THE VOTES ARE IN · ' + RES.sealed + '&nbsp;FRENS&nbsp;VOTED') + '</p><h2>' + esc(q.title) + '</h2>' +
           (q.resultText ? '<p>' + esc(q.resultText) + '</p>' : '') + '</header>' +
           (p2.winners ? '<div class="cr-win"><p class="k">THE FRENS CHOSE</p><h3>' + p2.winners.map(esc).join(' + ') + '</h3></div>'
             : '<div class="cr-win"><p class="k">THE FRENS ARE SPLIT</p><h3>Tie!</h3><p>' + esc(p2.tie.join(', ')) + '</p></div>') +
