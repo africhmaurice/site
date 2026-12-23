@@ -54,7 +54,12 @@
     '#ma-chapters .mc-t{font-weight:800;font-size:18px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase}' +
     '#ma-chapters .mc-prev{text-align:left}#ma-chapters .mc-map{text-align:center;align-items:center}#ma-chapters .mc-next{text-align:right;align-items:flex-end}' +
     '#ma-chapters .mc-gap{min-height:96px}' +
-    '@media (max-width:760px){#ma-chapters{margin-top:40px;padding:0 0 48px}#ma-chapters .mc-in{grid-template-columns:minmax(0,1fr);gap:12px}#ma-chapters .mc-gap{display:none}#ma-chapters a{min-height:0;text-align:left!important;align-items:flex-start!important}}';
+    '@media (max-width:760px){#ma-chapters{margin-top:40px;padding:0 0 48px}#ma-chapters .mc-in{grid-template-columns:minmax(0,1fr);gap:12px}#ma-chapters .mc-gap{display:none}#ma-chapters a{min-height:0;text-align:left!important;align-items:flex-start!important}}' +
+    // the buttons never touch the screen's edges, on any screen: 32px at the sides, 16px on phones and small tablets, like the older
+    // chapters' own frame (Maurice, 2026-12-23). Margin and padding are both set, so a page that brings its own margin never gets two.
+    '#rc nav#ma-chapters{max-width:1244px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}' +
+    '@media (max-width:860px){#rc nav#ma-chapters{padding-left:16px;padding-right:16px}}' +
+    '#px #ma-chapters,#py #ma-chapters{max-width:calc(1180px + 2*clamp(16px,4vw,32px));padding-left:clamp(16px,4vw,32px);padding-right:clamp(16px,4vw,32px)}';
   document.head.appendChild(css);
 
   function link(cls, k, t, href) { return '<a class="' + cls + '" href="' + href + '"><span class="mc-k">' + k + '</span><span class="mc-t">' + t + '</span></a>'; }

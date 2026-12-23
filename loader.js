@@ -1008,7 +1008,7 @@ var GAMES_MAINT = false;
   // Chapter buttons (2026-10-09): Previous chapter / See the map / Next chapter at the foot of each chapter page.
   function chapterNav() {
     if (window.__chapterNavLoaded) return; window.__chapterNavLoaded = true;
-    var s = document.createElement('script'); s.src = GH + 'chapter-nav.js?v=27'; s.async = true; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = GH + 'chapter-nav.js?v=28'; s.async = true; document.head.appendChild(s);
   }
   // "Cello's Gate" is out (Maurice, 2026-11-02): every menu says ORDER, not PRE-ORDER. The Squarespace folder keeps
   // its old name, so the text is swapped in the header, the green hunt menu, its phone menu, and the footer.
