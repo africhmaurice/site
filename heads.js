@@ -47,7 +47,8 @@
     P.fillText = function (t, x, y, w) {
       if (this.__ci && typeof this.fillStyle === 'string') {
         var c = this.fillStyle, f = this.font;
-        this.save(); d.set.call(this, f.replace('"CI Face"', '"CI Extrude"'));
+        // Safari reads the font's name back without its quotes, so it is matched with or without them
+        this.save(); d.set.call(this, f.replace(/["']?CI Face["']?/, '"CI Extrude"'));
         this.fillStyle = cdark(c) ? mix(c, 0.35, 255) : mix(c, 0.42, 0);
         if (w === undefined) fill.call(this, t, x, y); else fill.call(this, t, x, y, w);
         this.restore(); }
