@@ -523,6 +523,8 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #rc .cr-code-n,#rc .cr-code-note{margin:0;color:var(--paper,#ede9dc);font-size:14px;line-height:1.5}
 /* a handle moves to its own line whole, and only breaks (after a dot or an underscore) when it is wider than the card (2026-12-13) */
 #rc .by b{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+/* the chapter buttons at the bottom line up with the panels on phones and tablets, instead of touching the screen's edges (2026-12-23) */
+@media (max-width:860px){#rc #ma-chapters{margin-left:16px;margin-right:16px}}
 
 /* the river vote, chapter 7, on top of the crash vote's styles: the green color story. The overgrown sphere under a deep
    forest veil, ink panels, parchment text, forest accents (#0b170f, #1b3b15, #2c6021, #57bb41, #a2f590, #ede9dc). */
