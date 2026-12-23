@@ -320,7 +320,10 @@
     card.appendChild(box);setTimeout(function(){if(box.parentNode)box.remove();},5200);
   }
   function load(src){return new Promise(function(ok){if(!src)return ok(null);var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src=src;});}
-  function wrap(x,t,maxW){var w=t.split(' '),lines=[],l='';w.forEach(function(s){var n=l?l+' '+s:s;if(x.measureText(n).width>maxW&&l){lines.push(l);l=s;}else l=n;});if(l)lines.push(l);return lines;}
+  function wrap(x,t,maxW){var w=t.split(' '),lines=[],l='';w.forEach(function(s){var n=l?l+' '+s:s;if(x.measureText(n).width>maxW&&l){lines.push(l);l=s;}else l=n;});if(l)lines.push(l);
+    // two lines come out even, so the second one never holds a single word
+    if(lines.length===2)for(var best=1/0,k=1;k<w.length;k++){var a=w.slice(0,k).join(' '),b=w.slice(k).join(' '),m=Math.max(x.measureText(a).width,x.measureText(b).width);if(m<best){best=m;lines=[a,b];}}
+    return lines;}
   function sp(x,v){if('letterSpacing' in x)x.letterSpacing=v;}
   // the share card: 1080x1350 (Instagram portrait), the result in the crew member's color
   function makeCard(){
