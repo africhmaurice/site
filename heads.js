@@ -41,7 +41,7 @@
       document.fonts.load = function (f, t) { var p = load(f, t); if (!/atomic.?marker|cracked.?imperia/i.test(f)) return p;
         return Promise.all([p, load('40px "CI Face"'), load('40px "CI Extrude"')]).then(function (r) { return r[0]; }); }; } catch (e) {}
     Object.defineProperty(P, 'font', { configurable: true, get: d.get, set: function (v) {
-      var s = String(v); this.__ci = /atomic.?marker|cracked.?imperia/i.test(s);
+      var s = String(v); this.__ci = /atomic.?marker|cracked.?imperia|CI Face/i.test(s);
       d.set.call(this, this.__ci ? s.replace(/(["']?)(?:atomic.?marker|cracked.?imperia)\1/i, '"CI Face"') : s); } });
     var fill = P.fillText;
     P.fillText = function (t, x, y, w) {
