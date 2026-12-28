@@ -53,6 +53,9 @@
         if (w === undefined) fill.call(this, t, x, y); else fill.call(this, t, x, y, w);
         this.restore(); }
       return w === undefined ? fill.call(this, t, x, y) : fill.call(this, t, x, y, w); };
+    // The cracks have sharp corners, and an outline with sharp joins turns those into spikes: outlines around these letters are rounded
+    var stroke = P.strokeText;
+    P.strokeText = function () { if (!this.__ci) return stroke.apply(this, arguments); var j = this.lineJoin; this.lineJoin = 'round'; stroke.apply(this, arguments); this.lineJoin = j; };
     function rgb(c) { var m; if ((m = /^#([0-9a-f]{6})$/i.exec(c))) return [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4), 16)];
       if ((m = c.match(/[\d.]+/g)) && m.length >= 3) return [+m[0], +m[1], +m[2]]; return [255, 255, 255]; }
     function cdark(c) { var v = rgb(c); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2] <= 110; }
