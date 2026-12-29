@@ -35,7 +35,8 @@
     ['/into-the-tunnel', 'Into the Tunnel', ['rgba(11,23,15,.9)', '#89fbcb', '#1a5e41']],
     ['/the-domed-chamber', 'The Domed Chamber', ['rgba(11,23,15,.86)', '#ede9dc', '#607667']],
     ['/enter-the-code', 'Enter the Code', ['rgba(11,23,15,.88)', '#a2f590', '#2c6021']],
-    ['/behind-door-2', 'Behind Door 2', ['rgba(26,9,4,.88)', '#fd7547', '#c53200']]
+    ['/behind-door-2', 'Behind Door 2', ['rgba(26,9,4,.88)', '#fd7547', '#c53200']],
+    ['/the-hexspider-nest', 'The Hexspider Nest', ['rgba(7,24,20,.88)', '#89fbcb', '#268e62']]
   ];
   var path = (window.CHAPTER_PATH || location.pathname).replace(/\/+$/, '');
   var at = -1;

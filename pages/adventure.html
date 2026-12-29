@@ -289,6 +289,9 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #av .av-live .k{font-weight:800;font-size:11px;letter-spacing:.14em;color:var(--accent);margin-bottom:12px}
 #av .av-live .v{font-family:'Atomic Marker',cursive;font-size:clamp(28px,3.2vw,40px);line-height:1.1}
 #av .av-live .v.sm{font-size:clamp(18px,1.9vw,24px);line-height:1.25}
+/* two amounts of XP stay on one line: as big as the other numbers when there is room, smaller when the box is narrow */
+#av .av-live .xpb{container-type:inline-size}
+#av .av-live .v.xp{white-space:nowrap!important;font-size:24px;font-size:min(clamp(28px,3.2vw,40px),18.2cqi)}
 #av .av-cta{display:inline-block;margin-top:24px;color:var(--cta-ink)!important;text-decoration:none!important;font-weight:800;font-size:15px;letter-spacing:.1em;border:1.5px solid var(--cta);background:var(--cta);padding:14px 26px;transition:transform .15s ease,background .15s ease,color .15s ease}
 #av .av-cta:hover{transform:scale(1.04);background:var(--cta-hover);border-color:var(--cta-hover);color:var(--cta-hover-ink)!important}
 
@@ -316,7 +319,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
       <p class="av-top">THE SKY PIRATES OF IMPERIA · CHOOSE YOUR OWN ADVENTURE</p>
       <h1>The Adventure <span>So Far</span></h1>
       <p class="av-intro">Every choice in the adventure so far, newest first. I post a choice, the frens vote together, and majority rules. Where the crew goes next is up to you, and every vote you seal earns 1,000 Trench XP.</p>
-      <nav class="av-chips" aria-label="Chapters"><a class="av-chip" href="#av-behind-door-2">Behind Door 2</a><a class="av-chip" href="#av-enter-the-code">Enter the Code</a><a class="av-chip" href="#av-the-domed-chamber">The Domed Chamber</a><a class="av-chip" href="#av-into-the-tunnel">Into the Tunnel</a><a class="av-chip" href="#av-the-platform-opens">The Platform Opens</a><a class="av-chip" href="#av-the-sword-platform">The Sword Platform</a><a class="av-chip" href="#av-what-the-guardian-left">What the Guardian Left</a><a class="av-chip" href="#av-one-last-medpack">One Last Medpack</a><a class="av-chip" href="#av-the-first-guardian">The First Guardian</a><a class="av-chip" href="#av-through-the-mountains">Through the Mountains</a><a class="av-chip" href="#av-the-crew-decides">The Crew Decides</a><a class="av-chip" href="#av-back-to-the-hunt">Back to the Hunt</a><a class="av-chip" href="#av-saving-scarlett">Saving Scarlett</a><a class="av-chip" href="#av-the-captains-request">The Captain’s Request</a><a class="av-chip" href="#av-search-the-building">Search the Building</a><a class="av-chip" href="#av-the-break-in">The Break-⁠In Gone Wrong</a><a class="av-chip" href="#av-the-source">The Source of the Wave</a><a class="av-chip" href="#av-pull-her-out">Pull Her Out</a><a class="av-chip" href="#av-light-on-her-feet">Light on Her Feet</a><a class="av-chip" href="#av-finding-scarlett">Finding Scarlett</a><a class="av-chip" href="#av-the-energy-wave">The Energy Wave</a><a class="av-chip" href="#av-the-reunion">The Reunion</a><a class="av-chip" href="#av-cerunine-attack">Cerunine Attack</a><a class="av-chip" href="#av-washed-ashore">Washed Ashore</a><a class="av-chip" href="#av-river-mayhem">River Mayhem</a><a class="av-chip" href="#av-the-raft">Cross the River</a><a class="av-chip" href="#av-the-river">Fight the Levian</a><a class="av-chip" href="#av-the-crash">Crash Landing</a><a class="av-chip" href="#av-the-crew">Meet the Crew</a><a class="av-chip" href="#av-red-city">Shopping in the Red City</a><a class="av-chip" href="#av-fenna">A New Transmission</a></nav>
+      <nav class="av-chips" aria-label="Chapters"><a class="av-chip" href="#av-the-hexspider-nest">The Hexspider Nest</a><a class="av-chip" href="#av-behind-door-2">Behind Door 2</a><a class="av-chip" href="#av-enter-the-code">Enter the Code</a><a class="av-chip" href="#av-the-domed-chamber">The Domed Chamber</a><a class="av-chip" href="#av-into-the-tunnel">Into the Tunnel</a><a class="av-chip" href="#av-the-platform-opens">The Platform Opens</a><a class="av-chip" href="#av-the-sword-platform">The Sword Platform</a><a class="av-chip" href="#av-what-the-guardian-left">What the Guardian Left</a><a class="av-chip" href="#av-one-last-medpack">One Last Medpack</a><a class="av-chip" href="#av-the-first-guardian">The First Guardian</a><a class="av-chip" href="#av-through-the-mountains">Through the Mountains</a><a class="av-chip" href="#av-the-crew-decides">The Crew Decides</a><a class="av-chip" href="#av-back-to-the-hunt">Back to the Hunt</a><a class="av-chip" href="#av-saving-scarlett">Saving Scarlett</a><a class="av-chip" href="#av-the-captains-request">The Captain’s Request</a><a class="av-chip" href="#av-search-the-building">Search the Building</a><a class="av-chip" href="#av-the-break-in">The Break-⁠In Gone Wrong</a><a class="av-chip" href="#av-the-source">The Source of the Wave</a><a class="av-chip" href="#av-pull-her-out">Pull Her Out</a><a class="av-chip" href="#av-light-on-her-feet">Light on Her Feet</a><a class="av-chip" href="#av-finding-scarlett">Finding Scarlett</a><a class="av-chip" href="#av-the-energy-wave">The Energy Wave</a><a class="av-chip" href="#av-the-reunion">The Reunion</a><a class="av-chip" href="#av-cerunine-attack">Cerunine Attack</a><a class="av-chip" href="#av-washed-ashore">Washed Ashore</a><a class="av-chip" href="#av-river-mayhem">River Mayhem</a><a class="av-chip" href="#av-the-raft">Cross the River</a><a class="av-chip" href="#av-the-river">Fight the Levian</a><a class="av-chip" href="#av-the-crash">Crash Landing</a><a class="av-chip" href="#av-the-crew">Meet the Crew</a><a class="av-chip" href="#av-red-city">Shopping in the Red City</a><a class="av-chip" href="#av-fenna">A New Transmission</a></nav>
     </div>
   </div>
 <!-- AVM: the treasure map (DRAFT 2026-11-30) -->
@@ -909,37 +912,58 @@ button.mh-cta{cursor:pointer;font-family:'Almarai',sans-serif}
     else { out.select(); try { navigator.clipboard.writeText(out.value); b.textContent = 'COPIED'; } catch (err) { document.execCommand('copy'); } setTimeout(function(){ b.textContent = 'COPY THE LIST'; }, 1500); } });
 })();</script>
 <!-- /AVM -->
-  <div class="av-band av-next" data-theme="red" style="--img:url('https://africhmaurice.github.io/site/assets/bg/red-sun-ruins-as360866146.webp')">
+  <div class="av-band av-next" data-theme="teal" style="--img:url('https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp')">
     <div class="av-wrap">
       <h2>What Happens Next?</h2>
       <div class="av-next-open">
-        <p>Sparrow’s behind Door 2, and Hale and Rune can hear her screams. Roll for the threat waiting on the other side, what happens to Sparrow, and how long it takes Rune and Hale to get through the door. Then crack the code for bonus XP.</p>
-        <div class="av-next-btns"><a class="av-cta" href="https://www.mauriceafrich.com/behind-door-2">VOTE NOW</a></div>
+        <p>Rune and Hale get the door open, and there’s a nest of hexspiders in there with Sparrow. 25&nbsp;spiders in all! Every fren gets one battle.</p>
+        <div class="av-next-btns"><a class="av-cta" href="https://www.mauriceafrich.com/the-hexspider-nest">FIGHT THE HEXSPIDERS</a></div>
       </div>
       <div class="av-next-shut" hidden>
-        <p>The votes are in, and the Captain is counting. Updates soon!</p>
+        <p>The battles are in, and the Captain is counting. Updates soon!</p>
         <div class="av-next-btns"><a class="av-cta" href="https://www.mauriceafrich.com/games">PLAY A GAME</a></div>
       </div>
-      <script>(function(){var c=Date.parse("2026-12-24T22:00:00Z");function flip(){var o=document.querySelector('.av-next-open'),s=document.querySelector('.av-next-shut');if(o&&s){o.hidden=true;s.hidden=false;}}
+      <script>(function(){var c=Date.parse("2026-12-31T02:00:00Z");function flip(){var o=document.querySelector('.av-next-open'),s=document.querySelector('.av-next-shut');if(o&&s){o.hidden=true;s.hidden=false;}}
       // When the Crash Landing vote closes (midnight ET), the What Happens Next band switches to its after-the-vote words (Maurice, 2026-10-01).
       if(Date.now()>=c)flip();else if(c-Date.now()<2147483647)setTimeout(flip,c-Date.now()+500);})();</script>
+    </div>
+  </div>
+  <div class="av-band" data-theme="teal" style="--img:url('https://africhmaurice.github.io/site/assets/bg/crystal-towers-lake-as395045722.webp')">
+    <div class="av-wrap">
+      <div class="av-line">
+        <section class="av-ch" id="av-the-hexspider-nest" data-status="vote" data-closes="2026-12-31T02:00:00Z" data-count-action="hscount" data-shut="FIGHT OVER" data-after="SEE THE FIGHT">
+          <div class="av-dot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring" cx="50" cy="50" r="30" pathLength="100"/><circle class="core" cx="50" cy="50" r="14"/></svg></div>
+          <div class="av-card">
+            <p class="av-kick">CHAPTER 32 · DE'GATÉ · THE DOMED CHAMBER<span class="av-pill">FIGHTING NOW</span></p>
+            <h2>The Hexspider Nest</h2>
+            <p class="av-lede">Rune and Hale get the door open. Sparrow’s hiding in the dark on the other side, and there’s a nest of hexspiders in there with her. 25&nbsp;spiders in all! Every fren gets one battle.</p>
+      <div class="av-live">
+        <div><div class="k">BATTLES FOUGHT</div><div class="v" data-count>…</div></div>
+        <div class="xpb"><div class="k">TRENCH XP</div><div class="v xp">1,000 / 500</div></div>
+        <div><div class="k" data-when-k>FIGHT CLOSES</div><div class="v sm" data-when>Wednesday, December&nbsp;30 at&nbsp;9&nbsp;PM&nbsp;ET</div></div>
+      </div>
+      <a class="av-cta" data-vote-cta href="https://www.mauriceafrich.com/the-hexspider-nest">FIGHT THE HEXSPIDERS</a>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
   <div class="av-band" data-theme="red" style="--img:url('https://africhmaurice.github.io/site/assets/bg/red-sun-ruins-as360866146.webp')">
     <div class="av-wrap">
       <div class="av-line">
-        <section class="av-ch" id="av-behind-door-2" data-status="vote" data-closes="2026-12-24T22:00:00Z" data-count-action="advcount&vote=door2_vote" data-after="SEE THE VOTE PAGE">
+        <section class="av-ch" id="av-behind-door-2" data-status="done">
           <div class="av-dot" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="glow" cx="50" cy="50" r="40"/><circle class="ring" cx="50" cy="50" r="30" pathLength="100"/><circle class="core" cx="50" cy="50" r="14"/></svg></div>
           <div class="av-card">
-            <p class="av-kick">CHAPTER 31 · DE'GATÉ · THE DOMED CHAMBER<span class="av-pill">VOTING NOW</span></p>
+            <p class="av-kick">CHAPTER 31 · DE'GATÉ · THE DOMED CHAMBER<span class="av-pill">DECIDED</span></p>
             <h2>Behind Door 2</h2>
-            <p class="av-lede">Sparrow’s behind Door 2 with whatever was doing the scratching, and Hale and Rune can hear her screams. Roll for the threat waiting on the other side, what happens to Sparrow, and how long it takes Rune and Hale to get through the door. Then take the stone tablet and crack the code. Every fren who enters the right code gets 1,000 extra XP.</p>
+            <p class="av-lede">Sparrow’s behind Door&nbsp;2 with whatever was doing the scratching, and Hale and Rune can hear her screams. Roll for the threat waiting on the other side, what happens to Sparrow, and how long it takes Rune and Hale to get through the door. Then take the stone tablet and crack the code.</p>
+      <p class="av-lede">17 frens rolled, and 7 of them cracked the code. Rune and Hale got the door open, and there was a nest of hexspiders in there with Sparrow.</p>
       <div class="av-live">
-        <div><div class="k">FRENS WHO VOTED</div><div class="v" data-count>…</div></div>
-        <div><div class="k">TRENCH XP</div><div class="v">1,000</div></div>
-        <div><div class="k" data-when-k>VOTING CLOSES</div><div class="v sm" data-when>Thursday, December 24 at 5 PM ET</div></div>
+        <div><div class="k">FRENS WHO ROLLED</div><div class="v">17</div></div>
+        <div><div class="k">CRACKED THE CODE</div><div class="v">7</div></div>
+        <div><div class="k">THE THREAT</div><div class="v">HEXSPIDERS</div></div>
       </div>
-      <a class="av-cta" data-vote-cta href="https://www.mauriceafrich.com/behind-door-2">VOTE NOW</a>
+      <a class="av-cta" href="https://www.mauriceafrich.com/behind-door-2">SEE THE RESULTS</a>
           </div>
         </section>
       </div>
@@ -1888,8 +1912,8 @@ button.mh-cta{cursor:pointer;font-family:'Almarai',sans-serif}
     var closes = Date.parse(ch.getAttribute('data-closes'));
     function shut() {
       ch.setAttribute('data-status', 'closed');
-      ch.querySelector('.av-pill').textContent = 'VOTING CLOSED';
-      var k = ch.querySelector('[data-when-k]'); if (k) k.textContent = 'VOTING CLOSED';
+      var over = ch.getAttribute('data-shut') || 'VOTING CLOSED'; ch.querySelector('.av-pill').textContent = over;
+      var k = ch.querySelector('[data-when-k]'); if (k) k.textContent = over;
       var cta = ch.querySelector('[data-vote-cta]'); if (cta) cta.textContent = ch.getAttribute('data-after') || 'SEE THE CREW PAGE';
     }
     if (Date.now() >= closes) shut();
