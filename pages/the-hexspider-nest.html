@@ -400,7 +400,7 @@ function hsStart_(R, coin, bd20, btgt, at) {
   function names(a) { return a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]; }
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function when(iso) { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).replace(':00', '') + ' ET'; }
+  function when(iso) { return new Date(iso).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(/([A-Z][a-z]{2}) (\d)/, '$1\u00a0$2').replace(/\s([AP]M)$/, '\u00a0$1') + '\u00a0ET'; }
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var D20 = '<svg viewBox="0 0 100 100"><polygon class="face" points="50,3 91,26 91,74 50,97 9,74 9,26"/><polygon class="edge" points="50,22 78,68 22,68"/><path class="edge" d="M50 3L50 22M91 26L50 22M9 26L50 22M91 26L78 68M9 26L22 68M91 74L78 68M9 74L22 68M50 97L78 68M50 97L22 68"/></svg>';
   function rollText(r) {
