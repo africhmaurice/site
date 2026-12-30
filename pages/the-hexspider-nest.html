@@ -128,7 +128,7 @@
 #py .st{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:48px;padding:4px;text-align:center;font:800 14px/1.25 Almarai,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:2px dashed rgba(239,236,219,.4);color:#fffffe}
 #py .st small{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:none;color:var(--soft)}
 #py .st.add{border-color:transparent;color:var(--mint)}#py .st.down{color:var(--ember3);border-color:rgba(253,117,71,.5)}
-#py .mate .need{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--soft);text-align:center}
+
 #py .mate.turn{border-color:#fffffe}
 /* caught: the die sits in one of his webs until their turn comes back */
 #py .mate.par .rc-die,#py .mate.down .rc-die{opacity:.35}
@@ -191,7 +191,7 @@
   #py .crew{background:var(--panel);border:2px solid var(--line);padding:14px 20px;gap:14px}
   #py .mate{position:relative;background:none!important;border:0;padding:0;grid-template-columns:18px minmax(0,1fr);gap:7px 6px}
   #py .mate+.mate::before{content:"";position:absolute;left:-8px;top:0;bottom:0;width:1px;background:var(--line)}
-  #py .mhead{display:contents}#py .mhead>div{grid-column:1/-1;grid-row:1;align-items:center}#py .mate .role,#py .mate .need{display:none}
+  #py .mhead{display:contents}#py .mhead>div{grid-column:1/-1;grid-row:1;align-items:center}#py .mate .role{display:none}
   #py .mate .nm{font-size:clamp(15px,4.6vw,24px)}
   #py .ico{grid-row:2;width:18px;height:18px;background:none}#py .ico img{width:18px;height:18px}
   #py .life{grid-row:2;height:13px;gap:2px;padding:1px;border-width:1px}
@@ -211,7 +211,7 @@
 /* short phones: the number above the hexspiders already gives the count, so the little marks make room for the dice and the button */
 @media (max-width:560px) and (max-height:610px){#py .nest{display:none}#py .battle{gap:8px}#py .foe{padding:14px 20px}#py .foetitle{gap:5px}#py .foe h3.left{font-size:28px}#py .sp .den{height:44px}#py .sp .num{height:22px}#py .turnbox{gap:8px}#py .crew{--die:54px;padding:12px 20px}#py .mate{gap:6px}#py .mate .rc-dn{font-size:16px}#py .turnbox .acts,#py .turnbox .btn{min-height:44px}}
 /* laptops and tablets held sideways: the whole battle and the button still fit under the site's menu bar */
-@media (min-width:821px) and (max-height:890px){#py .battle{gap:10px}#py .foe{padding:16px 20px;gap:10px}#py .foetitle{gap:8px}#py .foe h3.left{font-size:40px}#py .sp .den{height:88px}#py .n4 .den{height:82px}#py .sp .num{height:28px}#py .nest i{aspect-ratio:auto;height:26px}#py .crew{--die:84px}#py .mate{padding:16px 20px;gap:8px 12px}#py .mate .need{display:none}#py .mstat,#py .st{min-height:42px}#py .turnbox{padding:14px 20px;min-height:0}#py .turnbox .say{min-height:0}}
+@media (min-width:821px) and (max-height:890px){#py .battle{gap:10px}#py .foe{padding:16px 20px;gap:10px}#py .foetitle{gap:8px}#py .foe h3.left{font-size:40px}#py .sp .den{height:88px}#py .n4 .den{height:82px}#py .sp .num{height:28px}#py .nest i{aspect-ratio:auto;height:26px}#py .crew{--die:84px}#py .mate{padding:16px 20px;gap:8px 12px}#py .mstat,#py .st{min-height:42px}#py .turnbox{padding:14px 20px;min-height:0}#py .turnbox .say{min-height:0}}
 @media (min-width:821px) and (max-height:745px){#py .foe{padding:14px 20px}#py .foe h3.left{font-size:34px}#py .foetitle{gap:6px}#py .pyd12{width:56px;height:56px}#py .sp .den{height:84px}#py .n4 .den{height:70px}#py .sp .num{height:26px}#py .nest{display:none}#py .crew{--die:68px}#py .mate{padding:14px 20px;gap:6px 12px}#py .ico{width:40px;height:40px}#py .ico img{width:32px;height:32px}#py .mate .rc-dn{font-size:18px}#py .mstat{min-height:0}#py .st{min-height:20px;padding:0;border:0}#py .st small{display:none}#py .turnbox{padding:10px 20px}}
 /* narrow windows: each name keeps clear of its life bar */
 @media (max-width:920px) and (min-width:821px){#py .mate{grid-template-columns:minmax(0,1fr) 60px}#py .mhead{gap:8px}#py .ico{width:32px;height:32px}#py .ico img{width:26px;height:26px}#py .mate .nm{font-size:20px}#py .mate .role{font-size:11px;letter-spacing:.02em}}
@@ -275,7 +275,7 @@
   <section class="card" id="py-captain" hidden>
     <p class="kick">CAPTAIN ONLY</p>
     <h2>The Hexspiders&rsquo; Rolls</h2>
-    <p>Bank the hexspiders&rsquo; rolls: 100 D20s to bite, and 100 target rolls for who each one goes for (1 Rune, 2 Sparrow, 3 Hale). The D20s are what&rsquo;s on the dice, before their &minus;4. Each battle starts at its own spot in your 100 and goes in order from there, so one hot or cold streak can&rsquo;t decide it for every fren. A target roll that lands on someone who&rsquo;s down moves on to the next one. Once the first battle starts, they&rsquo;re locked.</p>
+    <p>Bank the hexspiders&rsquo; rolls: 100 D20s to bite, and 100 target rolls for who each one goes for. Each battle starts at its own spot in your 100 and goes in order from there, so one hot or cold streak can&rsquo;t decide it for every fren. A target roll that lands on someone who&rsquo;s down moves on to the next one. Once the first battle starts, they&rsquo;re locked.</p>
     <h3>To Bite: D20s</h3>
     <p class="packs" id="py-bank-n">Banked: …</p>
     <div class="acts"><button type="button" class="btn" id="py-bank1">ROLL ONE</button><button type="button" class="btn alt" id="py-bank10">ROLL TEN</button></div>
@@ -293,110 +293,26 @@
   var DATA = {"key":"hexspider_vote","title":["The Hexspider","Nest"],"opens":"2026-12-29T23:00:00Z","closes":"2026-12-31T02:00:00Z","lede":"Rune and Hale get the door open, and there’s a nest of hexspiders in there. 25 spiders in all! Every fren gets one battle. Flip the crest coin, then kill them all.","storyKick":"LAST TIME","storyTitle":"The Door Opens","story":"Rune and Hale get the door open! @ryan_reads_big_books rolled a 20, so it doesn’t take them a single turn.\n\nSparrow’s hiding in the dark on the other side. Unfortunately, there’s a nest of hexspiders in there with her. 25 spiders in all!\n\nOne bite is enough to paralyze you, and there isn’t a medpack left.","coin":{"crest":"https://africhmaurice.github.io/site/assets/paraxis/crest-coin-crest.webp","swords":"https://africhmaurice.github.io/site/assets/paraxis/crest-coin-swords.webp"},"icons":{"rune":"https://africhmaurice.github.io/site/assets/paraxis/icon-rune.webp","sparrow":"https://africhmaurice.github.io/site/assets/paraxis/icon-sparrow.webp","hale":"https://africhmaurice.github.io/site/assets/paraxis/icon-hale.webp"}};
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycby34PKiGYVbQezaoq9aQ2zXV86qDZ3G7OIzfx7cFsElDpY8YAwT2dPhRf6LAwqBw3UyRA/exec';
   var PREVIEW = !!DATA.demo || /github\.io$/.test(location.hostname) || /[?&]hspreview/.test(location.search);
+  if (PREVIEW && !DATA.demo) { location.replace('https://www.mauriceafrich.com/the-hexspider-nest'); return; }
   var CAPTAIN = (location.hash.match(/captain=([a-f0-9]+)/) || [])[1] || '';
   var ME = 'thLoot:me';
-/* ---- HEXSPIDER FIGHT RULES (chapter 32, Maurice 2026-12-26 to 12-28) ---- one copy of the rules, used three ways:
- * apps-script/spiders.gs.txt has this block word for word (build-spiders.mjs refuses to build if they differ),
- * the page runs it for the pretend battle on a preview, and the odds check runs it in node.
- * His rules: 25 hexspiders, four on the floor at a time, and a new one drops in the moment one falls. Their AC is 12. A bite takes a
- * hit point and paralyzes whoever it lands on for one turn; they have five each, so five bites and they're down. Nobody can run: they fight until every
- * hexspider is dead or all three of the crew are down.
- * From the pylon fight: the crest coin for who goes first; an attack that gets to their AC with the bonus (Rune +3, Sparrow +1, Hale +4)
- * kills one, and Sparrow swings again if she misses; a banked target roll picks who a hexspider goes for and a banked d20 bites on
- * Rune 12, Sparrow 14, Hale 15; a natural 20 hits twice; a natural 1 hurts whoever rolled it.
- * His 12/28 call: the hexspiders have a -4 to their attack rolls (R.biteMod). It comes off the d20 before it is checked against 12, 14, or 15.
- * And the crew has one extra hit point each, for beating the last boss.
- * R.hp is their hit points (5 = five bites and they're down). st.sp is what's in each spot: 0 nothing, 1 a hexspider, 2 one that dropped in
- * this turn. A new one attacks from the next turn on, so every kill still saves the crew a bite. */
-function hsAll_(st) { var a = []; for (var i = 0; i < st.hp.length; i++) if (st.hp[i] > 0) a.push(i); return a; }
-function hsFloor_(st) { var n = 0; for (var i = 0; i < st.sp.length; i++) if (st.sp[i]) n++; return n; }
 function hsLeft_(R, st) { return R.spiders - st.dead; }
-// puts a hexspider in every empty spot while there are any still to come (as 1 at the start, as 2 for the new ones); gives back the spots
+function hsFloor_(st) { var n = 0; for (var i = 0; i < st.sp.length; i++) if (st.sp[i]) n++; return n; }
 function hsDrop_(R, st, as) {
   var more = hsLeft_(R, st) - hsFloor_(st), spots = [];
   for (var s = 0; s < R.floor && more > 0; s++) if (!st.sp[s]) { st.sp[s] = as; spots.push(s); more--; }
   return spots;
 }
-// the moment one falls, a new one drops in
-function hsFall_(R, st, ev) { var spots = hsDrop_(R, st, 2); if (spots.length) ev.push({ t: 'drop', spots: spots }); }
-// once the turn is over, the new ones are like the rest
-function hsSettle_(st) { for (var s = 0; s < st.sp.length; s++) st.sp[s] = st.sp[s] ? 1 : 0; }
 function hsNew_(R, coin, at) {
   var zero = function () { return 0; }, st = { hp: R.crew.map(function () { return R.hp; }), par: R.crew.map(zero), sp: [], dead: 0, turn: 1, bi: at || 0, ti: at || 0, step: 0, coin: coin, over: null, log: [] };
   hsDrop_(R, st, 1); return st;
 }
-function hsOver_(R, st) {
-  if (!hsLeft_(R, st)) st.over = 'win';
-  else if (!hsAll_(st).length) st.over = 'loss';
-  return st.over;
-}
-// the hexspiders' turn, everyone but the new ones: d20(i) and tgt(i) give the banked rolls in order
-function hsSpiders_(R, st, ev, d20, tgt) {
-  ev.push({ t: 'spturn', turn: st.turn });
-  for (var s = 0; s < st.sp.length; s++) {
-    if (st.sp[s] !== 1) continue;
-    var inn = hsAll_(st), tg = [], t = inn[0]; if (!inn.length) break;
-    // with only one of them still standing there's nobody to pick between, so no target roll is used
-    if (inn.length > 1) { do { t = tgt(st.ti) - 1; st.ti++; tg.push(t + 1); } while (!(st.hp[t] > 0) && tg.length < 40); if (!(st.hp[t] > 0)) t = inn[0]; }
-    var roll = d20(st.bi), total = roll + (R.biteMod || 0); st.bi++;
-    var hit = roll !== 1 && (roll === 20 || total >= R.guard[t]), dmg = hit ? (roll === 20 ? 2 : 1) * R.bite : 0;
-    st.hp[t] = Math.max(0, st.hp[t] - dmg);
-    if (hit) st.par[t] = 1;
-    if (roll === 1) { st.sp[s] = 0; st.dead++; }
-    ev.push({ t: 'bite', s: s, tg: tg, who: t, roll: roll, mod: R.biteMod || 0, total: total, need: R.guard[t], hit: hit, dmg: dmg, hp: st.hp[t], fumble: roll === 1, crit: roll === 20, dead: st.dead });
-    if (hsOver_(R, st)) return;
-    if (roll === 1) hsFall_(R, st, ev);
-  }
-}
-// the crew's turn: everyone who's up and can move attacks; d20() rolls fresh
-function hsCrew_(R, st, ev, d20) {
-  var held = st.par; st.par = held.map(function () { return 0; });
-  for (var who = 0; who < R.crew.length && !st.over; who++) {
-    if (!(st.hp[who] > 0)) continue;
-    if (held[who]) { ev.push({ t: 'held', who: who }); continue; }
-    for (var k = 0; k < R.attacks[who] && !st.over && st.hp[who] > 0; k++) {
-      var roll = d20(), total = roll + R.mod[who], hit = roll !== 1 && (roll === 20 || total >= R.toHit), n = hit ? (roll === 20 ? 2 : 1) : 0, kills = [];
-      if (roll === 1) st.hp[who] = Math.max(0, st.hp[who] - R.slip);
-      // they go for the ones that can still attack this turn, then the new ones; each of them starts on a different spot every turn
-      for (var kind = 1; kind <= 2; kind++) for (var s = 0; n > 0 && s < st.sp.length; s++) { var q = (st.turn + who + s) % st.sp.length; if (st.sp[q] === kind) { st.sp[q] = 0; st.dead++; kills.push(q); n--; } }
-      ev.push({ t: 'atk', who: who, k: k, roll: roll, mod: R.mod[who], total: total, hit: hit, kills: kills, fumble: roll === 1, crit: roll === 20, hp: st.hp[who], dead: st.dead });
-      if (!hsOver_(R, st) && kills.length) hsFall_(R, st, ev);
-      if (hit) break;   // Sparrow's second swing is a fresh try, only when the first one missed
-    }
-  }
-}
-// one press of ROLL: the crew's turn, then every hexspider that didn't just drop in
-function hsTurn_(R, st, d20, bd20, btgt) {
-  var ev = [];
-  hsCrew_(R, st, ev, d20);
-  if (!st.over) { if (st.sp.indexOf(1) >= 0) hsSpiders_(R, st, ev, bd20, btgt); else ev.push({ t: 'fresh' }); }
-  hsSettle_(st);
-  if (!st.over) { st.turn++; ev.push({ t: 'turn', turn: st.turn }); }
-  st.step++; st.log = st.log.concat(ev);
-  if (st.over) ev.push({ t: 'over', over: st.over });
-  return ev;
-}
-// the start: the crest coin; crossed swords means the hexspiders go first
-// at: where in the Captain's bank this battle starts. Each battle gets its own spot, so one hot or cold streak in the bank can't decide
-// the fight for everybody
-function hsStart_(R, coin, bd20, btgt, at) {
-  var st = hsNew_(R, coin, at), ev = [{ t: 'coin', coin: coin, first: coin === 'crest' ? 'crew' : 'spiders' }];
-  if (coin === 'swords') { hsSpiders_(R, st, ev, bd20, btgt); hsSettle_(st); }
-  st.log = st.log.concat(ev);
-  if (st.over) ev.push({ t: 'over', over: st.over });
-  return { st: st, ev: ev };
-}
-/* ---- END HEXSPIDER FIGHT RULES ---- */
-
-  // the same numbers as the web app's HEXSPIDERS; the build checks that they match
-  var R = {"crew":["Rune","Sparrow","Hale"],"guard":[12,14,15],"mod":[3,1,4],"attacks":[1,2,1],"hp":5,"bite":1,"biteMod":-4,"slip":1,"spiders":25,"floor":4,"toHit":12};
+  var R = {"crew":["Rune","Sparrow","Hale"],"mod":[3,1,4],"attacks":[1,2,1],"hp":5,"spiders":25,"floor":4};
   var NAMES = R.crew, ROLES = ['Techtailor', 'Intangible', 'Crest Knight'], HE = ['he', 'she', 'he'], HIM = ['him', 'her', 'him'], HIS = ['his', 'her', 'his'];
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  // numbers with a real minus sign, and bonuses with their sign in front
   function num(n) { return n < 0 ? '\u2212' + -n : String(n); }
-  function signed(n) { return n < 0 ? num(n) : '+' + n; }
   function names(a) { return a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1]; }
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -408,11 +324,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     if (r === 1) return 'NATURAL 1. It counts as two 0s.';
     return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
   }
-  // ---- the 3D d20 ------------------------------------------------------
-  // A real twenty-sided die in red metal (three.js, MIT license, from cdnjs), numbered like a table die: opposite
-  // faces add up to 21. It tumbles while the roll is on its way, then bounces and settles with the
-  // rolled face up. The clatter is made on the spot with Web Audio, so there is no sound file.
-  // If three.js cannot load, the flat die (D20 above) stays and everything else works the same.
   var Dice = (function () {
     var URL3 = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
     var T = null, loading = null, faces = null, numbers = null, faceOf = null, targets = {}, TILT = null, dice = {};
@@ -434,7 +345,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return loading;
     }
 
-    // The icosahedron's 20 faces, which number each one shows, and the turn that brings it face up.
     function setup() {
       var g = new T.IcosahedronGeometry(1, 0), p = g.getAttribute('position');
       faces = [];
@@ -489,7 +399,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return tex;
     }
 
-    // A rolled number sits flat, facing the viewer square-on. Only a die still waiting to be rolled is tilted.
     function pose(n) { return targets[n].clone(); }
     function idle() { return targets[20].clone().premultiply(TILT); }
 
@@ -506,9 +415,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return mats;
     }
 
-    // One WebGL renderer draws every card die and each frame is copied onto that die's own 2D canvas.
-    // Browsers keep only about 16 WebGL canvases alive per page, so a vote with 20 dice (the Cerunine
-    // Attack, 2026-10-15) lost its first dice when each had its own.
     var shared = null;
     function sharedRenderer() {
       if (shared) return shared;
@@ -543,7 +449,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       var cv = d.c2.canvas; d.c2.clearRect(0, 0, cv.width, cv.height); d.c2.drawImage(d.r.domElement, 0, 0, cv.width, cv.height);
     }
 
-    // ---- sound: a hard little knock plus a burst of clatter, a bit different every time
     var ctx = null;
     function audio() {
       if (muted) return null;
@@ -570,10 +475,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 0.1);
     }
 
-    // ---- the dice sound (Maurice 2026-12-10): his metal dice recording plays once for each die thrown, slowed down, and
-    // never twice the same. The recording is cut at its five hits; each die plays them in order but with its own rhythm
-    // (every gap stretched or squeezed at random) and its own pitch. Dice thrown together stack 60 to 160 ms apart, so two,
-    // three, or four dice sound like a handful, not one die played louder.
     var ROLL_HITS = [0.054, 0.199, 0.324, 0.409, 0.469], ROLL_END = 0.86;
     var ROLL_URL = 'https://africhmaurice.github.io/site/assets/audio/dice-metal.mp3', rollBytes = null, rollBuf = null, rollDecoding = false, rolls = {}, lastRollAt = -1;
     function fetchRoll() { if (rollBytes || rollBuf) return; rollBytes = fetch(ROLL_URL).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { rollBytes = null; return null; }); }
@@ -595,11 +496,9 @@ function hsStart_(R, coin, bd20, btgt, at) {
         var src = a.createBufferSource(), g = a.createGain(), len = (to - from) / rate;
         src.buffer = rollBuf; src.playbackRate.value = rate; g.gain.value = 0.8 + Math.random() * 0.35;
         src.connect(g); g.connect(a.destination); src.start(at, from, to - from);
-        // the next hit lands after this one's own gap, stretched for the slower roll and pushed or pulled at random
         if (i + 1 < ROLL_HITS.length) at += (to - from) * stretch * (0.65 + Math.random() * 0.75);
       }
     }
-    // once per die per roll: the shake in the card and the throw across the screen are the same roll
     function rollOn(id) {
       var a = audio(); if (!a || rolls[id]) return;
       rolls[id] = performance.now(); fetchRoll();
@@ -610,9 +509,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     }
     function rollOff(id) { delete rolls[id]; }
 
-    // ---- the spin sound (Maurice 2026-12-10): while a die spins in its box before the throw, a skipping rope whirring
-    // fast, kept super soft: high end rolled off, very low volume, faded in and out. One gentle whir however many dice
-    // spin at once, so it never stacks up loud.
     var ROPE_URL = 'https://africhmaurice.github.io/site/assets/audio/dice-spin-rope.wav', ropeBytes = null, ropeBuf = null, ropeIds = {}, rope = null;
     function fetchRope() { if (ropeBytes || ropeBuf) return; ropeBytes = fetch(ROPE_URL).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(function () { ropeBytes = null; return null; }); }
     function ropeStart(a) {
@@ -642,13 +538,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
 
     function stopLoop(d) { if (d.raf) cancelAnimationFrame(d.raf); d.raf = 0; }
 
-    // ---- the throw: a real physics roll (cannon.js, MIT license, from cdnjs) -----------------
-    // The die is thrown from its card with a random force, spin and angle, and the physics decides
-    // everything after that: the tumbling, the bounces off the table and the screen edges, and where
-    // it comes to rest. Nothing steers it. Every face of a d20 is the same shape, so the numbers can
-    // be painted on to match the roll before it is thrown (the sheet's random number generator has
-    // already chosen it); that changes which number is on the face it lands on, not how it moves.
-    // A few throws are worked out in a blink and the one whose number lands most upright is shown.
     var URLP = 'https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js', P = null, loadingP = null;
     function loadPhysics() {
       if (P) return Promise.resolve(P);
@@ -717,7 +606,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return new P.ConvexPolyhedron(hull.pts.map(function (p) { return new P.Vec3(p[0], p[1], p[2]); }), hull.idx.map(function (f) { return f.slice(); }));
     }
 
-    // One throw, worked out ahead at 60 steps a second: where the die is at every step, and when it hits something.
     function simulate(start, Wu, Hu) {
       var world = new P.World();
       world.gravity.set(0, 0, -40);
@@ -757,7 +645,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return { frames: frames, hits: hits };
     }
 
-    // Which face ended up facing the viewer.
     function topFace(f) {
       var q = new T.Quaternion(f[3], f[4], f[5], f[6]), best = -2, k = 0;
       for (var i = 0; i < 20; i++) { var z = faces[i].n.clone().applyQuaternion(q).z; if (z > best) { best = z; k = i; } }
@@ -767,8 +654,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       var z = face.n, y = v.clone().sub(face.mid).normalize(), x = new T.Vector3().crossVectors(y, z);
       return new T.Matrix4().makeBasis(x, y, z);
     }
-    // The turn of the die onto itself that puts number n on the face that landed up. Of the three
-    // ways to do it, the one that reads most upright.
     function relabel(n, top) {
       var ft = faces[faceOf[n]], f = faces[top.k], toCanon = frameOf(ft, ft.a).transpose(), best = null;
       [f.a, f.b, f.c].forEach(function (v) {
@@ -782,7 +667,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     var COL = {};
     function throwIt(id, n, done) {
       if (!P) return false;
-      // Never a table smaller than a few dice wide, even if the window reports no size (a hidden tab).
       var d = dice[id], o = overlay(), s = slotCenter(id), Wu = Math.max(5, o.w / 2 / o.R), Hu = Math.max(4, o.h / 2 / o.R);
       var start = { x: Math.max(-Wu + 1.3, Math.min(Wu - 1.3, s.x / o.R)), y: Math.max(-Hu + 1.3, Math.min(Hu - 1.3, s.y / o.R)) };
       var best = null, t0 = performance.now();
@@ -805,8 +689,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       o.raf = requestAnimationFrame(play);
       return true;
     }
-    // The sheet's number arrives while the die is already in the air: paint it on the face that will land up,
-    // and turn the die a little over the rest of the flight so the number ends up upright.
     function setNumber(id, n, done) {
       var st = ov && ov.st; if (!st || st.id !== id || st.n != null) return false;
       var rl = relabel(n, st.sim.top), fr = st.sim.frames;
@@ -815,7 +697,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       st.fix = -rl.ang;
       return true;
     }
-    // Safety net: if a frame ever fails, the die drops back into its card with the number, never stuck.
     function play(now) {
       try { playFrame(now); }
       catch (e) {
@@ -828,13 +709,11 @@ function hsStart_(R, coin, bd20, btgt, at) {
     function playFrame(now) {
       var o = ov, st = o.st;
       if (!st) return;
-      // A frame can be stamped a moment before the throw began, so never ask for a step before the first.
       var fr = st.sim.frames, i = Math.max(0, Math.min(fr.length - 1, Math.floor((now - st.start) / (1000 / 60))));
       if (i >= fr.length - 1) rollOff(st.id);   // at rest: the rattle stops with the die
       var span = Math.max(1, fr.length - 1 - st.fixFrom), k = Math.max(0, Math.min(1, (i - st.fixFrom) / span));
       paintFrame(fr[i], st.sim.g, st.n == null ? 0 : st.fix * k * k * (3 - 2 * k));
       if (i < fr.length - 1 || st.n == null) { o.raf = requestAnimationFrame(play); return; }   // at rest but no number yet: wait
-      // At rest. Hold it so everyone can read it, then the table fades and the card has the number.
       o.raf = 0;
       if (PREVIEW || window.__diceDebug) {   // preview/testing only: which number really ended up facing the viewer
         var lf = fr[fr.length - 1], qq = new T.Quaternion(lf[3], lf[4], lf[5], lf[6]).multiply(st.sim.g), bk = 0, bz = -2;
@@ -869,7 +748,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     }
 
     return {
-      // Builds the die in this node once three.js is in; the node shows the flat die until then.
       attach: function (id, node, n) {
         fetchRoll(); fetchRope();
         load().then(function () {
@@ -886,19 +764,15 @@ function hsStart_(R, coin, bd20, btgt, at) {
       sound: function (id, on) { if (on) rollOn(id); else rollOff(id); },
       parts: function () { return T ? { T: T, geometry: dieGeometry, materials: dieMaterials, studio: studio, loadPhysics: loadPhysics, hullShape: hullShape, topFace: topFace, relabel: relabel, rollOn: rollOn, rollOff: rollOff, ropeOff: ropeOff,
         shows: function (q) { var k = 0, z = -2; for (var i = 0; i < 20; i++) { var y = faces[i].n.clone().applyQuaternion(q).z; if (y > z) { z = y; k = i; } } return numbers[k]; } } : null; },
-      // Throw straight away, before the number is known; set it with number() when it arrives.
       throwNow: function (id) { if (calm || !dice[id]) return false; try { return throwIt(id, null, null); } catch (e) { dropThrow(id); return false; } },
       number: function (id, n, done) { try { return setNumber(id, n, done); } catch (e) { dropThrow(id); return false; } },
       drop: function (id) { dropThrow(id); },
       show: function (id, n) { var d = dice[id]; if (!d) return; stopLoop(d); d.y = 0; d.mesh.quaternion.copy(pose(n)); draw(d); },
-      // Shaken in the card (like dice in a cupped hand) until the sheet's number is in, then thrown
-      // across the screen with physics. In the card instead when motion is reduced or physics won't load.
       spin: function (id) { this.spinCard(id); },
       land: function (id, n, done) {
         if (!calm && dice[id]) { try { if (throwIt(id, n, done)) return; } catch (e) { dropThrow(id); } }
         this.landCard(id, n, done);
       },
-      // Tumbling in the card until the number is known.
       spinCard: function (id) {
         var d = dice[id]; if (!d) return;
         stopLoop(d);
@@ -912,7 +786,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
           d.raf = requestAnimationFrame(frame);
         })(last);
       },
-      // In the card: three bounces, a clack on each, and it settles on n.
       landCard: function (id, n, done) {
         var d = dice[id]; if (!d) return done();
         stopLoop(d);
@@ -936,12 +809,9 @@ function hsStart_(R, coin, bd20, btgt, at) {
     };
   })();
 
-  // each character's dice, as in the other fights: Rune emerald, Sparrow violet (both of her dice), Hale white enamel
   var COL = { c0: ['#3adb97', '#1a5e41', '#0b170f'], c1: ['#8a5cf0', '#2d1c53', '#f1eaff'], c1b: ['#8a5cf0', '#2d1c53', '#f1eaff'], c2: ['#fffffe', '#ebe6da', '#0b170f', 0.12, 0.38] };
   var SLOTS = ['c0', 'c1', 'c1b', 'c2'];
   function dieId(who, k) { return 'c' + who + (k ? 'b' : ''); }
-  // ---- the hexspiders' target die, the same D12 as the other fights: each of the crew on four of its faces (1 Rune, 2 Sparrow,
-  // 3 Hale). It rolls in its slot in the hexspiders' header, so their attacks stay quick. Reduced motion: it just shows the face.
   var D12 = (function () {
     var T = null, geo = null, mats = null, TILT = null, targets = [], facesOf = [[], [], []], rec = null, n12 = 0;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -976,8 +846,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       [[110, 70, 70], [360, 60, 55], [250, 30, 40]].forEach(function (s) { var l = g.createRadialGradient(s[0], s[1], 0, s[0], s[1], s[2]); l.addColorStop(0, 'rgba(255,255,255,1)'); l.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = l; g.fillRect(0, 0, 512, 256); });
       var tex = new T.CanvasTexture(c); tex.mapping = T.EquirectangularReflectionMapping; tex.encoding = T.sRGBEncoding; return tex;
     }
-    // the model splits each pentagon into three triangles: group them by the way they face, and give each pentagon its own
-    // frame (point up) for its picture and for the turn that shows it square to the viewer; crew k % 3 around and around
     function setup(icons) {
       geo = new T.DodecahedronGeometry(1, 0);
       var p = geo.getAttribute('position'), tris = p.count / 3, groups = [], uv = new Array(p.count * 2);
@@ -1022,7 +890,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
         three().then(function (t) { T = t; return Promise.all(iconSrcs.map(img)); }).then(function (icons) { setup(icons); rec.d = build(node); node.classList.add('is3d'); }).catch(function () {});
       },
       ready: function () { return !!(rec && rec.d); },
-      // one roll onto face n (1 Rune, 2 Sparrow, 3 Hale): a short tumble, then two low hops
       roll: function (n) {
         return new Promise(function (done) {
           var lab = rec && rec.node.querySelector('.d12lab'); if (lab) lab.textContent = NAMES[n - 1];
@@ -1047,7 +914,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
   })();
   D12.attach($('py-d12'), NAMES.map(function (n) { return (DATA.icons || {})[n.toLowerCase()]; }));
 
-  // stretch edge to edge over the Squarespace section, like the other fight pages
   function fit() {
     var root = $('py'); if (!root) return;
     var sec = root.closest('section');
@@ -1063,7 +929,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
   }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); setTimeout(fit, 600);
 
-  // ---- the words ----
   var T2 = DATA.title || ['The Hexspider', 'Nest'], ALL = R.spiders, FLOOR = R.floor, QN = { 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six' }[R.hp] || R.hp;
   $('py-title').innerHTML = esc(T2[0]) + ' <span>' + esc(T2[1]) + '</span>';
   $('py-lede').textContent = DATA.lede || '';
@@ -1072,11 +937,10 @@ function hsStart_(R, coin, bd20, btgt, at) {
   $('py-rules').innerHTML = [
     ['Who goes first:', 'the crest coin decides. The crest is the crew, and the crossed swords are the hexspiders.'],
     ['The hexspiders:', 'there are ' + ALL + ' of them, and they come ' + ({ 2: 'two', 3: 'three', 4: 'four', 5: 'five' }[FLOOR] || FLOOR) + ' at a time. One hit kills one, and a new one drops in right away. It can’t attack until the next turn.'],
-    ['Your turn:', 'roll for Rune, Sparrow, and Hale all at once. Each of them rolls a D20 and adds their bonus (Rune +' + R.mod[0] + ', Sparrow +' + R.mod[1] + ', Hale +' + R.mod[2] + '), and it takes a ' + R.toHit + ' to kill a hexspider. If Sparrow misses, she swings again.'],
-    ['Their turn:', 'every hexspider attacks, except the ones that just dropped in. A D12 picks who each one goes for. Then it rolls a D20 with a ' + signed(R.biteMod) + ', and it has to get to their number to bite: Rune ' + R.guard[0] + ', Sparrow ' + R.guard[1] + ', Hale ' + R.guard[2] + '.'],
+    ['Your turn:', 'roll for Rune, Sparrow, and Hale all at once. Each of them rolls a D20 and adds their bonus (Rune +' + R.mod[0] + ', Sparrow +' + R.mod[1] + ', Hale +' + R.mod[2] + '). If Sparrow misses, she swings again.'],
+    ['Their turn:', 'every hexspider attacks, except the ones that just dropped in. A D12 picks who each one goes for, and a D20 decides if it bites.'],
     ['Hit points:', 'Rune, Sparrow, and Hale have ' + QN.toLowerCase() + ' each. One of those is extra, for beating the last boss. There are no medpacks left.'],
     ['A bite:', 'takes a hit point and paralyzes them, so they sit out their next turn. ' + QN + ' bites and they’re down.'],
-    ['Natural 20s and 1s:', 'a 20 counts twice (two dead hexspiders, or two bites at once). A 1 hurts whoever rolled it: the crew member loses a hit point, and a hexspider dies.'],
     ['How it ends:', 'kill all ' + ALL + ' and you get 1,000 XP. If all three of them go down, you get 500.']
   ].map(function (t) { return '<li><b>' + esc(t[0]) + '</b> ' + esc(t[1]) + '</li>'; }).join('');
   var closed = !PREVIEW && Date.now() > Date.parse(DATA.closes), notYet = !PREVIEW && Date.now() < Date.parse(DATA.opens);
@@ -1091,7 +955,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
   function paintSound() { $('py-snd').textContent = 'DICE SOUND: ' + (Dice.muted() ? 'OFF' : 'ON'); $('py-snd').setAttribute('aria-pressed', !Dice.muted()); }
   $('py-snd').onclick = function () { Dice.setMuted(!Dice.muted()); paintSound(); }; paintSound();
 
-  // ---- the server, or a pretend one on a preview ----
   function send(payload) {
     return new Promise(function (done) {
       var name = 'hscb' + Math.random().toString(36).slice(2), q = ['callback=' + name];
@@ -1102,14 +965,11 @@ function hsStart_(R, coin, bd20, btgt, at) {
       s.src = ENDPOINT + '?' + q.join('&'); document.body.appendChild(s);
     });
   }
-  // On a preview the same rules run here, with pretend banks for the hexspiders. Nothing is saved anywhere.
   var fake = null;
   function d(n) { return Math.floor(Math.random() * n) + 1; }
   function copy(o) { return JSON.parse(JSON.stringify(o)); }
-  // a test can hand a preview its rolls, so every case can be looked at (window.__hs = { coin, crew: [], bite: [], target: [] })
   function given(k) { var g = PREVIEW && window.__hs; return g && g[k] && g[k].length ? g[k] : null; }
   function api(payload) {
-    // the Captain link fights practice battles on the real banks (Spider Tests tab: never counted, never paid)
     if (CAPTAIN && (payload.action === 'hsstart' || payload.action === 'hsturn')) { payload.captain = CAPTAIN; payload.test = 1; }
     if (!PREVIEW) return send(payload);
     if (!fake) fake = { b20: given('bite') || Array.apply(null, Array(100)).map(function () { return d(20); }), bt: given('target') || Array.apply(null, Array(100)).map(function () { return d(3); }), st: null };
@@ -1125,7 +985,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     return Promise.resolve({ ok: false, error: 'preview' });
   }
 
-  // ---- who is fighting ----
   var me = load(ME) || {};
   function showMe() {
     var known = PREVIEW || me.email && me.first_name && me.country;
@@ -1146,10 +1005,8 @@ function hsStart_(R, coin, bd20, btgt, at) {
     return p;
   }
   showMe();
-  // the Captain link fights practice battles any time (they never count or pay)
   if (CAPTAIN && !PREVIEW) { $('py-go').textContent = 'START A PRACTICE BATTLE'; $('py-msg').textContent = 'Captain practice: this battle uses your banked rolls but never counts or pays. Reload to start a fresh one.'; }
   else if (closed || notYet) { $('py-go').disabled = true; $('py-msg').textContent = closed ? 'The fight is over.' : 'The fight opens ' + when(DATA.opens) + '.'; }
-  // after the fight, no form: just where the story goes (the Adventure page); a fren who fought still gets their battle back below
   if (closed) {
     var whoBox = $('py-who');
     whoBox.querySelector('.kick').textContent = 'THE FIGHT IS OVER';
@@ -1160,15 +1017,12 @@ function hsStart_(R, coin, bd20, btgt, at) {
     whoBox.querySelector('.acts').insertAdjacentHTML('beforeend', '<a class="btn" href="https://www.mauriceafrich.com/adventure">THE ADVENTURE SO FAR</a>');
   }
 
-  // ---- the battle on screen ----
   var view = null, busy = false, heldNow = [0, 0, 0];
   var BUG = "https://africhmaurice.github.io/site/assets/spiders/hexspider.webp";
   function floorHTML() {
     var h = ''; for (var s = 0; s < FLOOR; s++) h += '<div class="sp" id="py-s' + s + '" role="img"><span class="den" aria-hidden="true"><span class="body"><span class="pose"><img class="bug" src="' + BUG + '" alt=""></span></span></span><span class="num" id="py-sn' + s + '"></span></div>';
     $('py-floor').className = 'floor n' + FLOOR; $('py-floor').innerHTML = h; firstWebs();
   }
-  // his three webs, one at random behind each hexspider. A battle opens with all three showing, and a new hexspider never gets the web of the
-  // one it replaces (or of the one next to it, when there's a choice)
   var webAt = [];
   function setWeb(s, w) { var c = $('py-s' + s).classList; c.remove('w0', 'w1', 'w2'); c.add('w' + w); webAt[s] = w; }
   function newWeb(s) {
@@ -1189,8 +1043,7 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return '<article class="mate' + (two ? ' two' : '') + '" id="py-m' + i + '"><div class="mhead">' + (icon ? '<span class="ico"><img loading="lazy" decoding="async" src="' + esc(icon) + '" alt=""></span>' : '') + '<div><p class="role">' + ROLES[i] + '</p><p class="nm">' + n + '</p></div></div>' +
         '<div class="life" role="img" style="grid-template-columns:repeat(' + R.hp + ',minmax(0,1fr))">' + q + '</div>' +
         '<div class="mdice">' + [0, 1].slice(0, R.attacks[i]).map(function (k) { return '<div class="rc-die" id="rc-die-' + dieId(i, k) + '" aria-hidden="true"></div>'; }).join('') + '</div><p class="mres" id="py-res' + i + '" aria-live="polite"></p>' +
-        '<div class="mstat" id="py-stat' + i + '"></div>' +
-        '<p class="need">A hexspider needs a ' + R.guard[i] + ' after its ' + signed(R.biteMod) + ' to bite ' + HIM[i] + '.</p></article>';
+        '<div class="mstat" id="py-stat' + i + '"></div></article>';
     }).join('');
     SLOTS.forEach(function (id) {
       var el = $('rc-die-' + id); if (!el) return;
@@ -1220,7 +1073,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
   function say(t) { $('py-say').textContent = t; }
   function again(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
   function aim(i) { for (var k = 0; k < NAMES.length; k++) $('py-m' + k).classList.toggle('aimed', k === i); }
-  // how each one's move went, under their dice, kept through the hexspiders' turn
   var resParts = [[], [], []];
   function markRes(i, k, text, cls) { resParts[i][k] = '<span class="' + cls + '">' + text + '</span>'; $('py-res' + i).innerHTML = resParts[i].filter(Boolean).join(' '); }
   function clearRes() { resParts = [[], [], []]; NAMES.forEach(function (n, i) { $('py-res' + i).innerHTML = ''; $('py-m' + i).classList.remove('second'); }); }
@@ -1230,7 +1082,7 @@ function hsStart_(R, coin, bd20, btgt, at) {
       Dice.landCard(id, n, function () { var dn2 = $('rc-dn-' + id); if (dn2) dn2.textContent = n; res(); });
     });
   }
-  // ---- what happened, in words ----
+  function aNum(n) { return (n === 8 || n === 11 || n === 18 ? 'an ' : 'a ') + n; }
   function sum(e) { return e.roll + (e.mod < 0 ? ' \u2212 ' + -e.mod : ' + ' + e.mod) + ' = ' + num(e.total); }
   function hurtLine(i, hp, n) { return cap(HE[i]) + (hp <= 0 ? '’s down.' : ' loses ' + (n > 1 ? 'two hit points' : 'a hit point')); }
   function inPlace(n) { return n > 1 ? ', and ' + ({ 2: 'two' }[n] || n) + ' more drop in.' : n ? ', and a new one drops in.' : '.'; }
@@ -1243,15 +1095,12 @@ function hsStart_(R, coin, bd20, btgt, at) {
   function biteLine(e, more) {
     var n = NAMES[e.who], lead = 'Hexspider ' + (e.s + 1) + ' goes for ' + n + ' and rolls ';
     if (e.fumble) return lead + 'a natural 1. It dies' + inPlace(more);
-    if (!e.hit) return lead + sum(e) + '. It needed a ' + e.need + ', so it misses.';
-    return lead + (e.crit ? 'a natural 20! ' : sum(e) + '. It bites! ') + hurtLine(e.who, e.hp, e.crit ? 2 : 1) + (e.hp <= 0 ? '' : ' and is paralyzed.');
+    if (!e.hit) return lead + aNum(e.roll) + '. It misses.';
+    return lead + (e.crit ? 'a natural 20! ' : aNum(e.roll) + '. It bites! ') + hurtLine(e.who, e.hp, e.crit ? 2 : 1) + (e.hp <= 0 ? '' : ' and is paralyzed.');
   }
-  // replay what happened, one beat at a time
   function play(events, fast) {
     var chain = Promise.resolve();
-    // anyone paralyzed right now sits this turn out, even if the battle ends before it gets to them
     if (!fast) heldNow = view.par.map(function (x, i) { return x && standing(i) ? 1 : 0; });
-    // everyone's first roll is thrown across the screen at once; Sparrow's second swing (only after a miss) rolls in her card
     var lead = []; if (!fast) events.some(function (e) { if (e.t === 'spturn' || e.t === 'turn') return true; if (e.t === 'atk' && !e.k) lead.push(e); return false; });
     if (lead.length) chain = chain.then(function () {
       say(lead.length > 1 ? 'The crew attacks!' : NAMES[lead[0].who] + ' attacks!');
@@ -1278,7 +1127,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
           heldNow.forEach(function (h, i) { if (h) view.par[i] = 0; }); heldNow = [0, 0, 0];
           clearNums(false); say('The hexspiders attack!'); log('The hexspiders attack.', 'bad'); paint(); return fast ? null : wait(700);
         }
-        // the crew killed every one that could attack, so all that's left are the new ones
         if (e.t === 'fresh') {
           var up = floorLeft(); line = (up === 1 ? 'The last one' : up === 2 ? 'Both of them' : 'All ' + ({ 3: 'three', 4: 'four', 5: 'five' }[up] || up)) + ' just dropped in, so nothing attacks this turn.';
           clearNums(false); say(line); log(line); return fast ? null : wait(1100);
@@ -1293,8 +1141,8 @@ function hsStart_(R, coin, bd20, btgt, at) {
             if (!fast) { aim(e.who); again(tile, 'bite'); }
             return fast ? null : wait(240);
           }).then(function () {
-            shown.className = 'num' + (e.hit ? ' hit' : '');   // under the hexspider: its roll after the -3, or the 20 or 1 itself
-            shown.innerHTML = '<b>' + num(e.crit || e.fumble ? e.roll : e.total) + '</b>' + (zi ? '<img loading="lazy" decoding="async" src="' + esc(zi) + '" alt="' + esc(nm) + '">' : esc(nm.charAt(0)));
+            shown.className = 'num' + (e.hit ? ' hit' : '');   // under the hexspider: what it rolled
+            shown.innerHTML = '<b>' + e.roll + '</b>' + (zi ? '<img loading="lazy" decoding="async" src="' + esc(zi) + '" alt="' + esc(nm) + '">' : esc(nm.charAt(0)));
             view.hp[e.who] = e.hp; if (e.hit) view.par[e.who] = e.hp > 0 ? 1 : 0; if (e.fumble) view.sp[e.s] = 0; view.dead = e.dead;
             if (e.hit && !fast) again(m, 'hurt');
             line = biteLine(e, more); say(line); log(line, e.hit ? 'bad' : e.fumble ? 'good' : ''); paint();
@@ -1308,12 +1156,9 @@ function hsStart_(R, coin, bd20, btgt, at) {
         }
       });
     });
-    // whoever sat this turn out has done it, even when the turn ends the battle, and the new ones are like the rest now
     return chain.then(function () { clearNums(true); heldNow.forEach(function (h, i) { if (h) view.par[i] = 0; }); heldNow = [0, 0, 0]; });
   }
-  // the numbers under the hexspiders: their rolls stay until their next turn, and the NEW marks until this one is over
   function clearNums(marks) { for (var q = 0; q < FLOOR; q++) { var n = $('py-sn' + q); if (n && n.classList.contains('new') === marks) { n.innerHTML = ''; n.className = 'num'; } } }
-  // the moment one falls it fades out, and a new one comes down on its thread into the same spot; the fight goes on while it lands
   function dropIn(spots) {
     var tiles = spots.map(function (s) { return $('py-s' + s); });
     tiles.forEach(function (t) { t.classList.add('gone'); });
@@ -1338,7 +1183,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return wait(1400);
     }).then(function () { $('py-coin').hidden = true; toBattle(); return wait(650); });
   }
-  // the site's menu bar stays at the top of the screen, so the battle stops just below it
   var BAR = 0;
   function bar() {
     BAR = 0;
@@ -1352,7 +1196,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     return BAR;
   }
   function toBattle() { bar(); $('py-battle').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  // coming back to a battle while the page is still loading: line it up again once the fonts are in, unless the fren has already moved
   function settle() {
     var moved = false; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { addEventListener(t, function () { moved = true; }, { once: true, passive: true }); });
     function check() { if (!moved && !$('py-battle').hidden && $('py-end').hidden && Math.abs($('py-battle').getBoundingClientRect().top - bar() - 8) > 4) toBattle(); }
@@ -1360,7 +1203,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(check, 100); });
     if (document.readyState !== 'complete') addEventListener('load', function () { setTimeout(check, 100); });
   }
-  // ---- real physics throws: everyone's dice in one cannon.js world, as in the other fights, with his dice sound once per die ----
   var PLAY_MS = 1000 / 75, phys = null;
   function physOverlay(P) {
     if (phys) return phys;
@@ -1383,7 +1225,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
     size(); window.addEventListener('resize', size);
     return phys;
   }
-  // items: [{ id, slot, n, node, done(run) }]; resolves when every die is back in its card, or null if it can't throw
   function physThrow(items) {
     var P = Dice.parts && Dice.parts();
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1449,7 +1290,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       });
     }).catch(function () { items.forEach(function (it) { it.node.style.visibility = ''; }); return null; });
   }
-  // ---- the crew's turn ----
   function statHTML() {
     NAMES.forEach(function (n, i) {
       var box = $('py-stat' + i), h; if (!box) return;
@@ -1486,7 +1326,6 @@ function hsStart_(R, coin, bd20, btgt, at) {
       return play(res.events, false).then(function () { drift(target); view = target; busy = false; actions(); });
     });
   }
-  // on a preview: is what the fren saw the same as what the rules worked out?
   function drift(t) { if (!PREVIEW) return; var k = ['hp', 'par', 'sp', 'dead', 'turn'], a = [], b = []; var still = function (v) { return v.par.map(function (q, i) { return v.hp[i] > 0 ? q : 0; }); }; k.forEach(function (x) { a.push(x === 'par' ? still(view) : view[x]); b.push(x === 'par' ? still(t) : t[x]); }); (window.__hsTurns = window.__hsTurns || []).push(JSON.stringify(a) === JSON.stringify(b) ? 1 : JSON.stringify(a) + ' should be ' + JSON.stringify(b)); }
   function finish() {
     var o = view.over, won = o === 'win', dead = NAMES.filter(function (n, i) { return view.hp[i] <= 0; }), left = ALL - view.dead, xp = won ? '1,000' : '500';
@@ -1524,12 +1363,10 @@ function hsStart_(R, coin, bd20, btgt, at) {
       enter(res.state, res.events, res.status === 'new');
     });
   };
-  // coming back to a battle already started
   if (me.email && !PREVIEW && !CAPTAIN) api({ action: 'hsstate', email: me.email }).then(function (res) { if (res && res.ok && res.state) { $('py-who').hidden = true; enter(res.state, [], false); } });
   if (!PREVIEW) send({ action: 'hscount' }).then(function (res) { $('py-count').textContent = res && res.ok ? Number(res.count).toLocaleString('en-US') : '—'; });
   else $('py-count').textContent = '0';
 
-  // ---- the Captain banks the hexspiders' rolls ----
   if (CAPTAIN && !PREVIEW) {
     $('py-captain').hidden = false; $('py-captain').scrollIntoView();
     var showBank = function (die, res) {

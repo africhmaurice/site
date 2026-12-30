@@ -253,11 +253,9 @@
     <ul>
       <li>The crest coin decides who goes first: the crest for the crew, the crossed swords for Paraxis.</li>
       <li>Paraxis has 30 hit points. Rune, Sparrow, Hale, and Scarlett have 4 each.</li>
-      <li>On the crew&rsquo;s turn, pick each crew member&rsquo;s move on their card, then roll them all at once. Each one attacks or uses a medpack. An attack rolls a D20, and 15 or higher hits for 1. Hale hits for 2.</li>
+      <li>On the crew&rsquo;s turn, pick each crew member&rsquo;s move on their card, then roll them all at once. Each one attacks or uses a medpack. A hit takes 1 hit point, and Hale&rsquo;s take 2.</li>
       <li>The crew has 3 medpacks. Each one heals 2 hit points, and it can bring someone back from 0.</li>
-      <li>Paraxis attacks twice a turn. A twelve-sided die with each of the crew on three of its faces picks who he swings at, and he hits for 1 if he meets their number: Rune 12, Sparrow 14, Hale 15, Scarlett 11.</li>
-      <li>Anyone who rolls a natural 20 hits twice.</li>
-      <li>Anyone who rolls a 1 takes a hit: the crew member who rolled it loses 1 hit point, and so does Paraxis.</li>
+      <li>Paraxis attacks twice a turn. A twelve-sided die with each of the crew on three of its faces picks who he swings at, and a hit takes 1 hit point.</li>
       <li>Win or lose, the result counts. If more than half the frens beat him, the crew wins. If one of the crew falls in more than half the battles, they fall in the story.</li>
     </ul>
   </section>
@@ -1155,7 +1153,7 @@
       var icon = (DATA.icons || {})[n.toLowerCase()];
       return '<article class="mate" id="px-m' + i + '"><div class="mhead">' + (icon ? '<span class="ico"><img src="' + esc(icon) + '" alt=""></span>' : '') + '<div><p class="role">' + ROLES[i] + '</p><p class="nm">' + n + '</p></div></div><div class="mrow"><div class="hearts" aria-label="hit points"></div><div class="rc-die mdie" id="rc-die-c' + i + '" aria-hidden="true"></div><p class="mres" id="px-res' + i + '" aria-live="polite"></p></div>' +
         '<div class="mpick" id="px-pick' + i + '"></div>' +
-        '<p class="need">Paraxis needs <b>' + GUARD[i] + '</b> to hit ' + (i === 1 || i === 3 ? 'her' : 'him') + '. Hits for <b>' + POWER[i] + '</b>.</p></article>';
+        '<p class="need">Hits for <b>' + POWER[i] + '</b>.</p></article>';
     }).join('');
     // every card's die is the same 3D d20 as the vote pages
     NAMES.forEach(function (n, i) {
@@ -1202,7 +1200,7 @@
         if (e.t === 'heal') { if (!fast) try { Dice.sfx('heal'); } catch (er) {} markRes(e.who, 'MEDPACK', 'heal'); view.hp[e.target] = e.hp; view.packs = e.packs; var hl = NAMES[e.who] + ' uses a medpack on ' + (e.target === e.who ? (e.who === 1 || e.who === 3 ? 'herself' : 'himself') : NAMES[e.target]) + (e.from <= 0 ? ' and brings ' + NAMES[e.target] + ' back.' : '.') ; say(hl); log(hl, 'good'); paint(); return fast ? null : wait(700); }
         if (e.t === 'pxturn') { pxRes(null); busy = true; say('Paraxis attacks!'); if (!fast) paint(); return fast ? null : wait(700); }
         if (e.t === 'px') {
-          var pl = 'Paraxis swings at ' + NAMES[e.who] + ' and rolls ' + e.roll + '. ' + (e.hit ? (e.crit ? 'A natural 20! He hits twice. ' : 'A hit! ') + NAMES[e.who] + (e.hp <= 0 ? ' is down.' : ' has ' + e.hp + ' left.') : 'He needed ' + e.need + '. A miss.') + (e.fumble ? ' A 1! Paraxis takes a hit himself.' : '');
+          var pl = 'Paraxis swings at ' + NAMES[e.who] + ' and rolls ' + e.roll + '. ' + (e.hit ? (e.crit ? 'A natural 20! He hits twice. ' : 'A hit! ') + NAMES[e.who] + (e.hp <= 0 ? ' is down.' : ' has ' + e.hp + ' left.') : 'A miss.') + (e.fumble ? ' A 1! Paraxis takes a hit himself.' : '');
           // the D4 first: who he swings at (one that lands on someone who is down moves on to the next)
           var d4chain = Promise.resolve();
           if (!fast) e.d4.forEach(function (v, i) {

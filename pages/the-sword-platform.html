@@ -958,12 +958,10 @@ function pyStart_(R, coin, bd20, btgt) {
   $('py-rules').innerHTML = [
     'The crest coin decides who goes first: the crest for the crew, the crossed swords for the pylons.',
     'There are ten pylons, and one hit knocks one out. Rune, Sparrow, and Hale have 3 hit points each.',
-    'On the crew’s turn, pick each crew member’s move on their card, then roll them all at once. An attack rolls a D20 and adds a bonus: Rune +3, Sparrow +1, and Hale +4. A 10 or higher knocks out a pylon. If Sparrow misses, she swings again at the same pylon, so she takes out one pylon a turn.',
+    'On the crew’s turn, pick each crew member’s move on their card, then roll them all at once. An attack rolls a D20 and adds a bonus: Rune +3, Sparrow +1, and Hale +4. If Sparrow misses, she swings again at the same pylon, so she takes out one pylon a turn.',
     'The crew has ' + R.packs + ' medpacks. Each one heals 2 hit points, and it can bring someone back from 0. Someone brought back sits out the rest of that turn.',
     R.every ? 'The pylons zap after every crew turn.' : 'The pylons zap after every second crew turn.',
-    'When they zap, every pylon still standing zaps once. A roll picks who it zaps, and it hits for 1 if it meets their number: Rune 12, Sparrow 14, Hale 15.',
-    'Anyone who rolls a natural 20 hits twice: two pylons down, or 2 damage from a pylon.',
-    'Anyone who rolls a 1 takes a hit: the crew member who rolled it loses 1 hit point, and a pylon that rolls it shorts out.',
+    'When they zap, every pylon still standing zaps once. A roll picks who it zaps, and a hit takes 1 hit point.',
     'Win or lose, the result counts. If more than half the frens knock out all ten, the crew wins. If one of the crew falls in more than half the battles, they fall in the story.'
   ].map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
   var closed = Date.now() > Date.parse(DATA.closes), notYet = Date.now() < Date.parse(DATA.opens);
@@ -1059,7 +1057,7 @@ function pyStart_(R, coin, bd20, btgt) {
       return '<article class="mate' + (two ? ' two' : '') + '" id="py-m' + i + '"><div class="mhead">' + (icon ? '<span class="ico"><img loading="lazy" decoding="async" src="' + esc(icon) + '" alt=""></span>' : '') + '<div><p class="role">' + ROLES[i] + '</p><p class="nm">' + n + '</p></div></div>' +
         '<div class="mrow"><div class="hearts" aria-label="hit points"></div><div class="mdice">' + [0, 1].slice(0, R.attacks[i]).map(function (k) { return '<div class="rc-die" id="rc-die-' + dieId(i, k) + '" aria-hidden="true"></div>'; }).join('') + '</div><p class="mres" id="py-res' + i + '" aria-live="polite"></p></div>' +
         '<div class="mpick" id="py-pick' + i + '"></div>' +
-        '<p class="need">+' + R.mod[i] + ' to hit' + (two ? '. If she misses, she swings again at the same pylon' : '') + '. A pylon needs <b>' + R.guard[i] + '</b> to zap ' + (HER[i] ? 'her' : 'him') + '.</p></article>';
+        '<p class="need">+' + R.mod[i] + ' to hit' + (two ? '. If she misses, she swings again at the same pylon' : '') + '.</p></article>';
     }).join('');
     SLOTS.forEach(function (id) {
       var el = $('rc-die-' + id); if (!el) return;
@@ -1126,7 +1124,7 @@ function pyStart_(R, coin, bd20, btgt) {
         if (e.t === 'pyturn') { busy = true; $('py-pyres').textContent = ''; for (var q = 0; q < R.pylons; q++) { var nn = $('py-pn' + q); if (nn) nn.innerHTML = ''; } say('The pylons hum louder…'); log('The pylons zap.', 'bad'); if (fast) return null; try { $('py-battle').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} return wait(800); }
         if (e.t === 'zap') {
           var who = NAMES[e.who], zl = 'Pylon ' + (e.p + 1) + (e.tg.length > 1 ? ' turns to ' : ' zaps at ') + who + ' and rolls ' + e.roll + '. ' +
-            (e.fumble ? 'A 1! It shorts out and goes dark.' : e.hit ? (e.crit ? 'A natural 20! It hits twice. ' : 'A hit! ') + who + (e.hp <= 0 ? ' is down.' : ' has ' + e.hp + ' left.') : 'It needed ' + e.need + '. A miss.');
+            (e.fumble ? 'A 1! It shorts out and goes dark.' : e.hit ? (e.crit ? 'A natural 20! It hits twice. ' : 'A hit! ') + who + (e.hp <= 0 ? ' is down.' : ' has ' + e.hp + ' left.') : 'A miss.');
           var tile = $('py-p' + e.p), num = $('py-pn' + e.p), pick = Promise.resolve();
           if (!fast) {
             if (tile) tile.classList.add('zap');

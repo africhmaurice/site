@@ -1298,7 +1298,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var box = document.createElement('div'); box.id = 'cr-results';
     box.innerHTML =
       '<section class="rc-step"><header><p class="rc-kick">THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED</p><h2>The Supplies</h2>' +
-        '<p>The crew’s average d20 on each kit. A natural 1 counts as two 0s, and a natural 20 as two 20s.</p></header>' +
+        '<p>The crew’s average d20 on each kit.</p></header>' +
         '<div class="cr-res-kits">' + kits + '</div></section>' + picks;
     $('rc-orders').insertAdjacentElement('afterend', box);
     Array.prototype.forEach.call(box.querySelectorAll('.cr-tie'), wireTie);
