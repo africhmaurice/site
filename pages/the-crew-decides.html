@@ -474,13 +474,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
 #rc .cr-tie-out{font-size:16px}
 #rc .cr-tie-out b{color:#c3a6ff}
 @media (max-width:600px){#rc .cr-res-kit{padding:20px}}
-/* a chart under a die: what each number means, 1 the worst and 20 the best; your roll lights up */
-#rc .cr-chart{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(10,auto);grid-auto-flow:column;gap:8px 20px}
-#rc .cr-chart li{display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--hair);background:var(--well);font-size:15px;line-height:1.35;min-width:0}
-#rc .cr-chart li b{flex:none;width:2.2em;font-weight:800;font-size:14px;color:var(--lime);font-variant-numeric:tabular-nums}
-#rc .cr-chart li span{min-width:0}
-#rc .cr-chart li.on{border-color:var(--lime);background:rgba(162,245,144,.14);color:#fffffe;font-weight:700}
-@media (max-width:640px){#rc .cr-chart{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+/* the outcome under a die */
 #rc .cr-res-kit .cr-chart-hit{margin-top:10px;font-weight:800;font-size:17px;line-height:1.35;color:var(--lime)}
 /* the next chapter's button under the closing note (2026-11-01) */
 #rc .cr-after .cr-next{display:inline-block;margin-top:20px;text-decoration:none;max-width:100%;white-space:normal;text-align:center}
@@ -1213,10 +1207,10 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   function rollText(r, id) {
     if (D100[id]) return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
     // a drawn-roll vote (DATA.draw, from Chapter 5 on): one roll per die is picked at random from everyone's rolls
-    if (DATA.draw && r === 20) return 'NATURAL 20! If yours is the roll drawn, it’s a big one.';
-    if (DATA.draw && r === 1) return 'NATURAL 1. Here’s hoping someone else’s roll gets drawn.';
-    if (r === 20) return 'NATURAL 20! It counts as two 20s.';
-    if (r === 1) return 'NATURAL 1. It counts as two 0s.';
+    if (DATA.draw && r === 20) return 'NATURAL 20!';
+    if (DATA.draw && r === 1) return 'NATURAL 1!';
+    if (r === 20) return 'NATURAL 20!';
+    if (r === 1) return 'NATURAL 1!';
     return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
   }
   var ERR = { closed: 'Voting has closed.', email: 'That email does not look right.', raft: 'Find your 5 raft pieces first.', rope: 'Find your 5 strands of rope first.' };
@@ -1250,7 +1244,6 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           rolling[id] = false;
           if (ok) { S.rolls[id] = n; S.sealed = false; store(STORE, S); } else if (!D100[id]) Dice.stop(id);
           render();
-          [].forEach.call(document.querySelectorAll('.cr-chart[data-chart="' + id + '"] li'), function (li, k) { li.classList.toggle('on', S.rolls[id] === k + 1); });
           if (!ok) { var o = document.getElementById('rc-rr-' + id); if (o) o.textContent = ERR[res && res.error] || (res && res.error === 'notopen' ? 'Voting opens ' + when(OPENS) + '.' : 'The die rolled off the table. Give it another go.'); }
         };
         if (ok && !D100[id] && Dice.ready(id)) Dice.land(id, n, finish); else finish();
@@ -1381,12 +1374,6 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
         });
         sec.appendChild(grid);
         if (DATA.foe && DATA.foe.preRoll) sec.appendChild(preBox(i + 1));
-        // a chart: what each number on the die means (1 the worst, 20 the best); your roll lights up
-        if (q.chart) {
-          var ch = document.createElement('ol'); ch.className = 'cr-chart'; ch.setAttribute('data-chart', q.items[0][0]);
-          ch.innerHTML = q.chart.map(function (t, k) { return '<li' + (S.rolls[q.items[0][0]] === k + 1 ? ' class="on"' : '') + '><b>' + (k + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('');
-          sec.appendChild(ch);
-        }
         var tl = document.createElement('ol'); tl.className = 'cr-tiers';
         tl.innerHTML = q.tiers.map(function (t, k) { return '<li><b>' + esc(DATA.tiers[k]) + '</b>' + esc(t) + '</li>'; }).join('');
         var note = document.createElement('p'); note.className = 'rc-rollnote'; note.textContent = "What each kit's average means. " + DATA.twist;
@@ -1569,7 +1556,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var box = document.createElement('div'); box.id = 'cr-results';
     box.innerHTML =
       '<section class="rc-step"><header><p class="rc-kick">THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED</p><h2>The Supplies</h2>' +
-        '<p>The crew’s average d20 on each kit. A natural 1 counts as two 0s, and a natural 20 as two 20s.</p></header>' +
+        '<p>The crew’s average d20 on each kit.</p></header>' +
         '<div class="cr-res-kits">' + kits + '</div></section>' + picks;
     $('rc-orders').insertAdjacentElement('afterend', box);
     Array.prototype.forEach.call(box.querySelectorAll('.cr-tie'), wireTie);
@@ -1686,9 +1673,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           '<p class="cr-mark" aria-live="polite"></p>' + (outs['round' + r.n] ? '<div class="cr-pick-out">' + outcome('round' + r.n) + '</div>' : '') + '</section>';
       });
     }
-    // a die with a chart (1 the worst, 20 the best) names what the drawn roll means, and lights it on the chart
-    function chartHit(q) { var d = q.chart && draw[q.items[0][0]]; return d ? '<p class="cr-chart-hit">' + esc(q.chart[d.roll - 1]) + '</p>' : ''; }
-    function chartList(q) { var d = q.chart && draw[q.items[0][0]]; return d ? '<ol class="cr-chart">' + q.chart.map(function (t, k) { return '<li' + (d.roll === k + 1 ? ' class="on"' : '') + '><b>' + (k + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('') + '</ol>' : ''; }
+    function chartHit(q) { return q.hit ? '<p class="cr-chart-hit">' + esc(q.hit) + '</p>' : ''; }
     if (!rounds) DATA.questions.forEach(function (q) {
       if (q.kind === 'rolls' && q.items.length === 1 && q.hideRoll) {
         // a secret die: the number never reaches the page, only how it went (q.hideRoll, e.g. 'High', 2026-11-10)
@@ -1698,7 +1683,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
           (outs[q.items[0][0]] ? '<div class="cr-pick-out">' + outcome(q.items[0][0]) + '</div>' : '') + '</section>';
       } else if (q.kind === 'rolls' && q.items.length === 1) {
         html += '<section class="rc-step"><header><p class="rc-kick">' + (lead || n ? esc(q.kicker || '') : 'THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED') + '</p><h2>' + esc(q.items[0][1]) + '</h2>' +
-          '<p>One roll was drawn at random from everyone’s rolls.</p></header><div class="cr-res-kits cr-one">' + card(q.items[0][0], q.items[0][1], chartHit(q), n++) + '</div>' + chartList(q) + '</section>';
+          '<p>One roll was drawn at random from everyone’s rolls.</p></header><div class="cr-res-kits cr-one">' + card(q.items[0][0], q.items[0][1], chartHit(q), n++) + '</div>' + '</section>';
       } else if (q.kind === 'pickroll') {
         var p = pick[q.id], desc = {};
         q.options.forEach(function (o) { desc[o[0]] = o[1]; });
@@ -1737,10 +1722,9 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
                 '<p class="cr-pair-note">Advantage: the higher roll counts. <b>' + hi + '</b></p>' + outcome(it[0]) + '</div></article>';
             }
             var g = grid && pick[grid.items[i][0]], top = g && g.winner ? g.winner : g && g.tie ? g.tie.join(' / ') : '';
-            // a die with a chart names what the drawn roll means
-            var hit = q.chart && draw[it[0]] ? '<p class="cr-chart-hit">' + esc(q.chart[draw[it[0]].roll - 1]) + '</p>' : '';
+            var hit = q.hit ? '<p class="cr-chart-hit">' + esc(q.hit) + '</p>' : '';
             return card(it[0], it[1], (top ? '<p class="prio">PRIORITY <b>' + esc(top) + '</b> · ' + g.counts[(g.winner || g.tie[0])] + ' votes</p>' : '') + hit, n++);
-          }).join('') + '</div>' + (q.chart && draw[q.items[0][0]] ? '<ol class="cr-chart">' + q.chart.map(function (t, k) { return '<li' + (draw[q.items[0][0]].roll === k + 1 ? ' class="on"' : '') + '><b>' + (k + 1) + '</b><span>' + esc(t) + '</span></li>'; }).join('') + '</ol>' : '') + '</section>';
+          }).join('') + '</div>' + '</section>';
       }
     });
     // a closing note under the rolls while the outcomes are still being written (River Mayhem, 2026-10-10)

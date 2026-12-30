@@ -320,8 +320,8 @@ function hsNew_(R, coin, at) {
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var D20 = '<svg viewBox="0 0 100 100"><polygon class="face" points="50,3 91,26 91,74 50,97 9,74 9,26"/><polygon class="edge" points="50,22 78,68 22,68"/><path class="edge" d="M50 3L50 22M91 26L50 22M9 26L50 22M91 26L78 68M9 26L22 68M91 74L78 68M9 74L22 68M50 97L78 68M50 97L22 68"/></svg>';
   function rollText(r) {
-    if (r === 20) return 'NATURAL 20! It counts as two 20s.';
-    if (r === 1) return 'NATURAL 1. It counts as two 0s.';
+    if (r === 20) return 'NATURAL 20!';
+    if (r === 1) return 'NATURAL 1!';
     return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
   }
   var Dice = (function () {

@@ -1139,10 +1139,10 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
   function changed() { S.sealed = false; store(STORE, S); render(); }
   function rollText(r) {
     // a drawn-roll vote (DATA.draw, from Chapter 5 on): one roll per die is picked at random from everyone's rolls
-    if (DATA.draw && r === 20) return 'NATURAL 20! If yours is the roll drawn, it’s a big one.';
-    if (DATA.draw && r === 1) return 'NATURAL 1. Here’s hoping someone else’s roll gets drawn.';
-    if (r === 20) return 'NATURAL 20! It counts as two 20s.';
-    if (r === 1) return 'NATURAL 1. It counts as two 0s.';
+    if (DATA.draw && r === 20) return 'NATURAL 20!';
+    if (DATA.draw && r === 1) return 'NATURAL 1!';
+    if (r === 20) return 'NATURAL 20!';
+    if (r === 1) return 'NATURAL 1!';
     return 'You rolled ' + r + '.' + (PREVIEW ? ' (Preview roll, not recorded.)' : '');
   }
   var ERR = { closed: 'Voting has closed.', email: 'That email does not look right.', raft: 'Find your 5 raft pieces first.' };
@@ -1397,7 +1397,7 @@ sup{font-size:.6em !important;line-height:0 !important;display:inline-block !imp
     var box = document.createElement('div'); box.id = 'cr-results';
     box.innerHTML =
       '<section class="rc-step"><header><p class="rc-kick">THE VOTES ARE IN · ' + RES.sealed + ' FRENS VOTED</p><h2>The Supplies</h2>' +
-        '<p>The crew’s average d20 on each kit. A natural 1 counts as two 0s, and a natural 20 as two 20s.</p></header>' +
+        '<p>The crew’s average d20 on each kit.</p></header>' +
         '<div class="cr-res-kits">' + kits + '</div></section>' + picks;
     $('rc-orders').insertAdjacentElement('afterend', box);
     Array.prototype.forEach.call(box.querySelectorAll('.cr-tie'), wireTie);
